@@ -39,32 +39,31 @@ function load(saved, {blocked = false, reduced = false, transition = 'unsupporte
 }
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
-test('new visitors start in dark mode and explicit preferences survive', () => {
-  for (const initial of [undefined, null, 'dark', 'invalid']) assert.equal(load(initial).root.dataset.theme, 'dark');
-  assert.equal(load('light').root.dataset.theme, 'light');
+test('new visitors and invalid stored values always start in white mode', () => {
+  for (const initial of [undefined, null, 'light', 'invalid']) assert.equal(load(initial).root.dataset.theme, 'light');
 });
 test('dark preference survives a new page load', () => {
-  const page = load('light'); page.buttons[1].click();
+  const page = load(null); page.buttons[1].click();
   assert.equal(page.state.saved, 'dark');
   assert.equal(load(page.state.saved).root.dataset.theme, 'dark');
 });
 test('selected icon and browser color follow both directions', () => {
-  const page = load('light');
+  const page = load(null);
   assert.equal(page.controls.hidden, false);
   assert.deepEqual(page.buttons.map(b => b['aria-pressed']), ['true','false']);
   page.buttons[1].click();
   assert.deepEqual(page.buttons.map(b => b['aria-pressed']), ['false','true']);
-  assert.equal(page.state.meta, '#080808');
+  assert.equal(page.state.meta, '#10151e');
   page.buttons[0].click();
   assert.deepEqual(page.buttons.map(b => b['aria-pressed']), ['true','false']);
-  assert.equal(page.state.saved, 'light'); assert.equal(page.state.meta, '#f5f3ed');
+  assert.equal(page.state.saved, 'light'); assert.equal(page.state.meta, '#ffffff');
 });
 test('unavailable storage does not stop the theme controls', () => {
   const page = load(null, {blocked:true});
-  page.buttons[0].click(); assert.equal(page.root.dataset.theme, 'light');
+  page.buttons[1].click(); assert.equal(page.root.dataset.theme, 'dark');
 });
 test('the reveal originates at the selected icon and covers the furthest corner', async () => {
-  const page = load('light', {transition:'supported'});
+  const page = load(null, {transition:'supported'});
   page.buttons[1].click();
   assert.equal(page.properties['--theme-x'], '94px');
   assert.equal(page.properties['--theme-y'], '854px');
@@ -75,7 +74,7 @@ test('the reveal originates at the selected icon and covers the furthest corner'
   assert.ok(!('themeTransition' in page.root.dataset));
 });
 test('active theme and rapid clicks do not start overlapping transitions', async () => {
-  const page = load('light', {transition:'supported'});
+  const page = load(null, {transition:'supported'});
   page.buttons[0].click(); assert.equal(page.state.transitions, 0);
   page.buttons[1].click(); page.buttons[0].click();
   assert.equal(page.state.transitions, 1);
@@ -85,14 +84,14 @@ test('active theme and rapid clicks do not start overlapping transitions', async
   page.state.finish(); await flush();
 });
 test('reduced motion changes theme immediately without a reveal', () => {
-  const page = load('light', {reduced:true, transition:'supported'});
+  const page = load(null, {reduced:true, transition:'supported'});
   page.buttons[1].click();
   assert.equal(page.state.transitions, 0);
   assert.equal(page.root.dataset.theme, 'dark');
 });
 test('unavailable or interrupted transitions leave working controls', async () => {
   for (const transition of ['throw','skip','supported']) {
-    const page = load('light', {transition});
+    const page = load(null, {transition});
     page.buttons[1].click();
     if (transition === 'skip') page.state.finish();
     if (transition === 'supported') page.state.fail(Error('interrupted'));

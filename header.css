@@ -1,0 +1,84 @@
+/* The new top bar sits above the site's existing typography, palette, and pages. */
+@font-face {
+  font-family: 'Geist Pixel';
+  src: url('/assets/fonts/geist-pixel-square.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.sidebar, main, .sidebar-footer { width: min(1180px, calc(100% - 80px)); margin-inline: auto; }
+body { min-height: 100svh; display: flex; flex-direction: column; }
+.sidebar {
+  position: relative;
+  inset: auto;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 32px;
+  overflow: visible;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  z-index: 2;
+}
+.identity { display: block; padding: 0; }
+.name { font: 400 25px/1.2 'Geist Pixel', monospace; letter-spacing: -.8px; }
+.navigation { grid-column: 2; grid-row: 1; display: flex; justify-content: flex-end; gap: 5px; margin: 0; padding: 0; border: 0; }
+.nav-link { min-height: 40px; padding: 10px 11px; font: 11px/20px 'Courier New', monospace; white-space: nowrap; }
+.nav-link span, .nav-link[aria-current='page'] span { transform: none; }
+.nav-arrow { display: none; }
+.nav-link[aria-current='page'] { color: var(--ink); background: var(--surface-hover); }
+.nav-link[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 11px;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+}
+.nav-link:hover { color: var(--ink); background: var(--surface); }
+.nav-link:last-child { border: 1px solid var(--line); color: var(--ink); margin-left: 8px; }
+.nav-link:last-child:hover { border-color: var(--accent); }
+.identity-actions { grid-column: 3; grid-row: 1; gap: 12px; }
+.theme-controls { margin: 0; padding: 0; gap: 2px; border: 0; border-radius: 0; background: transparent; }
+.theme-option { width: 30px; height: 36px; border-radius: 0; }
+.theme-option[aria-pressed='true'] { background: var(--surface-hover); box-shadow: none; color: var(--accent-focus); }
+.theme-option svg { width: 14px; height: 14px; }
+main { flex: 1; padding: 35px 30px 50px; outline: 0; }
+.home-intro, #portfolio, .experience-page, .work-with-me { margin-left: 0; }
+.sidebar-footer { display: flex; align-items: center; justify-content: flex-end; padding: 16px 32px; border-top: 1px solid var(--line); background: var(--paper); }
+.socials { gap: 10px; max-width: none; margin: 0; }
+.socials a { width: 36px; height: 36px; flex-basis: 36px; }
+.socials svg { width: 14px; height: 14px; }
+@media (max-width: 1100px) {
+  .sidebar, main, .sidebar-footer { width: calc(100% - 48px); }
+  .sidebar { gap: 16px; padding-inline: 24px; }
+  .name { font-size: 22px; }
+  .nav-link { font-size: 10px; padding-inline: 8px; }
+}
+@media (min-width: 701px) and (max-width: 950px) {
+  .sidebar { grid-template-columns: 1fr auto; padding-bottom: 12px; }
+  .identity { grid-column: 1; }
+  .identity-actions { grid-column: 2; grid-row: 1; }
+  .navigation { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; padding-top: 12px; border-top: 1px solid var(--line); }
+  .nav-link { font-size: 11px; padding-inline: 12px; }
+}
+@media (max-width: 700px) {
+  .sidebar, main, .sidebar-footer { width: calc(100% - 28px); }
+  .sidebar { grid-template-columns: 1fr auto; gap: 0 8px; padding: 18px 18px 16px; }
+  .identity { grid-column: 1; display: block; }
+  .identity-actions { grid-column: 2; grid-row: 1; gap: 6px; }
+  .name { font-size: 22px; }
+  .theme-option { width: 26px; height: 36px; }
+  .enhanced .mobile-menu-toggle { display: grid; place-items: center; width: 32px; height: 40px; }
+  .navigation { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .enhanced .navigation { display: none; }
+  .sidebar[data-menu-open='true'] .navigation { display: flex; }
+  .nav-link { font-size: 11px; min-height: 44px; padding: 12px; }
+  .nav-link:last-child { margin-left: 0; }
+  main { padding: 18px 24px 35px; }
+  .sidebar-footer { padding: 14px 18px; justify-content: center; }
+  .socials { gap: 12px; }
+  .socials a { height: 44px; flex-basis: 40px; width: 40px; }
+}

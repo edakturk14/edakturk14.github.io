@@ -1,9 +1,6 @@
-# ASCII restyle assets
-
-- `assets/fonts/geist-pixel-square.woff2`: Geist Pixel Square, by Vercel / The Geist Project Authors, https://github.com/vercel/geist-font. SIL Open Font License 1.1, included at `assets/fonts/OFL-Geist.txt`. Font file from https://www.ascii-magic.com/landing-assets/fonts/GeistPixel-Square.woff2, the supplied design reference.
-- `assets/eda-ascii.svg`: generated from the existing `eda-akturk.jpeg` with `scripts/ascii-portrait.py`; no new photography. Decorative only.
-
 # Gallery asset sources
+
+- `assets/fonts/geist-pixel-square.woff2`: Geist Pixel Square by The Geist Project Authors / Vercel, used only for the header name. [Official repository](https://github.com/vercel/geist-font); SIL Open Font License 1.1 included at `assets/fonts/OFL-Geist.txt`. Font file from the supplied reference, https://www.ascii-magic.com/landing-assets/fonts/GeistPixel-Square.woff2.
 
 The October 2026 local redesign retains the site's existing photographs, captions, font files, and destination links. Gallery content and ordering now live in `content/gallery.mjs`; `npm run build` renders them into the static Work, Writing, and Events pages.
 

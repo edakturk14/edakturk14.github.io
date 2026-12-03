@@ -1,6 +1,6 @@
 # Eda Akturk
 
-Personal website, experience, writing, talks, and proof of work. Static HTML/CSS with a dark ASCII-inspired canvas, local Geist Pixel headings, DM Sans body text, amber accents, and top navigation. Compatible with GitHub Pages and static hosting.
+Personal website, experience, writing, talks, and proof of work. Static HTML/CSS with local DM Sans fonts, a white background, dusty rose accents, and the existing sidebar and galleries. Compatible with GitHub Pages and static hosting.
 
 ## Local preview
 
@@ -11,10 +11,10 @@ Run `npm run dev`, then open http://localhost:3000. Requires Node.js and Python 
 - `content/home.html`: homepage copy and positioning.
 - `content/experience.html`: career entries and proof links.
 - `content/gallery.mjs`: 22 active portfolio entries, six archived event photos, and two archived demos, links, and work groups.
-- `content/layout.html`: shared header, navigation, social footer, and metadata template.
+- `content/layout.html`: shared top header, navigation, social footer, and metadata template.
 - `content/site.mjs`: page metadata and the single production origin.
 - `styles.css`: shared styling and responsive layouts.
-- `ascii.css`: ASCII-inspired visual layer, including the header and responsive page compositions.
+- `header.css`: responsive top navigation and page positioning without a sidebar; the existing content styling is unchanged.
 - `gallery.js`: mobile navigation and compatibility for old hash links.
 - `navigation.js`: page changes without reloading the sidebar, with cached HTML, metadata updates, and browser history/scroll restoration.
 - `scripts/thumbnails.mjs`: responsive image discovery, encoded dimensions, and display sizes matching the gallery layout.
@@ -61,9 +61,7 @@ The services live on `/work-with-me/`, separate from the About introduction. Edi
 
 ## Color theme
 
-Dark is the default regardless of system appearance. The shared theme switch remembers an explicit light or dark choice in localStorage. `theme.js` restores that choice before styles load. Both themes use shared CSS variables. Services use lightweight entrance and hover motion and respect reduced-motion preferences.
-
-The decorative ASCII portrait is generated from the existing `eda-akturk.jpeg`. To regenerate it, run `python3 scripts/ascii-portrait.py` in a Python environment with Pillow installed. It is a local static SVG; no canvas, animation loop, remote image processing, or runtime dependency is needed.
+White is the default regardless of system appearance. The shared Dark mode switch remembers an explicit choice in localStorage. `theme.js` restores that choice before styles load. Both themes use shared CSS variables. Services use lightweight entrance and hover motion and respect reduced-motion preferences.
 
 ## Events page retirement
 
@@ -75,7 +73,7 @@ Events is removed from navigation and the sitemap. The old `/events/` URL redire
 
 ## About photos
 
-The About page includes 13 distinct photos from talks, community events, Hyperlane, and The Builder Show in a caption-free filmstrip with uncropped natural image proportions, individually chosen heights, and a one-by-one entrance. It moves at 38 pixels per second after the entrance and pauses for hover, keyboard focus, touch, or the explicit pause control. Selecting a photo opens an animated, full-photo dialog with Previous, Next, Close, arrow-key navigation, and Escape. Focus returns to the selected original photo on close. Both motion features respect reduced-motion preferences.
+The About page includes 13 distinct photos from talks, community events, Hyperlane, and The Builder Show in a compact, caption-free collage with uncropped natural image proportions, individually chosen heights, varied left/right tilts, overlapping edges, and a one-by-one entrance. It moves at 38 pixels per second after the entrance and pauses for hover, keyboard focus, touch, or the explicit pause control. Selecting a photo opens an animated, full-photo dialog with Previous, Next, Close, arrow-key navigation, and Escape. Focus returns to the selected original photo on close. Both motion features respect reduced-motion preferences.
 
 
 ## Services layout

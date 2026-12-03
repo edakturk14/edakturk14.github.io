@@ -35,8 +35,9 @@ export async function loadThumbnails(root, items) {
   return result;
 }
 
-// Match ascii.css: 1/2/3 columns, page/card borders, padding, and 24px gaps.
-// The main canvas caps at 1180px, so desktop thumbnails cap at 343px.
-export function imageSizes() {
-  return '(max-width: 700px) calc(100vw - 76px), (max-width: 1100px) calc((100vw - 142px) / 2), (max-width: 1260px) calc((100vw - 232px) / 3), 343px';
+// Match the top-header canvas, existing gallery columns, padding, and gaps.
+export function imageSizes(section) {
+  return section === 'events'
+    ? '(max-width: 700px) calc((100vw - 92px) / 2), (max-width: 1100px) calc((100vw - 130px) / 2), (max-width: 1260px) calc((100vw - 184px) / 3), 359px'
+    : '(max-width: 480px) calc(100vw - 76px), (max-width: 700px) calc((100vw - 94px) / 2), (max-width: 1100px) calc((100vw - 133px) / 2), (max-width: 1260px) calc((100vw - 190px) / 3), (min-width: 1700px) 354px, 357px';
 }
