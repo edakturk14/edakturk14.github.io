@@ -35,9 +35,8 @@ export async function loadThumbnails(root, items) {
   return result;
 }
 
-// Match the existing sidebar, content padding, columns, and gallery gaps.
-export function imageSizes(section) {
-  return section === 'events'
-    ? '(max-width: 700px) calc((100vw - 64px) / 2), (max-width: 1100px) calc((100vw - 312px) / 2), (min-width: 1700px) calc((100vw - 438px) / 3), calc((100vw - 390px) / 3)'
-    : '(max-width: 480px) calc(100vw - 48px), (max-width: 700px) calc((100vw - 66px) / 2), (max-width: 1100px) calc((100vw - 315px) / 2), (min-width: 1700px) calc((100vw - 454px) / 3), calc((100vw - 396px) / 3)';
+// Match ascii.css: 1/2/3 columns, page/card borders, padding, and 24px gaps.
+// The main canvas caps at 1180px, so desktop thumbnails cap at 343px.
+export function imageSizes() {
+  return '(max-width: 700px) calc(100vw - 76px), (max-width: 1100px) calc((100vw - 142px) / 2), (max-width: 1260px) calc((100vw - 232px) / 3), 343px';
 }

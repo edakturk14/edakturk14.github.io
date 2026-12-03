@@ -103,7 +103,7 @@ class ContentTests(unittest.TestCase):
                 self.assertEqual(a["loading"], "eager" if index < 3 else "lazy")
                 self.assertTrue(a["alt"])
                 self.assertIn("100vw", a["sizes"])
-                self.assertIn("max-width: 480px", a["sizes"])
+                self.assertIn("max-width: 700px", a["sizes"])
                 default = ROOT / a["src"].lstrip("/")
                 self.assertEqual(default.suffix, ".webp")
                 self.assertEqual(webp_dimensions(default), (int(a["width"]), int(a["height"])))
