@@ -28,6 +28,14 @@ if (typeof document !== 'undefined') {
     const next = controls.querySelector('[data-writing-next]');
     const events = new AbortController();
     const options = {signal:events.signal};
+    let saveTimer;
+    function savePosition() {
+      if (saveTimer === undefined) return;
+      clearTimeout(saveTimer);
+      saveTimer = undefined;
+      // History persistence is best effort if a browser has exhausted its quota.
+      try {remember(gallery.scrollLeft);} catch {}
+    }
     const maximum = () => Math.max(0, gallery.scrollWidth - gallery.clientWidth);
     const positions = () => cards.map(card => card.offsetLeft - cards[0].offsetLeft);
     const current = () => positions().reduce((nearest, left, index, offsets) =>
@@ -47,7 +55,15 @@ if (typeof document !== 'undefined') {
     next.addEventListener('click', () => {
       if (next.getAttribute('aria-disabled') !== 'true') scroll(gallery.scrollLeft + (positions()[1] || gallery.clientWidth));
     }, options);
-    gallery.addEventListener('scroll', () => {update(); remember(gallery.scrollLeft);}, {...options, passive:true});
+    gallery.addEventListener('scroll', () => {
+      update();
+      clearTimeout(saveTimer);
+      // Save after scrolling settles, not on every smooth-scroll frame: Safari
+      // rate-limits history writes. Flush before navigation changes the entry.
+      saveTimer = setTimeout(savePosition, 500);
+    }, {...options, passive:true});
+    document.addEventListener('site:navigate', savePosition, options);
+    window.addEventListener('pagehide', savePosition, options);
     gallery.addEventListener('keydown', event => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       const focused = cards.findIndex(card => card.contains(document.activeElement));
@@ -62,7 +78,7 @@ if (typeof document !== 'undefined') {
     window.addEventListener('resize', update, options);
     gallery.scrollLeft = Math.min(initialLeft, maximum());
     update();
-    return () => events.abort();
+    return () => {clearTimeout(saveTimer); saveTimer = undefined; events.abort();};
   }
   function connectWriting(event) {
     const root = document.querySelector('.writing-page');
@@ -122,7 +138,10 @@ if (typeof document !== 'undefined') {
       target.scrollIntoView({block:'start'});
     }
     render();
+    const writingURL = location.href.split('#')[0];
     const cleanupCarousel = connectWritingCarousel(root, saved?.carouselLeft || 0, left => {
+      // A popstate has already selected a different entry before navigation.
+      if (location.href.split('#')[0] !== writingURL) return;
       window.history.replaceState({...window.history.state, writing:{...window.history.state?.writing, carouselLeft:left}}, '', location.href);
     });
     if (restoring) {

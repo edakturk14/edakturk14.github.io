@@ -31,7 +31,9 @@ function writingPage() {
   const document = {querySelector:()=>currentRoot, getElementById:id=>archive.find(n=>n.id===id), addEventListener:(k,fn)=>{handlers[k]=fn;}};
   const history = {state:{},replaceState(state) {this.state=state;}};
   const window = {history,scrollTo(position) {this.position=position;},addEventListener:(k,fn)=>{windowHandlers[k]=fn;},removeEventListener:k=>{delete windowHandlers[k];}};
-  vm.runInNewContext(source,{document,window,location,decodeURIComponent,AbortController});
+  const timers=new Map();let timerId=0;
+  vm.runInNewContext(source,{document,window,location,decodeURIComponent,AbortController,
+    setTimeout:fn=>{timers.set(++timerId,fn);return timerId;},clearTimeout:id=>timers.delete(id)});
   return {root,featured,archive,filters,elements,handlers,windowHandlers,location,window,history,carousel,setRoot:next=>{currentRoot=next;}};
 }
 
@@ -85,6 +87,7 @@ test('the header platform links and selected carousel precede archive-only filte
 test('every archive filter leaves the carousel position, order and all four posts unchanged', () => {
   const p=writingPage();
   p.carousel.scrollLeft=340;p.carousel.scroll();
+  p.handlers['site:navigate']();
   for (const filter of p.filters) {
     filter.click();
     assert.equal(p.carousel.scrollLeft,340);
@@ -101,6 +104,14 @@ test('legacy deep links reveal their archived post and navigation cleans up list
   assert.equal(p.archive[28].scrolled,true);
   p.handlers['site:before-render']();
   assert.equal(p.windowHandlers.hashchange,undefined);
+});
+test('a pending carousel save never overwrites the history entry selected by Back', () => {
+  const p=writingPage();
+  p.carousel.scrollLeft=340;p.carousel.scroll();
+  p.location.href='https://example.com/experience/';
+  p.history.state={edaScroll:{x:0,y:400}};
+  p.handlers['site:navigate']();
+  assert.deepEqual(p.history.state,{edaScroll:{x:0,y:400}});
 });
 test('Show more focuses and scrolls to the first new row for All first/final and filtered batches', () => {
   const p=writingPage();
