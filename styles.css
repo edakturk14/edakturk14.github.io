@@ -268,6 +268,7 @@ main {
 .work-with-me .services-working p { max-width:640px; margin:12px 0 0; color:var(--muted); font-size:16px; line-height:1.5; }
 .services-contact { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-top:36px; padding-top:28px; border-top:1px solid var(--accent-line); scroll-margin-top:36px; }
 .work-with-me .services-contact { margin-top:56px; padding-top:0; border:0; }
+.work-with-me #project-enquiry:focus { outline:none; }
 .services-contact h2 { margin:0; font-size:22px; font-weight:400; letter-spacing:-.5px; line-height:1.4; }
 .work-with-me .services-contact > div { min-width:0; }
 .work-with-me .services-contact p { max-width:640px; margin:12px 0 0; color:var(--muted); font-size:16px; line-height:1.5; }
