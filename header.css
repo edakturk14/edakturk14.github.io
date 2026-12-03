@@ -31,8 +31,16 @@ body { min-height: 100svh; display: flex; flex-direction: column; }
   background: var(--accent);
 }
 .nav-link:hover { color: var(--ink); background: var(--surface); }
-.nav-link:last-child { border: 1px solid var(--accent-line); color: var(--accent-focus); margin-left: 6px; }
-.nav-link:last-child:hover { border-color: var(--accent); }
+.nav-link[href='/work-with-me/'] { border: 1px solid var(--accent-line); color: var(--accent-focus); margin-left: 6px; }
+.nav-link[href='/work-with-me/']:hover { border-color: var(--accent); }
+.header-contact { position: relative; }
+.header-contact summary { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 10px 8px; border-radius: 4px; font-size: 12px; line-height: 20px; color: var(--muted); cursor: pointer; list-style: none; }
+.header-contact summary::-webkit-details-marker { display: none; }
+.header-contact summary::after { content: ''; width: 5px; height: 5px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.header-contact[open] summary, .header-contact summary:hover { color: var(--ink); background: var(--surface-hover); }
+.header-contact summary:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: 5px; }
+.contact-links.socials { position: absolute; top: calc(100% + 8px); right: 0; width: max-content; gap: 4px; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); box-shadow: var(--shadow-border); z-index: 3; }
+.contact-links.socials a { width: 44px; height: 44px; flex: 0 0 44px; }
 .identity-actions { grid-column: 3; grid-row: 1; gap: 12px; }
 .theme-controls { margin: 0; padding: 0; gap: 2px; border: 0; border-radius: 0; background: transparent; }
 .theme-option { width: 30px; height: 36px; border-radius: 0; }
@@ -48,7 +56,7 @@ main { flex: 1; padding: 24px 0 40px; outline: 0; }
 .socials { gap: 10px; max-width: none; margin: 0; }
 .socials a { width: 36px; height: 36px; flex-basis: 36px; }
 .socials svg { width: 14px; height: 14px; }
-@media (min-width: 701px) and (max-width: 760px) {
+@media (min-width: 701px) and (max-width: 824px) {
   .sidebar { grid-template-columns: 1fr auto; padding-bottom: 12px; }
   .identity { grid-column: 1; }
   .identity-actions { grid-column: 2; grid-row: 1; }
@@ -63,11 +71,13 @@ main { flex: 1; padding: 24px 0 40px; outline: 0; }
   .name { font-size: 22px; }
   .theme-option { width: 26px; height: 36px; }
   .enhanced .mobile-menu-toggle { display: grid; place-items: center; width: 32px; height: 40px; }
-  .navigation { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .navigation { position: relative; grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
   .enhanced .navigation { display: none; }
   .sidebar[data-menu-open='true'] .navigation { display: flex; }
   .nav-link { font-size: 12px; min-height: 44px; padding: 12px; }
-  .nav-link:last-child { margin-left: 0; }
+  .nav-link[href='/work-with-me/'] { margin-left: 0; }
+  .header-contact { position: static; }
+  .header-contact summary { min-height: 44px; padding: 12px; }
   main { padding: 18px 0 35px; }
   .home-intro, .experience-page, .work-with-me, #portfolio { margin-block: 16px 36px; }
   .home-intro { margin-top: 24px; }

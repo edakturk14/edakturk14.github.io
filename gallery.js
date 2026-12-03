@@ -28,11 +28,13 @@ if (typeof document !== 'undefined') {
   const $ = selector => document.querySelector(selector);
   const mobileViewport = window.matchMedia('(max-width: 700px)');
   const mobileMenu = $('.mobile-menu-toggle');
+  const contactMenu = $('.header-contact');
   const themeControls = $('.theme-controls');
 
   // Keep theme controls in the top bar at every size; social links live below main.
   if (themeControls) $('.identity-actions').insertBefore(themeControls, mobileMenu);
   function setMobileMenu(open) {
+    if (!open && contactMenu) contactMenu.open = false;
     $('.sidebar').dataset.menuOpen = String(open);
     mobileMenu.setAttribute('aria-expanded', String(open));
     mobileMenu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
@@ -41,10 +43,18 @@ if (typeof document !== 'undefined') {
   mobileMenu.addEventListener('click', () => setMobileMenu(mobileMenu.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('site:navigate', () => setMobileMenu(false));
   document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && contactMenu?.open) {
+      contactMenu.open = false;
+      contactMenu.querySelector('summary').focus();
+      return;
+    }
     if (event.key === 'Escape' && mobileViewport.matches && mobileMenu.getAttribute('aria-expanded') === 'true') {
       setMobileMenu(false);
       mobileMenu.focus();
     }
+  });
+  document.addEventListener('click', event => {
+    if (contactMenu?.open && (!contactMenu.contains(event.target) || event.target.closest('a'))) contactMenu.open = false;
   });
   mobileViewport.addEventListener('change', () => {
     setMobileMenu(false);
