@@ -44,59 +44,12 @@
   font-size: 17px;
 }
 .home-background .about-photos {
-  --photo-height: 180px;
-  max-width: 100%;
-  min-width: 0;
-  margin-top: 28px;
-}
-.home-background .photo-track {
-  align-items: center;
-  gap: 20px;
-  max-width: 100%;
-  padding: 12px 6px 14px;
-  overscroll-behavior-x: contain;
-  mask-image: none;
-}
-.home-background .photo-slide {
-  width: calc(var(--photo-height) * var(--photo-ratio));
-  margin: 0;
-}
-.home-background .photo-slide img {
-  height: var(--photo-height);
-  width: 100%;
-  object-fit: contain;
-  box-shadow: none;
-}
-.home-background .photo-controls {
-  margin-top: 0;
-}
-.home-background .photo-controls button {
-  min-height: 44px;
-  font-size: 12px;
-}
-.home-background .photo-track:focus-visible {
-  outline: 2px solid var(--about-link);
-  outline-offset: 3px;
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .home-background .photo-slide:hover {
-    transform: rotate(0deg) translateY(-2px);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .home-background .photos-entering .photo-open {
-    animation-name: about-photo-arrive;
-  }
-  @keyframes about-photo-arrive {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  /* Keep the original strip width despite the shared header's width reset. */
+  max-width: 640px;
 }
 @media (max-width: 700px) {
   .home-page .home-background { margin-top: 48px; }
   .home-page .home-contact { font-size: 16px; }
   .home-background .home-section-title,
   .home-contact .home-section-title { font-size: 24px; }
-  .home-background .about-photos { --photo-height: 148px; }
-  .home-background .photo-track { gap: 16px; }
 }
