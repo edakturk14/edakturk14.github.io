@@ -29,6 +29,7 @@ The grant and judging entries use original artwork from the organizations’ off
 The Work page groups longer videos (the podcast and series), talks and workshops (including demos), and projects and community work. The Web2 to Web3 card links to the full playlist supplied by Eda: https://www.youtube.com/watch?v=zuJ-elbo88E&list=PLJz1HruEnenAf80uOfDwBPqaliJkjKg69.
 
 - `assets/demo-hyperlane-opening.png`: the unedited opening frame at 0:00.1 from [Hyperlane’s MCP demo](https://x.com/hyperlane/status/1935063992827092996), captured from the video and selected by Eda from the preview options. Replaces the original AI artwork thumbnail with Eda presenting.
+- `assets/demo-hyperlane-interface.webp`: unedited frame at 2:22 from the same [published MCP demo](https://x.com/hyperlane/status/1935063992827092996), showing Claude's cross-chain message details instead of the portrait-only opening. Used only for the homepage preview; the full Selected Work page retains Eda's original thumbnail choice.
 - `assets/demo-onchainkit.jpg`: original video thumbnail from [Eda’s Scaffold-ETH 2 and OnchainKit demo](https://x.com/edatweets_/status/1823003723548762597). [Original image](https://pbs.twimg.com/ext_tw_video_thumb/1823002994163732480/pu/img/uzQuMZHpWvRMGUjT.jpg).
 
 ## Testimonial media
@@ -77,6 +78,9 @@ Small local marks beside organization names, added November 6, 2026. These are d
 - `assets/logos/ge.png`: GE HealthCare’s site icon, retrieved from [Google’s favicon cache for gehealthcare.com](https://www.google.com/s2/favicons?domain=gehealthcare.com&sz=64).
 
 Assets are served locally; page visitors do not request these third-party favicon services.
+
+- `assets/logos/hyperlane-wordmark.svg`: transparent navigation wordmark extracted from [Hyperlane's official homepage](https://hyperlane.xyz/); the site's CSS-variable fill is resolved to a static color for standalone SVG use.
+- `assets/logos/world-bank-wordmark.svg`: unmodified transparent [World Bank Group official vector wordmark](https://www.worldbank.org/content/dam/wbr/logo/wbg-logo-about-en.svg). Homepage wordmarks share a monochrome CSS treatment in each theme; existing experience-page icons are unchanged.
 
 - `assets/logos/buidlguidl.svg`: unmodified [BuidlGuidl wordmark](https://buidlguidl.com/logo.svg), used in the official [BuidlGuidl homepage](https://buidlguidl.com/) header. The homepage’s static “Previously at” row represents Eda’s work history, not client relationships. Dark mode uses a CSS monochrome treatment for the wordmark’s readability.
 
