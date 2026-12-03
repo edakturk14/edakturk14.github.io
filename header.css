@@ -1,6 +1,5 @@
 /* One quiet, aligned column using the site's existing typography and palette. */
-.header-inner, main, .sidebar-footer { width: min(var(--content-width, 1200px), calc(100% - 96px)); margin-inline: auto; }
-body:has(.home-page) { --content-width:1040px; }
+.header-inner, main, .sidebar-footer { width: min(1040px, calc(100% - 96px)); margin-inline: auto; }
 body { min-height: 100svh; display: flex; flex-direction: column; }
 html { scroll-padding-top: 112px; }
 .skip-link { z-index: 30; }
@@ -46,10 +45,9 @@ html { scroll-padding-top: 112px; }
 .theme-option[aria-pressed='true'] { background: var(--surface-hover); box-shadow: none; color: var(--accent-focus); }
 .theme-option svg { width: 12px; height: 12px; }
 main { flex: 1; padding: 24px 0; outline: 0; }
-.home-intro, .experience-page, .work-with-me { margin: 12px auto 48px; }
+.home-page, .experience-page, .work-with-me, #portfolio { margin: 80px auto 0; }
 .experience-page, .work-with-me { max-width: none; }
 .home-intro, .bio, .about-photos { max-width: none; }
-#portfolio { margin: 12px 0 48px; }
 .gallery, .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 25px; }
 .sidebar-footer { display: flex; align-items: center; justify-content: flex-start; padding: 8px 0 28px; border:0; background: var(--paper); }
 .socials { gap: 10px; max-width: none; margin: 0; }
@@ -82,7 +80,7 @@ main { flex: 1; padding: 24px 0; outline: 0; }
   .header-contact summary { width: max-content; min-height: 44px; padding: 12px; }
   .contact-links.socials { left: 0; right: auto; max-height: max(44px, calc(100svh - 272px)); }
   main { padding: 18px 0 20px; }
-  .home-intro, .experience-page, .work-with-me, #portfolio { margin-block: 8px 36px; }
+  .home-page, .experience-page, .work-with-me, #portfolio { margin:38px auto 0; }
   .gallery, .work-grid { gap: 30px 18px; }
   .sidebar-footer { padding: 8px 0 28px; }
   .socials { gap: 12px; }
@@ -97,8 +95,7 @@ main { flex: 1; padding: 24px 0; outline: 0; }
   .contact-links.socials { position: static; max-height: none; margin-top: 8px; }
 }
 
-/* The homepage has its own quieter canvas; other page layouts are unchanged. */
-.home-page { margin:80px auto 0; }
+/* Homepage content shares the same canvas and top spacing as every route. */
 .home-page .home-intro { margin:0; }
 .home-page .home-intro h1 { margin:0 0 32px; font-size:clamp(43px, 3.75vw, 48px); line-height:1.15; letter-spacing:-1.6px; }
 .home-title-line { display:block; }
@@ -133,9 +130,10 @@ main { flex: 1; padding: 24px 0; outline: 0; }
 .home-project h3 a { text-underline-offset:4px; }
 .home-project h3 a:focus-visible { text-decoration:underline; }
 .home-project .home-project-meta { margin:0 0 8px; font-size:13px; line-height:1.5; color:var(--muted); }
-.home-project p { margin:0 0 20px; max-width:500px; font-size:16px; font-weight:400; line-height:1.5; color:var(--muted); }
+.home-project p { margin:0 0 20px; max-width:500px; font-size:14px; font-weight:400; line-height:1.5; color:var(--muted); }
 .home-project .external-link { font-size:14px; }
 .home-background > .bio, .home-contact { max-width:720px; }
+.home-background .bio { font-size:15px; line-height:1.6; }
 .home-all-work { flex-shrink:0; }
 .home-gallery-controls { display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
 .home-gallery-controls button { display:grid; place-items:center; width:40px; height:40px; padding:0; border:0; border-radius:4px; background:transparent; font-size:18px; }
@@ -151,7 +149,6 @@ main { flex: 1; padding: 24px 0; outline: 0; }
 main:has(.home-page) { padding-bottom:0; }
 body:has(.home-page) .sidebar-footer { padding-top:calc(88px - 11px); }
 @media(max-width:700px) {
-  .home-page { margin:38px 0 0; }
   .home-page .home-intro h1 { font-size:clamp(28px, 5.8vw, 39px); line-height:1.18; letter-spacing:-.85px; margin-bottom:24px; }
   .home-intro .bio { font-size:16px; }
   .home-intro .bio p { margin-bottom:24px; }
@@ -166,6 +163,7 @@ body:has(.home-page) .sidebar-footer { padding-top:calc(88px - 11px); }
   .home-work-heading { gap:12px; margin-bottom:20px; }
   .home-projects { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:calc(100% - 32px); gap:18px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:thin; padding-bottom:8px; }
   .home-project { scroll-snap-align:start; scroll-snap-stop:always; }
+  .home-project p { font-size:15px; }
   .home-contact { margin-top:44px; }
   body:has(.home-page) .sidebar-footer { padding-top:calc(44px - 15px); }
 }
@@ -188,7 +186,7 @@ body:has(.home-page) .sidebar-footer { padding-top:calc(88px - 11px); }
 
 /* Full Work and Writing pages remain ordinary grids, separate from the
    homepage's swipe gallery. Fixed columns also keep incomplete rows compact. */
-#portfolio { max-width:1140px; margin-inline:auto; }
+#portfolio { margin-inline:auto; }
 #portfolio .gallery[data-section='writing'], #portfolio .work-grid {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));

@@ -105,7 +105,7 @@ class ContentTests(unittest.TestCase):
                 self.assertIn("100vw", a["sizes"])
                 self.assertIn("max-width: 700px", a["sizes"])
                 self.assertIn("max-width: 1099px", a["sizes"])
-                self.assertTrue(a["sizes"].endswith("364px"))
+                self.assertTrue(a["sizes"].endswith("331px"))
                 default = ROOT / a["src"].lstrip("/")
                 self.assertEqual(default.suffix, ".webp")
                 self.assertEqual(webp_dimensions(default), (int(a["width"]), int(a["height"])))

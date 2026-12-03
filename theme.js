@@ -13,7 +13,7 @@
     function render() {
       const dark = root.dataset.theme === 'dark';
       buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.setTheme === root.dataset.theme)));
-      if (meta) meta.setAttribute('content', dark ? '#1c1c1c' : '#fafafa');
+      if (meta) meta.setAttribute('content', dark ? '#181a1e' : '#ffffff');
     }
     function applyTheme(next) {
       root.dataset.theme = next;
