@@ -1,6 +1,6 @@
 # Eda Akturk
 
-Personal website, experience, writing, talks, and proof of work. Static HTML/CSS with local DM Sans fonts, a white background, dusty rose accents, and the existing sidebar and galleries. Compatible with GitHub Pages and static hosting.
+Personal website, experience, writing, talks, and proof of work. Static HTML/CSS with local DM Sans fonts, a white background, dusty rose accents, and an aligned top header and content column. Compatible with GitHub Pages and static hosting.
 
 ## Local preview
 
