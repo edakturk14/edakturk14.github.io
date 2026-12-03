@@ -1,6 +1,5 @@
 # Gallery asset sources
 
-
 The October 2026 local redesign retains the site's existing photographs, captions, font files, and destination links. Gallery content and ordering now live in `content/gallery.mjs`; `npm run build` renders them into the static Work, Writing, and Events pages.
 
 Additional images:
