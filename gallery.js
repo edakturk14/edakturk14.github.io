@@ -54,7 +54,11 @@ if (typeof document !== 'undefined') {
     }
   });
   document.addEventListener('click', event => {
-    if (contactMenu?.open && (!contactMenu.contains(event.target) || event.target.closest('a'))) contactMenu.open = false;
+    if (!contactMenu?.open) return;
+    if (contactMenu.contains(event.target) && !event.target.closest('a')) return;
+    const focusWasInside = contactMenu.contains(document.activeElement);
+    contactMenu.open = false;
+    if (focusWasInside) contactMenu.querySelector('summary').focus();
   });
   mobileViewport.addEventListener('change', () => {
     setMobileMenu(false);
