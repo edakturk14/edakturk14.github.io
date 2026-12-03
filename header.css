@@ -45,8 +45,9 @@ body { min-height: 100svh; display: flex; flex-direction: column; }
 .theme-option { width: 30px; height: 36px; border-radius: 0; }
 .theme-option[aria-pressed='true'] { background: var(--surface-hover); box-shadow: none; color: var(--accent-focus); }
 .theme-option svg { width: 14px; height: 14px; }
-main { flex: 1; padding: 35px 30px 50px; outline: 0; }
-.home-intro, #portfolio, .experience-page, .work-with-me { margin-left: 0; }
+main { flex: 1; padding: 24px 30px 40px; outline: 0; }
+.home-intro, .experience-page, .work-with-me { margin: 24px auto 48px; }
+#portfolio { margin: 24px 0 48px; }
 .sidebar-footer { display: flex; align-items: center; justify-content: flex-end; padding: 16px 32px; border-top: 1px solid var(--line); background: var(--paper); }
 .socials { gap: 10px; max-width: none; margin: 0; }
 .socials a { width: 36px; height: 36px; flex-basis: 36px; }
@@ -78,6 +79,7 @@ main { flex: 1; padding: 35px 30px 50px; outline: 0; }
   .nav-link { font-size: 11px; min-height: 44px; padding: 12px; }
   .nav-link:last-child { margin-left: 0; }
   main { padding: 18px 24px 35px; }
+  .home-intro, .experience-page, .work-with-me, #portfolio { margin-block: 16px 36px; }
   .sidebar-footer { padding: 14px 18px; justify-content: center; }
   .socials { gap: 12px; }
   .socials a { height: 44px; flex-basis: 40px; width: 40px; }
