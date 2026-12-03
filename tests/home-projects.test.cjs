@@ -8,8 +8,17 @@ function setup({reduced = false, desktop = false} = {}) {
   const document = new EventTarget();
   const window = new EventTarget();
   window.matchMedia = () => ({matches:reduced});
-  const previous = new EventTarget();
-  const next = new EventTarget();
+  function button() {
+    const element = new EventTarget();
+    const attributes = new Map();
+    element.disabled = false;
+    element.setAttribute = (name, value) => attributes.set(name, value);
+    element.getAttribute = name => attributes.get(name);
+    element.focus = () => {document.activeElement = element;};
+    return element;
+  }
+  const previous = button();
+  const next = button();
   const status = {};
   const controls = {querySelector: selector => ({
     '[data-project-previous]':previous,
@@ -45,21 +54,40 @@ test('mobile gallery stays still until interaction, advances through all project
   const s = setup();
   assert.equal(s.moves.length, 0);
   assert.equal(s.controls.hidden, false);
-  assert.equal(s.previous.disabled, true);
-  assert.equal(s.next.disabled, false);
+  assert.equal(s.previous.getAttribute('aria-disabled'), 'true');
+  assert.equal(s.next.getAttribute('aria-disabled'), 'false');
   s.click(s.next);
   assert.equal(s.gallery.scrollLeft, 328);
   assert.equal(s.status.textContent, 'Project 2 of 3');
   s.click(s.next);
   assert.equal(s.gallery.scrollLeft, 624);
-  assert.equal(s.next.disabled, true);
+  assert.equal(s.next.getAttribute('aria-disabled'), 'true');
   assert.equal(s.status.textContent, 'Project 3 of 3');
   s.key('ArrowRight');
   assert.equal(s.gallery.scrollLeft, 624);
   s.click(s.previous);
   s.click(s.previous);
   assert.equal(s.gallery.scrollLeft, 0);
-  assert.equal(s.previous.disabled, true);
+  assert.equal(s.previous.getAttribute('aria-disabled'), 'true');
+});
+
+test('endpoint controls remain focusable and announce unavailable navigation without responding to activation', () => {
+  const s = setup();
+  s.next.focus();
+  s.click(s.next);
+  s.click(s.next);
+  assert.equal(s.next.disabled, false);
+  assert.equal(s.next.getAttribute('aria-disabled'), 'true');
+  assert.equal(s.document.activeElement, s.next);
+  const moveCount = s.moves.length;
+  s.click(s.next);
+  assert.equal(s.moves.length, moveCount);
+  s.previous.focus();
+  s.click(s.previous);
+  s.click(s.previous);
+  assert.equal(s.previous.disabled, false);
+  assert.equal(s.previous.getAttribute('aria-disabled'), 'true');
+  assert.equal(s.document.activeElement, s.previous);
 });
 
 test('arrow and boundary keys work without motion for reduced-motion users; modified keys remain native', () => {

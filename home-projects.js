@@ -15,8 +15,8 @@
     function update() {
       const maximum = gallery.scrollWidth - gallery.clientWidth;
       controls.hidden = maximum <= 1;
-      previous.disabled = gallery.scrollLeft <= 1;
-      next.disabled = gallery.scrollLeft >= maximum - 1;
+      previous.setAttribute('aria-disabled', String(gallery.scrollLeft <= 1));
+      next.setAttribute('aria-disabled', String(gallery.scrollLeft >= maximum - 1));
       status.textContent = `Project ${current() + 1} of ${cards.length}`;
     }
     function show(index) {
@@ -26,8 +26,12 @@
         behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
       });
     }
-    previous.addEventListener('click', () => show(current() - 1), options);
-    next.addEventListener('click', () => show(current() + 1), options);
+    previous.addEventListener('click', () => {
+      if (previous.getAttribute('aria-disabled') !== 'true') show(current() - 1);
+    }, options);
+    next.addEventListener('click', () => {
+      if (next.getAttribute('aria-disabled') !== 'true') show(current() + 1);
+    }, options);
     gallery.addEventListener('scroll', update, {...options, passive:true});
     gallery.addEventListener('keydown', event => {
       if (controls.hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
