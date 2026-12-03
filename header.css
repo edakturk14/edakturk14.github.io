@@ -112,6 +112,7 @@ main { flex: 1; padding: 24px 0; outline: 0; }
 .history-logos { display:flex; flex-wrap:wrap; align-items:center; gap:24px 48px; margin:0; padding:0; list-style:none; }
 .history-logos li { display:flex; align-items:center; min-height:34px; }
 .history-logos img { display:block; object-fit:contain; flex-shrink:0; filter:brightness(0); opacity:.65; }
+.history-ethereum-foundation { width:132px; height:auto; }
 :root[data-theme="dark"] .history-logos img { filter:brightness(0) invert(1); opacity:.72; }
 .home-work, .home-background, .home-contact { margin-top:46px; }
 .home-work { margin-top:104px; scroll-margin-top:16px; }
@@ -155,6 +156,7 @@ body:has(.home-page) .sidebar-footer { padding-top:calc(88px - 11px); }
   .home-title-line { display:inline; }
   .home-history { margin-top:48px; }
   .history-logos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 28px; }
+  .history-logos img { max-width:100%; height:auto; }
   .history-world-bank { width:125px; height:auto; }
   .home-work { margin-top:56px; }
   .home-background { margin-top:48px; }

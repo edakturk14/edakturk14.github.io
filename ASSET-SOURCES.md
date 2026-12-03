@@ -80,6 +80,7 @@ Assets are served locally; page visitors do not request these third-party favico
 
 - `assets/logos/hyperlane-wordmark.svg`: transparent navigation wordmark extracted from [Hyperlane's official homepage](https://hyperlane.xyz/); the site's CSS-variable fill is resolved to a static color for standalone SVG use.
 - `assets/logos/world-bank-wordmark.svg`: unmodified transparent [World Bank Group official vector wordmark](https://www.worldbank.org/content/dam/wbr/logo/wbg-logo-about-en.svg). Homepage wordmarks share a monochrome CSS treatment in each theme; existing experience-page icons are unchanged.
+- `assets/logos/ethereum-foundation.svg`: transparent navigation wordmark from the [Ethereum Foundation’s official homepage](https://ethereum.foundation/), with the site-specific class removed. Its viewBox, paths, and colors are unchanged; it shares the homepage’s monochrome CSS treatment. Eda confirmed the Foundation work was consulting, not employment; “I’ve worked with” includes both employers and consulting clients.
 
 - `assets/logos/buidlguidl.svg`: unmodified [BuidlGuidl wordmark](https://buidlguidl.com/logo.svg), used in the official [BuidlGuidl homepage](https://buidlguidl.com/) header. The homepage’s static “Previously at” row represents Eda’s work history, not client relationships. Dark mode uses a CSS monochrome treatment for the wordmark’s readability.
 
