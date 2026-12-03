@@ -1,20 +1,25 @@
 /* One quiet, aligned column using the site's existing typography and palette. */
 .header-inner, main, .sidebar-footer { width: min(760px, calc(100% - 64px)); margin-inline: auto; }
 body { min-height: 100svh; display: flex; flex-direction: column; }
+html { scroll-padding-top: 112px; }
+.skip-link { z-index: 30; }
 .sidebar {
-  position: relative;
+  position: sticky;
   inset: auto;
+  top: 0;
   width: 100%;
   margin: 0;
   display: block;
   padding: 0;
   overflow: visible;
-  border-bottom: 1px solid var(--line);
-  border-bottom-color: color-mix(in srgb, var(--line) 65%, transparent);
+  border: 0;
   background: var(--paper);
-  z-index: 2;
+  z-index: 20;
 }
-.header-inner { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; padding: 24px 0; }
+.header-inner { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; padding: 24px 0; }
+.header-inner::before, .header-inner::after { content: ''; position: absolute; top: 20px; bottom: 20px; width: 1px; background: var(--line); pointer-events: none; }
+.header-inner::before { left: -24px; }
+.header-inner::after { right: -24px; }
 .identity { display: block; padding: 0; }
 .name { font: 600 22px/1.2 'DM Sans', sans-serif; letter-spacing: -.65px; }
 .navigation { grid-column: 2; grid-row: 1; display: flex; justify-content: flex-end; gap: 5px; margin: 0; padding: 0; border: 0; }
@@ -50,6 +55,7 @@ main { flex: 1; padding: 24px 0 40px; outline: 0; }
 .socials a { width: 36px; height: 36px; flex-basis: 36px; }
 .socials svg { width: 14px; height: 14px; }
 @media (min-width: 701px) and (max-width: 824px) {
+  html { scroll-padding-top: 160px; }
   .header-inner { grid-template-columns: 1fr auto; padding-bottom: 12px; }
   .identity { grid-column: 1; }
   .identity-actions { grid-column: 2; grid-row: 1; }
@@ -57,8 +63,11 @@ main { flex: 1; padding: 24px 0 40px; outline: 0; }
   .nav-link { padding-inline: 12px; }
 }
 @media (max-width: 700px) {
+  html { scroll-padding-top: 104px; }
   .header-inner, main, .sidebar-footer { width: calc(100% - 48px); }
   .header-inner { grid-template-columns: 1fr auto; gap: 0 8px; padding: 18px 0 16px; }
+  .header-inner::before { left: -12px; }
+  .header-inner::after { right: -12px; }
   .identity { grid-column: 1; display: block; }
   .identity-actions { grid-column: 2; grid-row: 1; gap: 6px; }
   .name { font-size: 22px; }
