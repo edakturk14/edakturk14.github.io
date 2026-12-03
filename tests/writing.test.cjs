@@ -1,0 +1,74 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+// Exercise the Writing enhancement independently of unrelated header controls.
+const source = '//' + fs.readFileSync('gallery.js', 'utf8').split('// Enhance only the Writing page;')[1].split('function restoreLegacyLink')[0];
+function writingPage() {
+  const node = (filter, id) => ({dataset:{writingFilter:filter}, id, hidden:false, attributes:{},
+    setAttribute(k,v) {this.attributes[k]=v;},
+    addEventListener(k,fn) {this[k]=fn;},
+    querySelector() {return {focus() {node.focused = id;}};},
+    scrollIntoView() {this.scrolled=true;},
+  });
+  const featured = ['ai','ai','marketing','marketing'].map((f,i) => node(f,`selected-${i}`));
+  const archive = Array.from({length:30}, (_,i) => node(i < 15 ? 'all' : 'crypto', `archive-${i}`));
+  const filters = ['all','ai','crypto','marketing'].map(f => Object.assign(node(),{dataset:{filter:f}}));
+  const elements = Object.fromEntries(['#selected-writing','#more-writing','.writing-show-more','#writing-results','.writing-filters'].map(k => [k,node()]));
+  const root = {dataset:{},querySelector:s=>elements[s],querySelectorAll:s=>s==='[data-filter]'?filters:s==='.writing-row'?archive:featured};
+  const handlers = {};
+  const windowHandlers = {};
+  const location = {hash:''};
+  const document = {querySelector:()=>root, getElementById:id=>archive.find(n=>n.id===id), addEventListener:(k,fn)=>{handlers[k]=fn;}};
+  const window = {addEventListener:(k,fn)=>{windowHandlers[k]=fn;},removeEventListener:k=>{delete windowHandlers[k];}};
+  vm.runInNewContext(source,{document,window,location,decodeURIComponent});
+  return {root,featured,archive,filters,elements,handlers,windowHandlers,location};
+}
+
+test('Writing starts with All, four selected cards and twelve archive rows', () => {
+  const p=writingPage();
+  assert.equal(p.featured.filter(n=>!n.hidden).length,4);
+  assert.equal(p.archive.filter(n=>!n.hidden).length,12);
+  assert.equal(p.filters[0].attributes['aria-pressed'],'true');
+  assert.equal(p.elements['.writing-show-more'].hidden,false);
+});
+test('all filters include the entire archive before pagination and hide empty sections', () => {
+  const p=writingPage();
+  p.filters[2].click();
+  assert.equal(p.elements['#selected-writing'].hidden,true);
+  assert.equal(p.archive.filter(n=>!n.hidden).length,12);
+  assert.equal(p.archive[15].hidden,false); // beyond All's initial batch
+  assert.equal(p.archive[0].hidden,true);
+  p.elements['.writing-show-more'].click();
+  assert.equal(p.archive.filter(n=>!n.hidden).length,15);
+  assert.equal(p.elements['.writing-show-more'].hidden,true);
+  p.filters[1].click();
+  assert.equal(p.featured.filter(n=>!n.hidden).length,2);
+  assert.equal(p.elements['#more-writing'].hidden,true);
+  p.filters[3].click();
+  assert.equal(p.featured.filter(n=>!n.hidden).length,2);
+  p.filters[0].click();
+  assert.equal(p.archive.filter(n=>!n.hidden).length,12);
+  assert.equal(p.elements['#selected-writing'].hidden,false);
+});
+test('legacy deep links reveal their archived post and navigation cleans up listeners', () => {
+  const p=writingPage();
+  p.location.hash='#archive-28'; p.windowHandlers.hashchange();
+  assert.equal(p.archive[28].hidden,false);
+  assert.equal(p.archive[28].scrolled,true);
+  p.handlers['site:before-render']();
+  assert.equal(p.windowHandlers.hashchange,undefined);
+});
+test('verified archive has no duplicates, valid categories and descending dates', async () => {
+  const {featuredWriting,archiveWriting,originalWriting,subscriptionURL}=await import('../content/writing.mjs');
+  assert.deepEqual(featuredWriting.map(p=>p.id),['chatgpt-question','jev','grok-bot','free-hat']);
+  const all=[...featuredWriting,...archiveWriting];
+  assert.equal(new Set(all.map(p=>p.url)).size,all.length);
+  assert.equal(new Set(all.map(p=>p.title.toLowerCase().replace(/[^a-z0-9]/g,''))).size,all.length);
+  for (const p of originalWriting) assert.equal(all.filter(x=>x.id===p.id).length,1);
+  assert.ok(archiveWriting.length>12);
+  assert.deepEqual(archiveWriting.map(p=>p.publishedAt),archiveWriting.map(p=>p.publishedAt).sort().reverse());
+  for (const p of all) assert.ok((p.category===null && p.topic===null) || (p.category==='Marketing & growth' && p.topic===null) || (p.category==='Technical explainer' && ['AI','Crypto'].includes(p.topic)));
+  assert.equal(subscriptionURL,'https://edatweets.substack.com/subscribe');
+});
