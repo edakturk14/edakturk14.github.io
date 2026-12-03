@@ -35,7 +35,7 @@
       if (!(event.key in targets)) return;
       event.preventDefault();
       const index = Math.max(0, Math.min(cards.length - 1, targets[event.key]));
-      cards[index].querySelector('a').focus({preventScroll:true});
+      cards[index].querySelector('a').focus();
       show(index);
     }, options);
     window.addEventListener('resize', update, options);
