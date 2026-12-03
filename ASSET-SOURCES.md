@@ -29,7 +29,6 @@ The grant and judging entries use original artwork from the organizations’ off
 The Work page groups longer videos (the podcast and series), talks and workshops (including demos), and projects and community work. The Web2 to Web3 card links to the full playlist supplied by Eda: https://www.youtube.com/watch?v=zuJ-elbo88E&list=PLJz1HruEnenAf80uOfDwBPqaliJkjKg69.
 
 - `assets/demo-hyperlane-opening.png`: the unedited opening frame at 0:00.1 from [Hyperlane’s MCP demo](https://x.com/hyperlane/status/1935063992827092996), captured from the video and selected by Eda from the preview options. Replaces the original AI artwork thumbnail with Eda presenting.
-- `assets/demo-hyperlane-interface.webp`: unedited frame at 2:22 from the same [published MCP demo](https://x.com/hyperlane/status/1935063992827092996), showing Claude's cross-chain message details instead of the portrait-only opening. Used only for the homepage preview; the full Selected Work page retains Eda's original thumbnail choice.
 - `assets/demo-onchainkit.jpg`: original video thumbnail from [Eda’s Scaffold-ETH 2 and OnchainKit demo](https://x.com/edatweets_/status/1823003723548762597). [Original image](https://pbs.twimg.com/ext_tw_video_thumb/1823002994163732480/pu/img/uzQuMZHpWvRMGUjT.jpg).
 
 ## Testimonial media
