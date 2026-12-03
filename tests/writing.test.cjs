@@ -19,11 +19,13 @@ function writingPage() {
   const root = {dataset:{},querySelector:s=>elements[s],querySelectorAll:s=>s==='[data-filter]'?filters:s==='.writing-row'?archive:featured};
   const handlers = {};
   const windowHandlers = {};
-  const location = {hash:''};
-  const document = {querySelector:()=>root, getElementById:id=>archive.find(n=>n.id===id), addEventListener:(k,fn)=>{handlers[k]=fn;}};
-  const window = {addEventListener:(k,fn)=>{windowHandlers[k]=fn;},removeEventListener:k=>{delete windowHandlers[k];}};
+  const location = {hash:'',href:'https://example.com/writing/'};
+  let currentRoot = root;
+  const document = {querySelector:()=>currentRoot, getElementById:id=>archive.find(n=>n.id===id), addEventListener:(k,fn)=>{handlers[k]=fn;}};
+  const history = {state:{},replaceState(state) {this.state=state;}};
+  const window = {history,scrollTo(position) {this.position=position;},addEventListener:(k,fn)=>{windowHandlers[k]=fn;},removeEventListener:k=>{delete windowHandlers[k];}};
   vm.runInNewContext(source,{document,window,location,decodeURIComponent});
-  return {root,featured,archive,filters,elements,handlers,windowHandlers,location};
+  return {root,featured,archive,filters,elements,handlers,windowHandlers,location,window,history,setRoot:next=>{currentRoot=next;}};
 }
 
 test('Writing starts with All, four selected cards and twelve archive rows', () => {
@@ -59,6 +61,20 @@ test('legacy deep links reveal their archived post and navigation cleans up list
   assert.equal(p.archive[28].scrolled,true);
   p.handlers['site:before-render']();
   assert.equal(p.windowHandlers.hashchange,undefined);
+});
+test('Back restores expanded archive state and reading position instead of jumping to the old hash', () => {
+  const p=writingPage();
+  p.location.hash='#archive-15'; p.windowHandlers.hashchange();
+  p.elements['.writing-show-more'].click();
+  p.history.state.edaScroll={x:0,y:2700};
+  p.archive[15].scrolled=false;
+  p.handlers['site:before-render']();
+  p.setRoot({...p.root}); // cached soft navigation imports a new DOM root
+  p.handlers['site:page-ready']({detail:{restoring:true}});
+  assert.equal(p.archive[29].hidden,false);
+  assert.equal(p.archive[15].scrolled,false);
+  assert.equal(p.window.position.top,2700);
+  assert.equal(p.window.position.left,0);
 });
 test('verified archive has no duplicates, valid categories and descending dates', async () => {
   const {featuredWriting,archiveWriting,originalWriting,subscriptionURL}=await import('../content/writing.mjs');
