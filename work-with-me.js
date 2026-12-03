@@ -17,7 +17,10 @@
     const offsets = new Map();
     const directions = new Map();
 
-    rows.forEach(row => {
+    rows.forEach((row, index) => {
+      const reverse = index % 2 === 1;
+      directions.set(row, reverse ? -1 : 1);
+      if (reverse && !preference.matches) row.scrollLeft = Math.max(0, row.scrollWidth - row.clientWidth);
       row.addEventListener('keydown', event => {
         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
           event.preventDefault();
@@ -34,7 +37,7 @@
       rows.forEach(row => {
         // Reverse at each end instead of appending duplicate quote cards.
         const maximum = Math.max(0, row.scrollWidth - row.clientWidth);
-        const next = (offsets.get(row) || 0) + (directions.get(row) || 1) * elapsed * 0.028;
+        const next = (offsets.get(row) || 0) + directions.get(row) * elapsed * 0.018;
         const offset = Math.max(0, Math.min(maximum, next));
         if (next >= maximum) directions.set(row, -1);
         else if (next <= 0) directions.set(row, 1);

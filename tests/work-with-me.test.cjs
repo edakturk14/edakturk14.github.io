@@ -27,7 +27,7 @@ function setup({reduced = false} = {}) {
   const document = new Element();
   const page = new Element();
   const section = new Element();
-  const rows = [new Element()];
+  const rows = [new Element(), new Element()];
   rows.forEach(row => row.append(new Element()));
   section.children = rows;
   section.selectors = {'.testimonial-row':rows};
@@ -82,9 +82,53 @@ test('quotes move at fractional speeds, reverse at the ends, and pause for readi
   assert.equal(s.frames.size, 1);
 });
 
+test('two rows start at opposite ends and drift in opposite directions without duplicating quotes', () => {
+  const s = setup();
+  const [first, second] = s.rows;
+  const maximum = second.scrollWidth - second.clientWidth;
+  assert.equal(first.scrollLeft, 0);
+  assert.equal(second.scrollLeft, maximum);
+  s.advance(100); s.advance(116);
+  assert.ok(first.scrollLeft > 0 && first.scrollLeft < 1);
+  assert.ok(second.scrollLeft < maximum && second.scrollLeft > maximum - 1);
+  s.rows.forEach(row => assert.equal(row.children.length, 1));
+  second.scrollLeft = 1;
+  s.document.emit('visibilitychange');
+  s.advance(200); s.advance(264);
+  assert.equal(second.scrollLeft, 0);
+  s.advance(328);
+  assert.ok(second.scrollLeft > 0);
+});
+
+test('hover, keyboard focus, and touch on either row pause both rows', () => {
+  const s = setup();
+  s.advance(100); s.advance(116);
+  const pause = () => {
+    assert.equal(s.frames.size, 0);
+    const offsets = s.rows.map(row => row.scrollLeft);
+    s.advance(200);
+    assert.deepEqual(s.rows.map(row => row.scrollLeft), offsets);
+  };
+  s.section.emit('pointerenter', {pointerType:'mouse'});
+  pause();
+  s.section.emit('pointerleave');
+  assert.equal(s.frames.size, 1);
+  s.section.emit('focusin', {target:s.rows[1]});
+  pause();
+  s.section.emit('focusout', {relatedTarget:s.rows[0]});
+  pause();
+  s.section.emit('focusout', {relatedTarget:null});
+  assert.equal(s.frames.size, 1);
+  s.document.emit('pointerdown', {pointerType:'touch', target:s.rows[1]});
+  pause();
+  s.document.emit('pointerdown', {pointerType:'touch', target:s.page});
+  assert.equal(s.frames.size, 1);
+});
+
 test('reduced motion stops auto-scroll, including live preference changes', () => {
   const s = setup({reduced:true});
   assert.equal(s.frames.size, 0);
+  s.rows.forEach(row => assert.equal(row.scrollLeft, 0));
   s.preference.matches = false;
   s.preference.emit('change');
   assert.equal(s.frames.size, 1);
@@ -93,22 +137,23 @@ test('reduced motion stops auto-scroll, including live preference changes', () =
   assert.equal(s.frames.size, 0);
 });
 
-test('arrow keys pan the focused region but never hide a focused source link', () => {
+test('arrow keys pan either focused row but never hide a focused source link', () => {
   const s = setup({reduced:true});
-  const row = s.rows[0];
-  row.emit('keydown', {key:'ArrowRight', target:row});
-  assert.equal(row.scrollLeft, 310);
-  row.emit('keydown', {key:'ArrowLeft', target:row});
-  assert.equal(row.scrollLeft, 0);
-  const link = {};
-  let prevented = 0;
-  for (const key of ['ArrowRight', 'ArrowLeft']) {
-    row.emit('keydown', {key, target:link, preventDefault:() => prevented++});
+  for (const row of s.rows) {
+    row.emit('keydown', {key:'ArrowRight', target:row});
+    assert.equal(row.scrollLeft, 310);
+    row.emit('keydown', {key:'ArrowLeft', target:row});
     assert.equal(row.scrollLeft, 0);
+    const link = {};
+    let prevented = 0;
+    for (const key of ['ArrowRight', 'ArrowLeft']) {
+      row.emit('keydown', {key, target:link, preventDefault:() => prevented++});
+      assert.equal(row.scrollLeft, 0);
+    }
+    assert.equal(prevented, 2);
+    row.emit('keydown', {key:'Enter', target:link, preventDefault:() => prevented++});
+    assert.equal(prevented, 2);
   }
-  assert.equal(prevented, 2);
-  row.emit('keydown', {key:'Enter', target:link, preventDefault:() => prevented++});
-  assert.equal(prevented, 2);
 });
 
 test('soft navigation cleans up animation without duplicating quotes or accumulating listeners', () => {
@@ -137,4 +182,8 @@ test('testimonials lead with Austin, include ETHIstanbul, and omit removed podca
   assert.doesNotMatch(html, /pumatheuma|Uma Roy|StaniKulechov|>Stani<|sreeramkannan|Sreeram Kannan/);
   assert.doesNotMatch(html, /testimonials-toggle/);
   assert.doesNotMatch(html, /Kind words from people I've worked with/);
+  assert.equal([...html.matchAll(/class="testimonial-row"/g)].length, 2);
+  assert.match(html, /row 1 of 2/);
+  assert.match(html, /row 2 of 2/);
+  assert.match(html, /Content that resonates with developers\./);
 });
