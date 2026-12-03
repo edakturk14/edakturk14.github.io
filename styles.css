@@ -1,4 +1,5 @@
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/dm-sans-regular.ttf) format('truetype')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/dm-sans-medium.ttf) format('truetype')}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/dm-sans-semibold.ttf) format('truetype')}
 :root{color-scheme:light;--ink:#292b29;--muted:#6f726d;--paper:#fff;--wash:#f2f2ee;--line:#e8e9e5;--sidebar:224px;--accent:#B88796;--accent-soft:#F3E5EA;--accent-focus:#915C6D;--accent-line:#D8BCC5}
 :root {
@@ -93,30 +94,30 @@ main {
 .masonry .gallery[data-section=events] { grid-auto-rows: 4px; }
 .card { min-width: 0; scroll-margin-block: 25px; }
 .card-inner { width: 100%; }
-.card-visual { aspect-ratio: 2 / 1; overflow: hidden; border-radius:6px; }
-.card-visual, .photo-slide img, .photo-viewer-image { outline:1px solid var(--image-outline); outline-offset:-1px; }
-.work-group .card-visual { aspect-ratio: 16 / 9; }
-.work-group[data-group=community] .card-visual { aspect-ratio: 1.6; }
-.card img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.55); transition: filter .35s, transform .45s; }
-.card:focus-within img { filter: saturate(.95); transform: scale(1.015); }
-#card-batches img { transform: scale(1.16); }
-#card-batches:focus-within img { transform: scale(1.175); }
-#card-turkish-contract-course img { transform: scale(1.12); }
-#card-turkish-contract-course:focus-within img { transform: scale(1.135); }
+.card-visual { aspect-ratio: 16 / 9; overflow: hidden; border-radius:6px; }
+.photo-slide img, .photo-viewer-image { outline:1px solid var(--image-outline); outline-offset:-1px; }
+.card img { display: block; width: 100%; height: 100%; object-fit: contain; filter: saturate(.55); transition: filter .35s; }
+.card:focus-within img { filter: saturate(.95); }
+/* Only photographic cards fill their frames; artwork and text covers stay
+   uncropped. Focal positions retain faces or the subject in each photo. */
+#card-hyperlane-mcp img { object-fit:cover; object-position:50% 40%; }
+#card-ethgunu img { object-position:50% 55%; }
+#card-ethgunu-stage img { object-fit:cover; object-position:50% 48%; }
+#card-fireside img { object-fit:cover; object-position:50% 52%; }
+#card-free-hat img { object-fit:cover; object-position:50% 70%; }
 .card-main-link { display: block; }
 .card-main-link:focus-visible :is(h2,h3) { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
 @media(hover:hover) {
-  .card:hover img { filter:saturate(.95); transform:scale(1.015); }
-  #card-batches:hover img { transform:scale(1.175); }
-  #card-turkish-contract-course:hover img { transform:scale(1.135); }
+  .card:hover img { filter:saturate(.95); }
   .card-main-link:hover :is(h2,h3) { text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px; }
 }
-.card-caption { position: relative; padding: 15px 0 0; }
-.card-caption :is(h2,h3) { margin: 0; font-size: 14px; font-weight: 400; line-height: 1.5; letter-spacing: -.1px; }
-.card-meta { margin: 7px 0 0; font-size: 10px; line-height: 1.6; color: var(--muted); }
-.card-description { margin: 15px 0 0; font-size: 12px; line-height: 1.85; color: var(--muted); }
-.card-links { display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; }
-.card-links:not(:empty) { margin-top: 13px; }
+.card-caption { position: relative; padding: 16px 0 0; letter-spacing:normal; }
+.card-caption :is(h2,h3) { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.4; letter-spacing:normal; }
+.card-meta { margin: 10px 0 0; font-size: 13px; font-weight:400; line-height: 1.5; color: var(--muted); }
+.card-description { margin: 10px 0 0; font-size: 15px; font-weight:400; line-height: 1.5; color: var(--muted); }
+.card-links { display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+.card-links:not(:empty) { margin-top: 10px; }
+.card-links .external-link { font-size:14px; font-weight:400; }
 .external-link { display: inline-flex; gap: 12px; align-items: baseline; font-size: 11px; padding: 3px 0; border-bottom: 1px solid var(--line); }
 @media(hover:hover) { .external-link:hover { border-color:var(--ink); } }
 .skip-link { position: fixed; top: 12px; left: 12px; padding: 8px 14px; background: var(--ink); color: var(--paper); z-index: 10; transform: translateY(-180%); }
@@ -165,17 +166,11 @@ main {
   .heading-divider { display: none; }
   .gallery, .work-grid { gap: 30px 18px; }
   .gallery[data-section=events] { gap: 16px; }
-  .card-caption { padding-top: 12px; }
-  .card-caption :is(h2,h3) { font-size: 12px; }
-  .card-meta { font-size: 9px; }
-  .card-description { font-size: 13px; }
+  .card-description { font-size: 16px; }
   .external-link { font-size: 11px; }
 }
 @media(max-width:480px) {
   .gallery:not([data-section=events]), .work-grid { grid-template-columns: minmax(0,1fr); }
-  .gallery:not([data-section=events]) .card-caption :is(h2,h3) { font-size: 15px; }
-  .gallery:not([data-section=events]) .card-meta { font-size: 11px; }
-  .gallery:not([data-section=events]) .external-link { font-size: 12px; }
 }
 /* Shared theme: near-black by default; retain an explicit light preference. */
 :root { --surface:#f8f8f9; --surface-hover:#f4f3f5; }

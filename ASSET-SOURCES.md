@@ -46,6 +46,8 @@ The single-row testimonial cards retain their original quotes and source posts. 
 
 Gallery cards use WebP derivatives in `assets/thumbnails/`, generated from the original assets above with `scripts/optimize_images.py` (480/960/1440px maximum widths, quality 85). These preserve the original artwork and aspect ratios; the existing CSS controls the displayed crop. Source assets and full-size photo links remain intact. The November 2026 update includes the latest ChatGPT explainer cover.
 
+- `assets/fonts/dm-sans-medium.ttf`: official weight-500 DM Sans from [Google Fonts](https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&display=swap), under the existing `assets/fonts/OFL-DM-Sans.txt` license. Used only by the Work/Writing card titles; the existing regular/semibold faces and other pages are unchanged.
+
 Run `npm run dev` (requires Node.js and Python 3), then visit http://127.0.0.1:3000. The site is plain HTML, CSS, and JavaScript with a dependency-free static generation step and no external runtime dependencies. No remote changes are needed to preview it.
 
 ## Builder Show image edit
