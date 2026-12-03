@@ -50,7 +50,7 @@ main { flex: 1; padding: 24px 0; outline: 0; }
 .home-intro, .bio, .about-photos { max-width: none; }
 #portfolio { margin: 12px 0 48px; }
 .gallery, .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 25px; }
-.sidebar-footer { display: flex; align-items: center; justify-content: flex-start; padding: 8px 0 20px; border:0; background: var(--paper); }
+.sidebar-footer { display: flex; align-items: center; justify-content: flex-start; padding: 8px 0 28px; border:0; background: var(--paper); }
 .socials { gap: 10px; max-width: none; margin: 0; }
 .socials a { width: 36px; height: 36px; flex-basis: 36px; }
 .socials svg { width: 14px; height: 14px; }
@@ -83,7 +83,7 @@ main { flex: 1; padding: 24px 0; outline: 0; }
   main { padding: 18px 0 20px; }
   .home-intro, .experience-page, .work-with-me, #portfolio { margin-block: 8px 36px; }
   .gallery, .work-grid { gap: 30px 18px; }
-  .sidebar-footer { padding: 8px 0 20px; }
+  .sidebar-footer { padding: 8px 0 28px; }
   .socials { gap: 12px; }
   .socials a { height: 44px; flex-basis: 40px; width: 40px; }
 }
@@ -141,9 +141,14 @@ main { flex: 1; padding: 24px 0; outline: 0; }
 .home-gallery-controls button:disabled { opacity:.3; cursor:default; }
 .home-gallery-controls button:not(:disabled):hover { color:var(--accent-focus); }
 .home-writing { margin-top:24px; }
-.home-contact { margin-top:28px; padding:0; overflow-wrap:anywhere; }
+.home-contact { margin-top:72px; padding:0; overflow-wrap:anywhere; }
 .home-contact .home-section-title { margin-bottom:14px; }
 .home-contact p { margin-bottom:0; }
+.home-writing p:last-child { margin-bottom:0; }
+/* Keep one source for the contact-to-icon gap. The 14px glyphs are centered
+   inside 36px targets (11px inset), or 44px mobile targets (15px inset). */
+main:has(.home-page) { padding-bottom:0; }
+body:has(.home-page) .sidebar-footer { padding-top:calc(88px - 11px); }
 @media(max-width:700px) {
   .home-page { margin:38px 0 0; }
   .home-page .home-intro h1 { font-size:clamp(32px, 6.5vw, 44px); line-height:1.16; letter-spacing:-1px; margin-bottom:24px; }
@@ -158,6 +163,8 @@ main { flex: 1; padding: 24px 0; outline: 0; }
   .home-work-heading { gap:12px; margin-bottom:20px; }
   .home-projects { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:calc(100% - 32px); gap:18px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:thin; padding-bottom:8px; }
   .home-project { scroll-snap-align:start; scroll-snap-stop:always; }
+  .home-contact { margin-top:44px; }
+  body:has(.home-page) .sidebar-footer { padding-top:calc(44px - 15px); }
 }
 
 /* Headings and space provide separation; ordinary paragraph links stay underlined. */
