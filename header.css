@@ -40,6 +40,7 @@ body { min-height: 100svh; display: flex; flex-direction: column; }
 .theme-option svg { width: 14px; height: 14px; }
 main { flex: 1; padding: 24px 0 40px; outline: 0; }
 .home-intro, .experience-page, .work-with-me { margin: 24px auto 48px; }
+.home-intro { margin-top: 40px; }
 .home-intro, .bio, .about-photos { max-width: none; }
 #portfolio { margin: 24px 0 48px; }
 .gallery, .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 25px; }
@@ -69,6 +70,7 @@ main { flex: 1; padding: 24px 0 40px; outline: 0; }
   .nav-link:last-child { margin-left: 0; }
   main { padding: 18px 0 35px; }
   .home-intro, .experience-page, .work-with-me, #portfolio { margin-block: 16px 36px; }
+  .home-intro { margin-top: 24px; }
   .gallery, .work-grid { gap: 30px 18px; }
   .sidebar-footer { padding: 14px 0; justify-content: center; }
   .socials { gap: 12px; }
