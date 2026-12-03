@@ -29,6 +29,7 @@ if (typeof document !== 'undefined') {
   const mobileViewport = window.matchMedia('(max-width: 700px)');
   const mobileMenu = $('.mobile-menu-toggle');
   const contactMenu = $('.header-contact');
+  let contactHadFocusOnPointerDown = false;
   const themeControls = $('.theme-controls');
 
   // Keep theme controls in the top bar at every size; social links live below main.
@@ -42,6 +43,12 @@ if (typeof document !== 'undefined') {
   }
   mobileMenu.addEventListener('click', () => setMobileMenu(mobileMenu.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('site:navigate', () => setMobileMenu(false));
+  contactMenu?.addEventListener('focusout', event => {
+    if (event.relatedTarget && !contactMenu.contains(event.relatedTarget)) contactMenu.open = false;
+  });
+  document.addEventListener('pointerdown', () => {
+    contactHadFocusOnPointerDown = contactMenu?.contains(document.activeElement) ?? false;
+  });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && contactMenu?.open) {
       contactMenu.open = false;
@@ -54,9 +61,11 @@ if (typeof document !== 'undefined') {
     }
   });
   document.addEventListener('click', event => {
+    const focusMovedToPage = contactHadFocusOnPointerDown && document.activeElement === document.body;
+    contactHadFocusOnPointerDown = false;
     if (!contactMenu?.open) return;
     if (contactMenu.contains(event.target) && !event.target.closest('a')) return;
-    const focusWasInside = contactMenu.contains(document.activeElement);
+    const focusWasInside = contactMenu.contains(document.activeElement) || focusMovedToPage;
     contactMenu.open = false;
     if (focusWasInside) contactMenu.querySelector('summary').focus();
   });
