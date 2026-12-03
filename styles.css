@@ -105,6 +105,9 @@ main {
 #card-ethgunu-stage img { object-fit:cover; object-position:50% 48%; }
 #card-fireside img { object-fit:cover; object-position:50% 52%; }
 #card-free-hat img { object-fit:cover; object-position:50% 70%; }
+/* These original 4:3 video thumbnails contain 16:9 artwork between black
+   letterbox bars. Cover clips only those bars, not the text or artwork. */
+#card-web2-web3 img, #card-ethcc-intents img, #card-seoul-workshop img { object-fit:cover; }
 .card-main-link { display: block; }
 .card-main-link:focus-visible :is(h2,h3) { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
 @media(hover:hover) {
