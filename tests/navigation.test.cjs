@@ -24,7 +24,7 @@ function setup({automatic = true} = {}) {
   function anchor(path, options = {}) {
     return {
       ...attributeNode(), href:new URL(path,origin).href, target:options.target || '',
-      hasAttribute(name) {return name === 'download' && !!options.download;},
+      hasAttribute(name) {return (name === 'download' && !!options.download) || (name === 'data-native-link' && !!options.native);},
       classList:{contains(name) {return options.skip && name === 'skip-link';}},
       closest() {return this;}
     };
@@ -136,7 +136,8 @@ test('modified clicks, downloads, external links, new tabs, skip links, and phot
   for (const [path,options] of [
     ['/work/',{metaKey:true}], ['/work/',{ctrlKey:true}], ['/work/',{shiftKey:true}], ['/work/',{altKey:true}],
     ['/work/',{button:1}], ['/work/',{target:'_blank'}], ['/work/',{download:true}],
-    ['https://other.example/work/',{}], ['mailto:hello@example.com',{}], ['/assets/photo.jpg',{}], ['/#main',{skip:true}]
+    ['https://other.example/work/',{}], ['mailto:hello@example.com',{}], ['/assets/photo.jpg',{}], ['/#main',{skip:true}],
+    ['/#selected-work',{native:true}]
   ]) assert.equal((await page.click(path,options)).defaultPrevented, false);
   assert.deepEqual(page.state.requests, []);
   assert.equal(page.state.pushes, 0);
