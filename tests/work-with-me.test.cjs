@@ -20,7 +20,7 @@ function setup({reduced = false} = {}) {
     append(child) { this.children.push(child); child.parent = this; }
     get firstElementChild() { return this.children[0]; }
     getBoundingClientRect() { return {width:1248}; }
-    scrollBy({left}) { this.scrollLeft += left; }
+    scrollBy({left}) { this.scrollLeft = Math.max(0, Math.min(this.scrollWidth - this.clientWidth, this.scrollLeft + left)); }
     querySelector(selector) { return this.selectors?.[selector]; }
     querySelectorAll(selector) { return this.selectors?.[selector] || []; }
   }
@@ -137,11 +137,14 @@ test('reduced motion stops auto-scroll, including live preference changes', () =
   assert.equal(s.frames.size, 0);
 });
 
-test('arrow keys pan either focused row but never hide a focused source link', () => {
+test('arrow keys cover either row without skipping text, including narrow screens and focused links', () => {
+  for (const width of [820, 264]) {
   const s = setup({reduced:true});
   for (const row of s.rows) {
+    row.clientWidth = width;
     row.emit('keydown', {key:'ArrowRight', target:row});
-    assert.equal(row.scrollLeft, 310);
+    assert.equal(row.scrollLeft, Math.min(row.scrollWidth - width, width * 0.8));
+    assert.ok(row.scrollLeft <= width);
     row.emit('keydown', {key:'ArrowLeft', target:row});
     assert.equal(row.scrollLeft, 0);
     const link = {};
@@ -153,6 +156,7 @@ test('arrow keys pan either focused row but never hide a focused source link', (
     assert.equal(prevented, 2);
     row.emit('keydown', {key:'Enter', target:link, preventDefault:() => prevented++});
     assert.equal(prevented, 2);
+  }
   }
 });
 
