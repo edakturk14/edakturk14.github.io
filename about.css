@@ -9,13 +9,11 @@
 .home-page .home-contact {
   max-width: 720px;
   margin-top: 56px;
-  font-size: 17px;
   line-height: 1.65;
 }
 .home-background > .bio,
 .home-page .home-contact {
   max-width: 68ch;
-  font-size: 17px;
   line-height: 1.65;
 }
 .home-background .home-section-title,
@@ -43,6 +41,7 @@
 }
 .home-page .home-contact {
   margin-top: 48px;
+  font-size: 17px;
 }
 .home-background .about-photos {
   --photo-height: 180px;
@@ -95,7 +94,6 @@
 }
 @media (max-width: 700px) {
   .home-page .home-background { margin-top: 48px; }
-  .home-background > .bio,
   .home-page .home-contact { font-size: 16px; }
   .home-background .home-section-title,
   .home-contact .home-section-title { font-size: 24px; }

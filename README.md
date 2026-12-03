@@ -73,7 +73,7 @@ Events is removed from navigation and the sitemap. The old `/events/` URL redire
 
 ## About photos
 
-The About background and contact sections use scoped styles in `about.css`, with 16–17px text, a 68ch reading measure, and restrained blue links. The 13 distinct photos keep their existing sources, order, and uncropped natural proportions, with a shared 180px desktop / 148px mobile height, consistent gaps, and subtle 1.5° tilts. The strip moves at 18 pixels per second after its entrance and pauses for hover or keyboard focus anywhere in the carousel, touch, or the explicit pause control. Selecting a photo opens an animated, full-photo dialog with Previous, Next, Close, arrow-key navigation, and Escape. Focus returns to the selected original photo on close. Both motion features respect reduced-motion preferences. Other page layouts are unaffected.
+The About background and contact sections use scoped styles in `about.css`, with a 68ch reading measure and restrained blue links. Background text follows the shared homepage type; contact text is 16–17px. The 13 distinct photos keep their existing sources, order, and uncropped natural proportions, with a shared 180px desktop / 148px mobile height, consistent gaps, and subtle 1.5° tilts. The strip moves at 18 pixels per second after its entrance and pauses for hover or keyboard focus anywhere in the carousel, touch, or the explicit pause control. Selecting a photo opens an animated, full-photo dialog with Previous, Next, Close, arrow-key navigation, and Escape. Focus returns to the selected original photo on close. Both motion features respect reduced-motion preferences. Other page layouts are unaffected.
 
 
 ## Services layout
