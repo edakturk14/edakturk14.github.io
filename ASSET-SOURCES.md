@@ -31,6 +31,17 @@ The Work page groups longer videos (the podcast and series), talks and workshops
 - `assets/demo-hyperlane-opening.png`: the unedited opening frame at 0:00.1 from [Hyperlane’s MCP demo](https://x.com/hyperlane/status/1935063992827092996), captured from the video and selected by Eda from the preview options. Replaces the original AI artwork thumbnail with Eda presenting.
 - `assets/demo-onchainkit.jpg`: original video thumbnail from [Eda’s Scaffold-ETH 2 and OnchainKit demo](https://x.com/edatweets_/status/1823003723548762597). [Original image](https://pbs.twimg.com/ext_tw_video_thumb/1823002994163732480/pu/img/uzQuMZHpWvRMGUjT.jpg).
 
+## Testimonial media
+
+The single-row testimonial cards retain their original quotes and source posts. Images are local WebP copies, displayed uncropped; no X widgets, remote image requests, or third-party scripts are required at runtime.
+
+- `assets/testimonials/ethereum-course.webp`: the YouTube playlist preview from [Austin Griffith's post](https://x.com/austingriffith/status/1570794474812633088), linking to the original Web2 to Web3 playlist.
+- `assets/testimonials/eigenlayer-landscape.webp`: the attached EigenLayer AVS ecosystem diagram in [Nader Dabit's post](https://x.com/dabit3/status/1817912307453735112).
+- `assets/testimonials/devcon-award.webp`: the attached award-stage photograph in [ETHIstanbul's post](https://x.com/ETHIstanbul/status/1581016882639179777).
+- `assets/testimonials/mina-zkapps.webp`: the original Open Graph cover from [the Mina article linked in the quoted post](https://eda.hashnode.dev/zero-knowledge-building-zkapps-mina-protocol).
+- `assets/testimonials/lens-guide.webp`: the original Open Graph cover from [the Lens article linked in the quoted post](https://eda.hashnode.dev/web3-social-and-building-withlens-protocol).
+- `assets/testimonials/avatar-*.webp`: the six X authors' public profile images returned alongside those original posts by X's public syndication endpoint. Narb's non-X transcript testimonial retains its initial avatar. Jon's quoted post links to an article but has no attached photo; it uses a text link preview rather than an invented image.
+
 ## Local preview
 
 Gallery cards use WebP derivatives in `assets/thumbnails/`, generated from the original assets above with `scripts/optimize_images.py` (480/960/1440px maximum widths, quality 85). These preserve the original artwork and aspect ratios; the existing CSS controls the displayed crop. Source assets and full-size photo links remain intact. The November 2026 update includes the latest ChatGPT explainer cover.
