@@ -18,7 +18,10 @@ function setup({reduced = false, desktop = false} = {}) {
   })[selector]};
   const gallery = new EventTarget();
   Object.assign(gallery, {scrollLeft:0, scrollWidth:desktop ? 1200 : 966, clientWidth:desktop ? 1200 : 342});
-  gallery.querySelectorAll = () => [0, 328, 656].map(offsetLeft => ({offsetLeft}));
+  const focused = [];
+  gallery.querySelectorAll = () => [0, 328, 656].map((offsetLeft, index) => ({
+    offsetLeft, querySelector:() => ({focus:() => focused.push(index)})
+  }));
   const moves = [];
   gallery.scrollTo = options => {
     moves.push(options);
@@ -35,7 +38,7 @@ function setup({reduced = false, desktop = false} = {}) {
     gallery.dispatchEvent(event);
     return event;
   }
-  return {document, window, previous, next, controls, status, gallery, moves, click, key};
+  return {document, window, previous, next, controls, status, gallery, moves, focused, click, key};
 }
 
 test('mobile gallery stays still until interaction, advances through all projects, and stops at either end', () => {
@@ -62,9 +65,11 @@ test('mobile gallery stays still until interaction, advances through all project
 test('arrow and boundary keys work without motion for reduced-motion users; modified keys remain native', () => {
   const s = setup({reduced:true});
   assert.equal(s.key('ArrowRight').defaultPrevented, true);
+  assert.equal(s.focused.at(-1), 1);
   assert.equal(s.moves.at(-1).behavior, 'auto');
   s.key('End');
   assert.equal(s.gallery.scrollLeft, 624);
+  assert.equal(s.focused.at(-1), 2);
   s.key('Home');
   assert.equal(s.gallery.scrollLeft, 0);
   assert.equal(s.key('ArrowRight', {ctrlKey:true}).defaultPrevented, false);

@@ -30,11 +30,13 @@
     next.addEventListener('click', () => show(current() + 1), options);
     gallery.addEventListener('scroll', update, {...options, passive:true});
     gallery.addEventListener('keydown', event => {
-      if (event.target !== gallery || controls.hidden || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (controls.hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       const targets = {ArrowLeft:current() - 1, ArrowRight:current() + 1, Home:0, End:cards.length - 1};
       if (!(event.key in targets)) return;
       event.preventDefault();
-      show(targets[event.key]);
+      const index = Math.max(0, Math.min(cards.length - 1, targets[event.key]));
+      cards[index].querySelector('a').focus({preventScroll:true});
+      show(index);
     }, options);
     window.addEventListener('resize', update, options);
     update();
