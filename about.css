@@ -2,6 +2,9 @@
 :root:has(.home-page) {
   --about-link: #274cc8;
 }
+:root[data-theme="light"]:has(.home-page) {
+  --paper: #fff;
+}
 :root[data-theme="dark"]:has(.home-page) {
   --paper: #181a1e;
   --ink: #f1f2f4;

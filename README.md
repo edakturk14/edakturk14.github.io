@@ -69,11 +69,11 @@ Events is removed from navigation and the sitemap. The old `/events/` URL redire
 
 ## Site icon
 
-`favicon.svg` is the source for the blue gradient circle. The matching multi-size ICO and white-backed Apple touch icon are committed assets. Icon URLs in `content/layout.html` are versioned to refresh browser caches.
+`favicon.svg` is the source for the flat cobalt (#274CC8) serif E, drawn as a path on a softly rounded white square to match the supplied option 04 reference. The matching 16/32/48/64px ICO and 180px white-backed Apple touch icon are committed assets. Icon URLs in `content/layout.html` are versioned to refresh browser caches.
 
 ## About photos
 
-The About page includes 13 distinct photos from talks, community events, Hyperlane, and The Builder Show in a compact, caption-free collage with uncropped natural image proportions, individually chosen heights, varied left/right tilts, overlapping edges, and a one-by-one entrance. It moves at 38 pixels per second after the entrance and pauses for hover, keyboard focus, touch, or the explicit pause control. Selecting a photo opens an animated, full-photo dialog with Previous, Next, Close, arrow-key navigation, and Escape. Focus returns to the selected original photo on close. Both motion features respect reduced-motion preferences.
+The About background and contact sections use scoped styles in `about.css`, with 16–17px text, a 68ch reading measure, and restrained blue links. The 13 distinct photos keep their existing sources, order, and uncropped natural proportions, with a shared 180px desktop / 148px mobile height, consistent gaps, and subtle 1.5° tilts. The strip moves at 18 pixels per second after its entrance and pauses for hover or keyboard focus anywhere in the carousel, touch, or the explicit pause control. Selecting a photo opens an animated, full-photo dialog with Previous, Next, Close, arrow-key navigation, and Escape. Focus returns to the selected original photo on close. Both motion features respect reduced-motion preferences. Other page layouts are unaffected.
 
 
 ## Services layout
