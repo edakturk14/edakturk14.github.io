@@ -19,7 +19,7 @@
     history.replaceState({...history.state, edaScroll:{x:window.scrollX, y:window.scrollY}}, '', location.href);
   }
   function destinationFor(link) {
-    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self') || link.classList.contains('skip-link')) return null;
+    if (!link || link.hasAttribute('download') || link.hasAttribute('data-native-link') || (link.target && link.target !== '_self') || link.classList.contains('skip-link')) return null;
     const url = new URL(link.href, location.href);
     return url.origin === location.origin && routes.has(url.pathname) ? url : null;
   }
