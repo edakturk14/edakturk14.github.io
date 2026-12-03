@@ -45,12 +45,14 @@ if (typeof document !== 'undefined') {
   $('.skip-link')?.addEventListener('click', () => setMobileMenu(false));
   document.addEventListener('site:navigate', () => setMobileMenu(false));
   contactMenu?.addEventListener('focusout', event => {
-    if (event.relatedTarget && !contactMenu.contains(event.relatedTarget)) contactMenu.open = false;
+    // Pointer dismissal waits for click so an in-flow menu cannot move its target mid-gesture.
+    if (!contactHadFocusOnPointerDown && event.relatedTarget && !contactMenu.contains(event.relatedTarget)) contactMenu.open = false;
   });
   document.addEventListener('pointerdown', () => {
     contactHadFocusOnPointerDown = contactMenu?.contains(document.activeElement) ?? false;
   });
   document.addEventListener('keydown', event => {
+    contactHadFocusOnPointerDown = false;
     if (event.key === 'Escape' && contactMenu?.open) {
       contactMenu.open = false;
       contactMenu.querySelector('summary').focus();
