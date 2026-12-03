@@ -1,7 +1,7 @@
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/dm-sans-regular.ttf) format('truetype')}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/dm-sans-medium.ttf) format('truetype')}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/dm-sans-semibold.ttf) format('truetype')}
-:root{color-scheme:light;--ink:#292b29;--muted:#6f726d;--paper:#fff;--wash:#f2f2ee;--line:#e8e9e5;--sidebar:224px;--accent:#B88796;--accent-soft:#F3E5EA;--accent-focus:#915C6D;--accent-line:#D8BCC5}
+:root{color-scheme:light;--ink:#272727;--muted:#6f726d;--paper:#fafafa;--wash:#f2f2ee;--line:#e8e9e5;--sidebar:224px;--accent:#B88796;--accent-soft:#F3E5EA;--accent-focus:#915C6D;--accent-line:#D8BCC5}
 :root {
   --image-outline:oklch(0 0 0 / 0.1);
   --shadow-border:0 0 0 1px oklch(0 0 0 / 0.06),0 1px 2px -1px oklch(0 0 0 / 0.06),0 2px 4px 0 oklch(0 0 0 / 0.04);
@@ -172,9 +172,9 @@ main {
 @media(max-width:480px) {
   .gallery:not([data-section=events]), .work-grid { grid-template-columns: minmax(0,1fr); }
 }
-/* Shared theme: near-black by default; retain an explicit light preference. */
+/* Shared theme: charcoal by default; retain an explicit light preference. */
 :root { --surface:#f8f8f9; --surface-hover:#f4f3f5; }
-:root[data-theme="dark"] { color-scheme:dark; --paper:#111111; --ink:#f0f0f0; --muted:#b5b5b5; --wash:#1a1a1a; --line:#303030; --accent:#d6a8b8; --accent-soft:#2b2327; --accent-focus:#e0b4c4; --accent-line:#65505f; --surface:#1b1b1b; --surface-hover:#242424; }
+:root[data-theme="dark"] { color-scheme:dark; --paper:#1c1c1c; --ink:#e8e8e6; --muted:#b5b5b5; --wash:#1a1a1a; --line:#303030; --accent:#d6a8b8; --accent-soft:#2b2327; --accent-focus:#e0b4c4; --accent-line:#65505f; --surface:#1b1b1b; --surface-hover:#242424; }
 :root[data-theme="dark"] { --image-outline:oklch(1 0 0 / 0.1); --shadow-border:0 0 0 1px oklch(1 0 0 / 0.08); --shadow-border-hover:0 0 0 1px oklch(1 0 0 / 0.13); }
 :root[data-theme="dark"] .company-logo { background:#fff; border-radius:4px; padding:2px; }
 .identity-actions { display:flex; align-items:center; gap:4px; }
