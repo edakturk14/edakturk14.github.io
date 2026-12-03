@@ -245,19 +245,24 @@ main {
   from { clip-path:circle(0px at var(--theme-x) var(--theme-y)); }
   to { clip-path:circle(var(--theme-radius) at var(--theme-x) var(--theme-y)); }
 }
-/* Page-scoped services: one equally weighted list, without decorative rows. */
+/* Page-scoped services: four static, equally weighted cards. */
 #work-with-me { width:100%; scroll-margin-top:28px; }
 .work-with-me h1 { margin:0 0 10px; font-size:32px; font-weight:400; line-height:1.4; letter-spacing:-.9px; }
 .services-intro { max-width:590px; margin:0; color:var(--muted); font-size:15px; line-height:1.85; }
 .project-jump { display:inline-flex; align-items:center; gap:6px; margin-top:18px; padding:4px 0; border-bottom:1px solid var(--accent-line); font-size:13px; }
 @media(hover:hover) { .project-jump:hover { border-color:var(--ink); } }
+.work-with-me .project-jump { padding:9px 15px; border:0; border-radius:5px; background:var(--ink); color:var(--paper); font-size:12px; }
+.work-with-me .project-jump:hover { background:var(--muted); text-decoration:none; }
 .email-emoji { font-size:12px; line-height:1; }
-.work-with-me .services-grid { display:grid; row-gap:36px; margin-top:34px; }
-.work-with-me .services-title { margin:0; color:var(--muted); font-size:13px; font-weight:400; line-height:1.5; }
-.work-with-me .service-card { display:grid; grid-template-columns:240px minmax(0,1fr); column-gap:32px; align-items:baseline; min-width:0; padding:0; border:0; }
-.work-with-me .service-card h3 { max-width:none; margin:0; font-size:19px; font-weight:500; line-height:1.5; letter-spacing:-.15px; }
-.work-with-me .service-card p { max-width:640px; margin:0; color:var(--muted); font-size:16px; font-weight:400; line-height:1.5; }
-.work-with-me .services-invitation { max-width:640px; margin:32px 0 0; color:var(--muted); font-size:16px; line-height:1.5; }
+.work-with-me .services-grid { max-width:1040px; margin-top:34px; }
+.work-with-me .services-title { margin:0 0 32px; color:var(--muted); font-size:13px; font-weight:400; line-height:1.5; }
+.work-with-me .services-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.work-with-me .service-card { min-width:0; padding:32px; border:1px solid var(--line); border-radius:12px; background:var(--surface-hover); box-shadow:none; transition:none; animation:none; }
+.work-with-me .service-card h3 { max-width:none; margin:0 0 14px; font-size:20px; font-weight:500; line-height:1.5; letter-spacing:-.15px; }
+.work-with-me .service-card p, .work-with-me .service-card ul { max-width:640px; margin:0; color:var(--muted); font-size:16px; font-weight:400; line-height:1.5; }
+.work-with-me .service-card ul { margin-top:20px; padding:20px 0 0 20px; border-top:1px solid var(--line); }
+.work-with-me .service-card li + li { margin-top:8px; }
+.work-with-me .services-invitation { max-width:640px; margin:64px 0 0; color:var(--muted); font-size:14px; line-height:1.5; }
 .work-with-me .services-working { margin-top:56px; }
 .work-with-me .services-working h2 { margin:0; font-size:22px; font-weight:400; letter-spacing:-.5px; line-height:1.4; }
 .work-with-me .services-working p { max-width:640px; margin:12px 0 0; color:var(--muted); font-size:16px; line-height:1.5; }
@@ -306,7 +311,8 @@ main {
   .work-with-me h1 { font-size:27px; margin-bottom:8px; }
   .services-intro { font-size:14px; }
   .work-with-me .services-grid { margin-top:28px; }
-  .work-with-me .service-card { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .work-with-me .services-cards { grid-template-columns:minmax(0,1fr); }
+  .work-with-me .service-card { padding:28px; }
   .work-with-me .services-working { margin-top:40px; }
   .work-with-me .services-working h2 { font-size:20px; }
   .testimonials { margin-top:48px; }

@@ -4,19 +4,19 @@ const {readFileSync} = require('node:fs');
 const {runInNewContext} = require('node:vm');
 const source = readFileSync(require.resolve('../work-with-me.js'), 'utf8');
 
-test('services use the supplied introduction and exactly four equally marked-up entries in order', () => {
+test('services use the supplied introduction and exactly four cards with exact summaries and three bullets each', () => {
   const html = readFileSync(require.resolve('../content/work-with-me.html'), 'utf8');
   assert.match(html, /<p class="services-intro">I work with founders and teams on content, marketing, and growth for developer tools and AI products\.<\/p>/);
-  const services = [...html.matchAll(/<article class="service-card">\s*<h3>(.*?)<\/h3>\s*<p>(.*?)<\/p>\s*<\/article>/g)]
-    .map(([, title, description]) => [title.replaceAll('&amp;', '&'), description]);
+  const services = [...html.matchAll(/<article class="service-card">\s*<h3>(.*?)<\/h3>\s*<p class="service-summary">(.*?)<\/p>\s*<ul>([\s\S]*?)<\/ul>\s*<\/article>/g)]
+    .map(([, title, summary, list]) => [title.replaceAll('&amp;', '&'), summary, [...list.matchAll(/<li>(.*?)<\/li>/g)].map(([, text]) => text)]);
   assert.deepEqual(services, [
-    ['Content', 'Content strategy, articles, tutorials, newsletters, and product walkthroughs. I help decide what’s worth creating and take it from idea to publication. This includes sponsored deep dives and walkthroughs shared through my newsletter and X.'],
-    ['Product launches', 'Launch messaging, announcements, technical explainers, and demos. Help developers understand what’s new, why it matters, and how to get started.'],
-    ['Developer onboarding', 'Reviewing the path from signup to a working integration, identifying where developers get stuck, and improving docs, quickstarts, and examples.'],
-    ['DevRel & growth strategy', 'Developer outreach, community programs, and event strategy, including hackathons. I help plan how developers discover and build with your product through events, technical talks, workshops, and educational content.']
+    ['Content', 'From content strategy to publication.', ['Articles, tutorials, and newsletters', 'Product walkthroughs', 'Sponsored deep dives and walkthroughs on my newsletter and X']],
+    ['Product launches', 'Explain what’s new and help developers get started.', ['Launch messaging', 'Announcements and technical explainers', 'Product demos']],
+    ['Developer onboarding', 'Help developers get from signup to a working integration.', ['Onboarding reviews', 'Documentation and quickstarts', 'Practical examples']],
+    ['DevRel & growth strategy', 'Plan how developers discover and build with your product.', ['Developer outreach and community programs', 'Event and hackathon strategy', 'Technical talks, workshops, and education']]
   ]);
   assert.equal([...html.matchAll(/class="service-card"/g)].length, 4);
-  assert.doesNotMatch(html, /Also available|Technical content|Onboarding Flow Design|Content that resonates with developers/);
+  assert.doesNotMatch(html, /Also available|Technical content|Onboarding Flow Design|Content that resonates with developers|I help decide what’s worth creating|Reviewing the path from signup|Identifying where to focus/);
 });
 
 test('project information precedes testimonials and a blank email enquiry at the bottom', () => {
@@ -27,7 +27,7 @@ test('project information precedes testimonials and a blank email enquiry at the
     assert.ok(positions.every((position, i) => position >= 0 && (i === 0 || position > positions[i - 1])), `Incorrect section order: ${path}`);
     assert.match(html, /<p class="services-invitation">Have something else in mind\? Tell me what you’re building and where you need help\.<\/p>/);
     assert.match(html, /<h2 id="working-together-title">Working together<\/h2>\s*<p>I work on individual projects and ongoing collaborations\. We’ll start by discussing your product, audience, and priorities, then agree on the scope, deliverables, timeline, and pricing\.<\/p>/);
-    assert.match(html, /<a class="project-jump" href="#project-enquiry">Reach out<\/a>/);
+    assert.match(html, /<a class="project-jump"[^>]*href="#project-enquiry"[^>]*>Reach out<\/a>/);
     assert.match(html, /<h2 id="contact-title">Tell me about your project<\/h2>\s*<p>Tell me what you’re building and where you need help\.<\/p>/);
     assert.match(html, /<a class="contact-email" href="mailto:edakturk19@gmail\.com">Email me ↗<\/a>/);
     for (const [, address] of html.matchAll(/href="(mailto:[^"]+)"/g)) assert.ok(!address.includes('?'), 'Email must not prefill a questionnaire, subject, or body');
