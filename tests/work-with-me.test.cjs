@@ -136,5 +136,5 @@ test('testimonials lead with Austin, include ETHIstanbul, and omit removed podca
   assert.equal(new Set(links).size, links.length);
   assert.doesNotMatch(html, /pumatheuma|Uma Roy|StaniKulechov|>Stani<|sreeramkannan|Sreeram Kannan/);
   assert.doesNotMatch(html, /testimonials-toggle/);
-  assert.match(html, /<p>Kind words from people I've worked with<\/p>/);
+  assert.doesNotMatch(html, /Kind words from people I've worked with/);
 });
