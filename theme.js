@@ -1,8 +1,11 @@
 // Runs before styles so a remembered preference never flashes the wrong theme.
 (() => {
   const root = document.documentElement;
-  let theme = 'light';
-  try { if (localStorage.getItem('eda-theme') === 'dark') theme = 'dark'; } catch {}
+  let theme = 'dark';
+  try {
+    const saved = localStorage.getItem('eda-theme');
+    if (saved === 'light' || saved === 'dark') theme = saved;
+  } catch {}
   root.dataset.theme = theme;
   function connectControls() {
     const controls = document.querySelector('.theme-controls');
@@ -13,7 +16,7 @@
     function render() {
       const dark = root.dataset.theme === 'dark';
       buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.setTheme === root.dataset.theme)));
-      if (meta) meta.setAttribute('content', dark ? '#10151e' : '#ffffff');
+      if (meta) meta.setAttribute('content', dark ? '#080808' : '#f5f3ed');
     }
     function applyTheme(next) {
       root.dataset.theme = next;

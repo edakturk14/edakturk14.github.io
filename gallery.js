@@ -28,17 +28,10 @@ if (typeof document !== 'undefined') {
   const $ = selector => document.querySelector(selector);
   const mobileViewport = window.matchMedia('(max-width: 700px)');
   const mobileMenu = $('.mobile-menu-toggle');
-  const socialFooter = $('#site-socials');
   const themeControls = $('.theme-controls');
 
-  function placeSocialFooter() {
-    // Keep the same theme controls reachable in the mobile header.
-    if (themeControls) {
-      if (mobileViewport.matches) $('.identity-actions').insertBefore(themeControls, mobileMenu);
-      else socialFooter.append(themeControls);
-    }
-    (mobileViewport.matches ? document.body : $('.sidebar')).append(socialFooter);
-  }
+  // Keep theme controls in the top bar at every size; social links live below main.
+  if (themeControls) $('.identity-actions').insertBefore(themeControls, mobileMenu);
   function setMobileMenu(open) {
     $('.sidebar').dataset.menuOpen = String(open);
     mobileMenu.setAttribute('aria-expanded', String(open));
@@ -55,10 +48,8 @@ if (typeof document !== 'undefined') {
   });
   mobileViewport.addEventListener('change', () => {
     setMobileMenu(false);
-    placeSocialFooter();
     if (!mobileViewport.matches && document.activeElement === mobileMenu) $('.name').focus();
   });
-  placeSocialFooter();
   document.documentElement.classList.add('enhanced');
 
 }

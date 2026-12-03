@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#080808" />
   <title>Selected Work — Eda Akturk</title>
   <meta name="description" content="Developer programs, videos, demos, and talks by Eda Akturk. BuidlGuidl Batches, The Builder Show, Hyperlane, and more." />
   <meta property="og:title" content="Selected Work — Eda Akturk" />
@@ -14,12 +14,14 @@
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:site" content="@edatweets_" />
-  <script src="/theme.js?v=20261119-sidebar-reveal-1"></script>
-  <link rel="stylesheet" href="/styles.css?v=20261119-services-heading-1" />
+  <script src="/theme.js?v=20261203-ascii-1"></script>
+  <link rel="preload" href="/assets/fonts/geist-pixel-square.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css?v=20261203-ascii-1" />
+  <link rel="stylesheet" href="/ascii.css?v=20261203-ascii-1" />
   <link rel="icon" href="/favicon.ico?v=blue-orb-1" sizes="16x16 32x32 48x48 64x64" />
   <link rel="icon" href="/favicon.svg?v=blue-orb-1" type="image/svg+xml" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=blue-orb-1" sizes="180x180" />
-  <script src="/gallery.js?v=20261119-soft-navigation-1" defer></script>
+  <script src="/gallery.js?v=20261203-ascii-1" defer></script>
   <script src="/navigation.js?v=20261119-soft-navigation-1" defer></script>
   <script src="/photo-carousel.js?v=20261119-soft-navigation-1" defer></script>
   <script src="/motion.js?v=20261119-soft-navigation-1" defer></script>
@@ -28,16 +30,13 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <p id="page-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
-  <aside class="sidebar" aria-label="About Eda and navigation">
-    <header class="identity">
+  <header class="sidebar" aria-label="About Eda and navigation">
+    <div class="identity">
       <div class="identity-details">
         <a class="name" href="/">Eda Akturk<span class="name-dot">.</span></a>
         <p class="identity-location">Brooklyn, New York</p>
       </div>
-      <div class="identity-actions">
-        <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg></button>
-      </div>
-    </header>
+    </div>
     <nav aria-label="Main navigation" class="navigation" id="site-navigation">
       <a class="nav-link" href="/"><svg class="nav-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span>About</span></a>
       <a class="nav-link" href="/experience/"><svg class="nav-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span>Experience</span></a>
@@ -45,24 +44,10 @@
       <a class="nav-link" href="/writing/"><svg class="nav-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span>Writing</span></a>
       <a class="nav-link" href="/work-with-me/"><svg class="nav-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span>Work with me</span></a>
     </nav>
-    <footer class="sidebar-footer" id="site-socials">
-      <div class="socials">
-        <a href="https://x.com/edatweets_" target="_blank" rel="noopener noreferrer" aria-label="Eda on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l8.2-9.5L.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.4 3.9H4.6L17.8 20Z"/></svg></a>
-        <a href="https://www.linkedin.com/in/eda-akturk-a9624b105/" target="_blank" rel="noopener noreferrer" aria-label="Eda on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.7 2 2 2.67 2 3.5v17c0 .83.7 1.5 1.55 1.5h16.9c.86 0 1.55-.67 1.55-1.5v-17c0-.83-.69-1.5-1.55-1.5ZM8 19H5V9h3v10ZM6.5 7.7a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-5c0-1.2-.02-2.75-1.68-2.75-1.68 0-1.94 1.31-1.94 2.66V19h-3V9h2.88v1.37h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.6V19H19Z"/></svg></a>
-        <a href="https://github.com/edakturk14" target="_blank" rel="noopener noreferrer" aria-label="Eda on GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15A10.75 10.75 0 0 1 12 6.16c.96 0 1.92.13 2.82.38 2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.04.76 2.1v3.09c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a>
-        <a href="https://edatweets.substack.com/" target="_blank" rel="noopener noreferrer" aria-label="Eda’s Substack" title="Substack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18v2H3V2Zm0 4h18v2H3V6Zm0 4h18v13l-9-5-9 5V10Z"/></svg></a>
-        <a href="mailto:edakturk19@gmail.com" aria-label="Email Eda" title="Get in touch"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><rect x="2.5" y="4.5" width="19" height="15" rx="1" stroke="currentColor" stroke-width="1.6"/><path d="m3 6 9 7 9-7" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <div class="identity-actions">
+        <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg></button>
       </div>
-      <div class="theme-controls" role="group" aria-label="Color theme" hidden>
-        <button class="theme-option" type="button" data-set-theme="light" aria-pressed="true" aria-label="Light mode" title="Light mode">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-        </button>
-        <button class="theme-option" type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13a8.5 8.5 0 0 1-9.5-9.5A8.5 8.5 0 1 0 20.5 13Z"/></svg>
-        </button>
-      </div>
-    </footer>
-  </aside>
+  </header>
   <main id="main" tabindex="-1">
 <section id="portfolio" aria-labelledby="section-title"><div class="gallery-heading sr-only"><div class="gallery-heading-main"><h1 id="section-title">Selected Work</h1></div><span id="item-count" aria-hidden="true">13</span></div><div class="gallery" id="gallery" data-section="work"><section class="work-group" id="work-community" data-group="community" aria-labelledby="work-community-title"><h2 class="work-group-title" id="work-community-title">Projects and Community</h2><div class="work-grid"><article class="card" id="card-batches"><div class="card-inner"><div class="card-visual"><img src="/assets/thumbnails/batches-onboarding-480.webp" srcset="/assets/thumbnails/batches-onboarding-480.webp 480w, /assets/thumbnails/batches-onboarding-960.webp 960w, /assets/thumbnails/batches-onboarding-1440.webp 1440w" sizes="(max-width: 480px) calc(100vw - 48px), (max-width: 700px) calc((100vw - 66px) / 2), (max-width: 1100px) calc((100vw - 315px) / 2), (min-width: 1700px) calc((100vw - 454px) / 3), calc((100vw - 396px) / 3)" width="480" height="282" alt="BG Onboarding Batches artwork with an illustrated slide and the text From beginner to expert in open source dApp development" loading="eager" decoding="async" /></div><div class="card-caption"><h3>BuidlGuidl Batches</h3><p class="card-meta">Program launch · BuidlGuidl core team · 2023–2026</p></div><p class="card-description">Helped create and lead BuidlGuidl Batches, a program where developers contribute to open source and build Ethereum apps together.</p><div class="card-links"><a class="external-link" href="https://buidlguidl.com/batches" target="_blank" rel="noopener noreferrer">Batches homepage <span aria-hidden="true">↗</span></a></div></div></article>
 <article class="card" id="card-hyperlane-mcp"><div class="card-inner"><div class="card-visual"><img src="/assets/thumbnails/demo-hyperlane-opening-480.webp" srcset="/assets/thumbnails/demo-hyperlane-opening-480.webp 480w, /assets/thumbnails/demo-hyperlane-opening-960.webp 960w, /assets/thumbnails/demo-hyperlane-opening-1280.webp 1280w" sizes="(max-width: 480px) calc(100vw - 48px), (max-width: 700px) calc((100vw - 66px) / 2), (max-width: 1100px) calc((100vw - 315px) / 2), (min-width: 1700px) calc((100vw - 454px) / 3), calc((100vw - 396px) / 3)" width="480" height="270" alt="Eda presenting the Hyperlane MCP demo in front of a brick wall" loading="eager" decoding="async" /></div><div class="card-caption"><h3>Hyperlane MCP</h3><p class="card-meta">Demo · 2025</p></div><p class="card-description">Created Hyperlane’s bounty program for AI builders. This demo showcases one of the projects built through the program.</p><div class="card-links"><a class="external-link" href="https://x.com/hyperlane/status/1935063992827092996" target="_blank" rel="noopener noreferrer">Watch demo <span aria-hidden="true">↗</span></a></div></div></article>
@@ -86,5 +71,22 @@
 <article class="card" id="card-seoul-workshop"><div class="card-inner"><a class="card-main-link" href="https://www.youtube.com/watch?v=FYuDggnYpFA&amp;t=72s" target="_blank" rel="noopener noreferrer"><div class="card-visual"><img src="/assets/thumbnails/talk-seoul-480.webp" srcset="/assets/thumbnails/talk-seoul-480.webp 480w" sizes="(max-width: 480px) calc(100vw - 48px), (max-width: 700px) calc((100vw - 66px) / 2), (max-width: 1100px) calc((100vw - 315px) / 2), (min-width: 1700px) calc((100vw - 454px) / 3), calc((100vw - 396px) / 3)" width="480" height="360" alt="Video thumbnail for Eda Akturk’s Building Dapps on Ethereum with ScaffoldETHv2 workshop at ETH Seoul 2024" loading="lazy" decoding="async" /></div><div class="card-caption"><h3>Building Dapps on Ethereum with ScaffoldETHv2</h3><p class="card-meta">Workshop instructor · ETH Seoul · 2024</p></div></a><div class="card-links"><a class="external-link" href="https://www.youtube.com/watch?v=FYuDggnYpFA&amp;t=72s" target="_blank" rel="noopener noreferrer">Watch the workshop <span aria-hidden="true">↗</span></a></div></div></article>
 <article class="card" id="card-fireside"><div class="card-inner"><a class="card-main-link" href="https://streameth.org/watch/65b8f8cea5b2d09b88ec1055" target="_blank" rel="noopener noreferrer"><div class="card-visual"><img src="/assets/thumbnails/g-fireside-480.webp" srcset="/assets/thumbnails/g-fireside-480.webp 480w, /assets/thumbnails/g-fireside-960.webp 960w, /assets/thumbnails/g-fireside-1440.webp 1440w" sizes="(max-width: 480px) calc(100vw - 48px), (max-width: 700px) calc((100vw - 66px) / 2), (max-width: 1100px) calc((100vw - 315px) / 2), (min-width: 1700px) calc((100vw - 454px) / 3), calc((100vw - 396px) / 3)" width="480" height="310" alt="Eda hosting a fireside chat with Aya Miyaguchi" loading="lazy" decoding="async" /></div><div class="card-caption"><h3>Fireside chat with Aya Miyaguchi</h3><p class="card-meta">ETHGünü, Istanbul · 2023</p></div></a><div class="card-links"><a class="external-link" href="https://streameth.org/watch/65b8f8cea5b2d09b88ec1055" target="_blank" rel="noopener noreferrer">Watch the conversation <span aria-hidden="true">↗</span></a></div></div></article></div></section></div></section>
   </main>
+    <footer class="sidebar-footer" id="site-socials">
+      <div class="socials">
+        <a href="https://x.com/edatweets_" target="_blank" rel="noopener noreferrer" aria-label="Eda on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l8.2-9.5L.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.4 3.9H4.6L17.8 20Z"/></svg></a>
+        <a href="https://www.linkedin.com/in/eda-akturk-a9624b105/" target="_blank" rel="noopener noreferrer" aria-label="Eda on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.7 2 2 2.67 2 3.5v17c0 .83.7 1.5 1.55 1.5h16.9c.86 0 1.55-.67 1.55-1.5v-17c0-.83-.69-1.5-1.55-1.5ZM8 19H5V9h3v10ZM6.5 7.7a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-5c0-1.2-.02-2.75-1.68-2.75-1.68 0-1.94 1.31-1.94 2.66V19h-3V9h2.88v1.37h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.6V19H19Z"/></svg></a>
+        <a href="https://github.com/edakturk14" target="_blank" rel="noopener noreferrer" aria-label="Eda on GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15A10.75 10.75 0 0 1 12 6.16c.96 0 1.92.13 2.82.38 2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.04.76 2.1v3.09c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a>
+        <a href="https://edatweets.substack.com/" target="_blank" rel="noopener noreferrer" aria-label="Eda’s Substack" title="Substack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18v2H3V2Zm0 4h18v2H3V6Zm0 4h18v13l-9-5-9 5V10Z"/></svg></a>
+        <a href="mailto:edakturk19@gmail.com" aria-label="Email Eda" title="Get in touch"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><rect x="2.5" y="4.5" width="19" height="15" rx="1" stroke="currentColor" stroke-width="1.6"/><path d="m3 6 9 7 9-7" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+      <div class="theme-controls" role="group" aria-label="Color theme" hidden>
+        <button class="theme-option" type="button" data-set-theme="light" aria-pressed="false" aria-label="Light mode" title="Light mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <button class="theme-option" type="button" data-set-theme="dark" aria-pressed="true" aria-label="Dark mode" title="Dark mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13a8.5 8.5 0 0 1-9.5-9.5A8.5 8.5 0 1 0 20.5 13Z"/></svg>
+        </button>
+      </div>
+    </footer>
 </body>
 </html>

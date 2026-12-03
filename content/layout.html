@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#080808" />
   <title>{{title}}</title>
   <meta name="description" content="{{description}}" />
   <meta property="og:title" content="{{title}}" />
@@ -14,12 +14,14 @@
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:site" content="@edatweets_" />
-  <script src="/theme.js?v=20261119-sidebar-reveal-1"></script>
-  <link rel="stylesheet" href="/styles.css?v=20261119-services-heading-1" />
+  <script src="/theme.js?v=20261203-ascii-1"></script>
+  <link rel="preload" href="/assets/fonts/geist-pixel-square.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css?v=20261203-ascii-1" />
+  <link rel="stylesheet" href="/ascii.css?v=20261203-ascii-1" />
   <link rel="icon" href="/favicon.ico?v=blue-orb-1" sizes="16x16 32x32 48x48 64x64" />
   <link rel="icon" href="/favicon.svg?v=blue-orb-1" type="image/svg+xml" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=blue-orb-1" sizes="180x180" />
-  <script src="/gallery.js?v=20261119-soft-navigation-1" defer></script>
+  <script src="/gallery.js?v=20261203-ascii-1" defer></script>
   <script src="/navigation.js?v=20261119-soft-navigation-1" defer></script>
   <script src="/photo-carousel.js?v=20261119-soft-navigation-1" defer></script>
   <script src="/motion.js?v=20261119-soft-navigation-1" defer></script>
@@ -28,19 +30,23 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <p id="page-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
-  <aside class="sidebar" aria-label="About Eda and navigation">
-    <header class="identity">
+  <header class="sidebar" aria-label="About Eda and navigation">
+    <div class="identity">
       <div class="identity-details">
         <a class="name" href="/">Eda Akturk<span class="name-dot">.</span></a>
         <p class="identity-location">Brooklyn, New York</p>
       </div>
-      <div class="identity-actions">
-        <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg></button>
-      </div>
-    </header>
+    </div>
     <nav aria-label="Main navigation" class="navigation" id="site-navigation">
 {{navigation}}
     </nav>
+      <div class="identity-actions">
+        <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg></button>
+      </div>
+  </header>
+  <main id="main" tabindex="-1">
+{{content}}
+  </main>
     <footer class="sidebar-footer" id="site-socials">
       <div class="socials">
         <a href="https://x.com/edatweets_" target="_blank" rel="noopener noreferrer" aria-label="Eda on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l8.2-9.5L.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.4 3.9H4.6L17.8 20Z"/></svg></a>
@@ -50,17 +56,13 @@
         <a href="mailto:edakturk19@gmail.com" aria-label="Email Eda" title="Get in touch"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><rect x="2.5" y="4.5" width="19" height="15" rx="1" stroke="currentColor" stroke-width="1.6"/><path d="m3 6 9 7 9-7" stroke="currentColor" stroke-width="1.6"/></svg></a>
       </div>
       <div class="theme-controls" role="group" aria-label="Color theme" hidden>
-        <button class="theme-option" type="button" data-set-theme="light" aria-pressed="true" aria-label="Light mode" title="Light mode">
+        <button class="theme-option" type="button" data-set-theme="light" aria-pressed="false" aria-label="Light mode" title="Light mode">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
         </button>
-        <button class="theme-option" type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+        <button class="theme-option" type="button" data-set-theme="dark" aria-pressed="true" aria-label="Dark mode" title="Dark mode">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13a8.5 8.5 0 0 1-9.5-9.5A8.5 8.5 0 1 0 20.5 13Z"/></svg>
         </button>
       </div>
     </footer>
-  </aside>
-  <main id="main" tabindex="-1">
-{{content}}
-  </main>
 </body>
 </html>
