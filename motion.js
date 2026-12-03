@@ -1,5 +1,7 @@
 (() => {
   function connectMotion({navigation = false, restoring = false} = {}) {
+    // This page is a static service list; its testimonial carousel runs separately.
+    if (document.querySelector('.work-with-me')) return () => {};
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (preference.matches || !('IntersectionObserver' in window)) return () => {};
     const events = new AbortController();

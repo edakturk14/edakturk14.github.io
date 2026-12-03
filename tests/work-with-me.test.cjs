@@ -4,6 +4,23 @@ const {readFileSync} = require('node:fs');
 const {runInNewContext} = require('node:vm');
 const source = readFileSync(require.resolve('../work-with-me.js'), 'utf8');
 
+test('services use the supplied introduction and exactly six equally marked-up entries in order', () => {
+  const html = readFileSync(require.resolve('../content/work-with-me.html'), 'utf8');
+  assert.match(html, /<p class="services-intro">I work with founders and teams on content, marketing, and growth for developer tools and AI products\.<\/p>/);
+  const services = [...html.matchAll(/<article class="service-card">\s*<h3>(.*?)<\/h3>\s*<p>(.*?)<\/p>\s*<\/article>/g)]
+    .map(([, title, description]) => [title.replaceAll('&amp;', '&'), description]);
+  assert.deepEqual(services, [
+    ['Content', 'Content strategy, articles, tutorials, newsletters, and product walkthroughs. I help decide what’s worth creating and take it from idea to publication.'],
+    ['Product launches', 'Launch messaging, announcements, technical explainers, and demos. Help developers understand what’s new, why it matters, and how to get started.'],
+    ['Developer onboarding', 'Reviewing the path from signup to a working integration, identifying where developers get stuck, and improving docs, quickstarts, and examples.'],
+    ['DevRel & growth strategy', 'Identifying where to focus your developer outreach and putting the plan into practice through content, education, events, and community programs.'],
+    ['Talks & workshops', 'Technical talks, hands-on workshops, and moderated conversations for developer audiences.'],
+    ['Content partnerships', 'Sponsored deep dives and product walkthroughs published through my newsletter and X.']
+  ]);
+  assert.equal([...html.matchAll(/class="service-card"/g)].length, 6);
+  assert.doesNotMatch(html, /Also available|Technical content|Onboarding Flow Design|Content that resonates with developers/);
+});
+
 function setup({reduced = false} = {}) {
   const frames = new Map();
   let frameId = 0;
@@ -144,5 +161,4 @@ test('testimonials lead with Austin, include ETHIstanbul, and omit removed podca
   assert.doesNotMatch(html, /testimonials-toggle/);
   assert.doesNotMatch(html, /Kind words from people I've worked with/);
   assert.equal([...html.matchAll(/class="testimonial-row"/g)].length, 1);
-  assert.match(html, /Content that resonates with developers\./);
 });
