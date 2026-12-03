@@ -47,7 +47,7 @@
     }
     function tick(time) {
       if (previousTime !== undefined) {
-        position = (position + Math.min(time - previousTime, 50) * 0.038) % loopWidth;
+        position = (position + Math.min(time - previousTime, 50) * 0.018) % loopWidth;
         track.scrollLeft = position;
       }
       previousTime = time;
@@ -131,13 +131,13 @@
       update();
     });
     listen(play, 'click', () => { paused = !paused; update(); });
-    listen(track, 'mouseenter', () => { hovered = true; update(); });
-    listen(track, 'mouseleave', () => { hovered = false; update(); });
+    listen(carousel, 'mouseenter', () => { hovered = true; update(); });
+    listen(carousel, 'mouseleave', () => { hovered = false; update(); });
     // Touch scrolling should stay put; a click opens the viewer without turning autoplay off.
     listen(track, 'pointerdown', event => {
       if (event.pointerType === 'touch') { paused = true; update(); }
     });
-    listen(track, 'focusin', () => {
+    listen(carousel, 'focusin', () => {
       focused = true;
       carousel.classList.remove('photos-waiting', 'photos-entering');
       clearTimeout(entryTimer);
@@ -145,8 +145,8 @@
       entering = false;
       update();
     });
-    listen(track, 'focusout', event => {
-      if (!track.contains(event.relatedTarget)) { focused = false; update(); }
+    listen(carousel, 'focusout', event => {
+      if (!carousel.contains(event.relatedTarget)) { focused = false; update(); }
     });
     listen(window, 'resize', () => { measure(); update(); });
     listen(document, 'visibilitychange', update);
