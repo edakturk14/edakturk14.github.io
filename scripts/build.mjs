@@ -1,6 +1,7 @@
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {items, workGroups} from '../content/gallery.mjs';
+import {featuredWriting, archiveWriting, subscriptionURL, writingFilter} from '../content/writing.mjs';
 import {origin, pages} from '../content/site.mjs';
 import {loadThumbnails, imageSizes} from './thumbnails.mjs';
 
@@ -16,15 +17,40 @@ function card(item, index) {
   const candidates = thumbnails.get(item.image);
   const thumbnail = candidates?.[0];
   const responsive = thumbnail ? ` srcset="${escape(candidates.map(candidate => `/${candidate.path} ${candidate.width}w`).join(', '))}" sizes="${imageSizes(item.section)}" width="${thumbnail.width}" height="${thumbnail.height}"` : '';
-  const heading = item.section === 'work' ? 'h3' : 'h2';
+  const heading = item.section === 'work' || item.category ? 'h3' : 'h2';
   const visual = `<div class="card-visual"${item.section === 'events' ? ` style="aspect-ratio:${item.ratio}"` : ''}><img src="${escape(thumbnail ? `/${thumbnail.path}` : image)}"${responsive} alt="${escape(item.alt)}" loading="${index < 3 ? 'eager' : 'lazy'}" decoding="async"${item.fit ? ` style="object-fit:${item.fit}"` : ''} /></div>`;
-  const caption = `<div class="card-caption"><${heading}>${escape(item.title)}</${heading}><p class="card-meta">${escape(item.meta)}</p></div>`;
+  const caption = `<div class="card-caption"><${heading}>${escape(item.title)}</${heading}><p class="card-meta">${item.category ? writingMetadata(item) : escape(item.meta)}</p></div>`;
   const main = item.group === 'community' ? visual + caption : external(item.links?.[0]?.[1] || image, visual + caption, 'card-main-link');
   const links = (item.links || []).map(([label, url]) => external(url, `${escape(label)} <span aria-hidden="true">↗</span>`, 'external-link')).join('\n');
-  return `<article class="card" id="card-${item.id}"><div class="card-inner">${main}${item.description ? `<p class="card-description">${escape(item.description)}</p>` : ''}<div class="card-links">${links}</div></div></article>`;
+  return `<article class="card" id="card-${item.id}"${item.category ? ` data-writing-filter="${writingFilter(item)}"` : ''}><div class="card-inner">${main}${item.description ? `<p class="card-description">${escape(item.description)}</p>` : ''}<div class="card-links">${links}</div></div></article>`;
+}
+
+function writingMetadata(item) {
+  const category = item.category ? `<span>${escape(item.category)}</span>${item.topic ? ` <span class="writing-topic">${escape(item.topic)}</span>` : ''} <span aria-hidden="true">·</span> ` : '';
+  const date = new Date(`${item.publishedAt}T12:00:00Z`).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'});
+  return `${category}<span>${escape(item.platform)}</span> <span aria-hidden="true">·</span> <time datetime="${item.publishedAt}">${date}</time>`;
+}
+
+function writingPage() {
+  const subscribe = () => external(subscriptionURL, 'Subscribe on Substack ↗', 'contact-email writing-subscribe');
+  const filters = [['all','All'], ['ai','AI explainers'], ['crypto','Crypto explainers'], ['marketing','Marketing & growth']];
+  const rows = archiveWriting.map((item, index) => {
+    const links = (item.links || []).slice(1).map(([label, url]) => external(url, `${escape(label)} ↗`, 'external-link')).join(' ');
+    return `<li class="writing-row" id="${item.id ? `card-${item.id}` : `writing-post-${index}`}" data-writing-filter="${writingFilter(item)}">${external(item.url, escape(item.title), 'writing-row-title')}<p class="writing-row-meta">${writingMetadata(item)}</p>${links ? `<div class="writing-row-links">${links}</div>` : ''}</li>`;
+  }).join('\n');
+  return `<section id="portfolio" class="writing-page" aria-labelledby="section-title">
+    <header class="writing-heading"><h1 id="section-title">Writing</h1><div class="writing-signup">${subscribe()}<p>Get new posts in your inbox.</p></div></header>
+    <div class="writing-filters" role="group" aria-label="Filter writing" hidden>${filters.map(([value,label]) => `<button type="button" data-filter="${value}" aria-pressed="${value === 'all'}" aria-controls="selected-writing more-writing">${escape(label)}</button>`).join('')}</div>
+    <p class="sr-only" id="writing-results" role="status" aria-live="polite" aria-atomic="true"></p>
+    <section id="selected-writing" class="writing-selected" aria-labelledby="selected-writing-title"><h2 id="selected-writing-title" class="writing-section-title">Selected writing</h2><div class="gallery" id="gallery" data-section="writing">${featuredWriting.map(card).join('\n')}</div></section>
+    <section id="more-writing" class="writing-archive" aria-labelledby="more-writing-title"><h2 id="more-writing-title" class="writing-section-title">More writing</h2><ul class="writing-rows">${rows}</ul><button type="button" class="writing-show-more" aria-controls="more-writing" hidden>Show more</button></section>
+    <nav class="writing-profiles" aria-label="Writing profiles">${external('https://paragraph.com/@edatweets', 'Paragraph ↗', 'external-link')}${external('https://eda.hashnode.dev/', 'Hashnode ↗', 'external-link')}</nav>
+    <footer class="writing-footer"><p>Get new posts in your inbox.</p>${subscribe()}<p class="writing-contact">Want to work together? <a class="external-link" href="mailto:edakturk19@gmail.com">Email me ↗</a></p></footer>
+  </section>`;
 }
 
 function portfolio(section) {
+  if (section === 'writing') return writingPage();
   const selected = items.filter(item => item.section === section);
   if (section === 'writing') selected.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   let content;

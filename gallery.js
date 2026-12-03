@@ -15,6 +15,76 @@ function legacyDestination(hash) {
   return `/${section ? `${section}/` : ''}${id ? `#${section === 'experience' ? '' : 'card-'}${encodeURIComponent(id)}` : ''}`;
 }
 
+// Enhance only the Writing page; static HTML still exposes the whole archive
+// without JavaScript. Reconnect after the site's existing soft navigation.
+if (typeof document !== 'undefined') {
+  const writingRoots = new WeakSet();
+  function connectWriting(event) {
+    const root = document.querySelector('.writing-page');
+    if (!root || writingRoots.has(root)) return;
+    writingRoots.add(root);
+    const filters = [...root.querySelectorAll('[data-filter]')];
+    const featured = [...root.querySelectorAll('.writing-selected [data-writing-filter]')];
+    const archive = [...root.querySelectorAll('.writing-row')];
+    const selectedSection = root.querySelector('#selected-writing');
+    const archiveSection = root.querySelector('#more-writing');
+    const showMore = root.querySelector('.writing-show-more');
+    const results = root.querySelector('#writing-results');
+    const restoring = event?.detail?.restoring === true;
+    const restoredPosition = restoring ? window.history.state?.edaScroll : null;
+    const saved = restoring ? window.history.state?.writing : null;
+    let active = saved?.active || 'all';
+    let limit = saved?.limit || 12;
+    const matches = item => active === 'all' || item.dataset.writingFilter === active;
+    function render(announce = false) {
+      let selectedCount = 0;
+      featured.forEach(item => {item.hidden = !matches(item); if (!item.hidden) selectedCount++;});
+      const matchingArchive = archive.filter(matches);
+      archive.forEach(item => {item.hidden = true;});
+      matchingArchive.slice(0, limit).forEach(item => {item.hidden = false;});
+      selectedSection.hidden = selectedCount === 0;
+      archiveSection.hidden = matchingArchive.length === 0;
+      showMore.hidden = matchingArchive.length <= limit;
+      filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === active)));
+      window.history.replaceState({...window.history.state, writing:{active, limit}}, '', location.href);
+      if (announce) results.textContent = `${selectedCount} selected posts. Showing ${Math.min(limit, matchingArchive.length)} of ${matchingArchive.length} archive posts.`;
+    }
+    root.querySelector('.writing-filters').hidden = false;
+    filters.forEach(button => button.addEventListener('click', () => {
+      active = button.dataset.filter;
+      limit = 12;
+      render(true);
+    }));
+    showMore.addEventListener('click', () => {
+      const next = archive.filter(matches)[limit];
+      limit += 12;
+      render(true);
+      // Continue reading at the first revealed row, including the final batch
+      // when Show more disappears, rather than losing keyboard focus.
+      next?.querySelector('a')?.focus({preventScroll:true});
+    });
+    function revealLinkedPost() {
+      let target;
+      try {target = document.getElementById(decodeURIComponent(location.hash.slice(1)));} catch {return;}
+      if (!target || !archive.includes(target)) return;
+      active = 'all';
+      limit = Math.max(12, Math.ceil((archive.indexOf(target) + 1) / 12) * 12);
+      render();
+      target.scrollIntoView({block:'start'});
+    }
+    render();
+    if (restoring) {
+      // Navigation restores scroll before page-ready. Restore the archive's
+      // expanded/filter state first, then the saved position, not the old hash.
+      if (restoredPosition) window.scrollTo({left:restoredPosition.x, top:restoredPosition.y, behavior:'instant'});
+    } else revealLinkedPost();
+    window.addEventListener('hashchange', revealLinkedPost);
+    document.addEventListener('site:before-render', () => window.removeEventListener('hashchange', revealLinkedPost), {once:true});
+  }
+  connectWriting();
+  document.addEventListener('site:page-ready', connectWriting);
+}
+
 function restoreLegacyLink() {
   const destination = legacyDestination(location.hash);
   if (destination && destination !== `${location.pathname}${location.hash}`) location.replace(destination);
