@@ -78,4 +78,6 @@ Small local marks beside organization names, added November 6, 2026. These are d
 
 Assets are served locally; page visitors do not request these third-party favicon services.
 
+- `assets/logos/buidlguidl.svg`: unmodified [BuidlGuidl wordmark](https://buidlguidl.com/logo.svg), used in the official [BuidlGuidl homepage](https://buidlguidl.com/) header. The homepage’s static “Previously at” row represents Eda’s work history, not client relationships. Dark mode uses a CSS monochrome treatment for the wordmark’s readability.
+
 - `assets/logos/koc.svg`: complete red spiral component from the university’s vector logo, [archived on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ko%C3%A7_University_logo.svg), with padded bounds. Replaces the cropped favicon. Original vector paths and colors are preserved.
