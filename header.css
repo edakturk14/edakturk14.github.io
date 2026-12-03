@@ -183,3 +183,28 @@ body:has(.home-page) .sidebar-footer { padding-top:calc(88px - 11px); }
   .home-links { column-gap:22px; }
   .home-links .external-link, .home-all-work { font-size:12px; }
 }
+
+/* Full Work and Writing pages remain ordinary grids, separate from the
+   homepage's swipe gallery. Fixed columns also keep incomplete rows compact. */
+#portfolio { max-width:1140px; margin-inline:auto; }
+#portfolio .gallery[data-section='writing'], #portfolio .work-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:40px 24px;
+}
+#portfolio .card, #portfolio .card-inner, #portfolio .card-visual { border:0; box-shadow:none; background:transparent; }
+#portfolio .card-visual { aspect-ratio:16/9; outline:0; }
+#portfolio .card img { object-fit:contain; transform:none; }
+#portfolio .card-caption { padding:16px 0 0; }
+#portfolio .card-caption :is(h2,h3) { margin:0; font-size:19px; font-weight:600; line-height:1.4; }
+#portfolio .card-meta { margin:10px 0 0; font-size:13px; line-height:1.5; }
+#portfolio .card-description { margin:10px 0 0; font-size:16px; font-weight:400; line-height:1.5; }
+#portfolio .card-links { gap:8px 16px; }
+#portfolio .card-links:not(:empty) { margin-top:10px; }
+#portfolio .external-link { font-size:14px; }
+@media(max-width:1099px) {
+  #portfolio .gallery[data-section='writing'], #portfolio .work-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:700px) {
+  #portfolio .gallery[data-section='writing'], #portfolio .work-grid { grid-template-columns:minmax(0,1fr); }
+}

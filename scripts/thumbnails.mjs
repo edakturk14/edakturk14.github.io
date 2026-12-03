@@ -35,9 +35,9 @@ export async function loadThumbnails(root, items) {
   return result;
 }
 
-// Match the top-header canvas, existing gallery columns, padding, and gaps.
+// Match the 1,140px portfolio canvas, 3/2/1 columns, gutters, and 24px gaps.
 export function imageSizes(section) {
   return section === 'events'
     ? '(max-width: 700px) calc((100vw - 64px) / 2), (max-width: 824px) calc((100vw - 86px) / 2), 369px'
-    : '(max-width: 480px) calc(100vw - 48px), (max-width: 700px) calc((100vw - 66px) / 2), (max-width: 824px) calc((100vw - 89px) / 2), 368px';
+    : '(max-width: 700px) calc(100vw - 48px), (max-width: 1099px) calc((100vw - 120px) / 2), (max-width: 1236px) calc((100vw - 144px) / 3), 364px';
 }
