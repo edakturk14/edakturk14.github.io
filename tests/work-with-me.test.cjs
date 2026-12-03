@@ -135,7 +135,7 @@ test('soft navigation cleans up animation without duplicating quotes or accumula
 
 test('testimonials lead with Austin, include ETHIstanbul, and omit removed podcast posts without duplicates', () => {
   const html = readFileSync(require.resolve('../content/work-with-me.html'), 'utf8');
-  const links = [...html.matchAll(/href="(https:\/\/(?:x\.com\/[^\"]+\/status\/[^\"]+|www\.devntell\.com\/[^\"]+))"/g)].map(match => match[1]);
+  const links = [...html.matchAll(/class="testimonial-source" href="([^\"]+)"/g)].map(match => match[1]);
   assert.equal(links.length, 7);
   assert.equal(links[0], 'https://x.com/austingriffith/status/1570794474812633088');
   assert.ok(links.includes('https://x.com/ETHIstanbul/status/1581016882639179777'));

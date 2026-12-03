@@ -61,7 +61,7 @@ The services live on `/work-with-me/`, separate from the About introduction. Edi
 
 ## Color theme
 
-White is the default regardless of system appearance. The shared Dark mode switch remembers an explicit choice in localStorage. `theme.js` restores that choice before styles load. Both themes use shared CSS variables. Services use lightweight entrance and hover motion and respect reduced-motion preferences.
+Neutral near-black is the default regardless of system appearance, including without JavaScript. The shared theme switch remembers an explicit light or dark choice in localStorage. `theme.js` restores that choice before styles load. Both themes use shared CSS variables. Services use lightweight entrance and hover motion and respect reduced-motion preferences.
 
 ## Events page retirement
 
