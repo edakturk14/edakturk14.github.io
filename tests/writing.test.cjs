@@ -10,7 +10,7 @@ function writingPage() {
     setAttribute(k,v) {this.attributes[k]=v;},
     addEventListener(k,fn) {this[k]=fn;},
     querySelector() {return {focus() {node.focused = id;}};},
-    scrollIntoView() {this.scrolled=true;},
+    scrollIntoView(options) {this.scrolled=true;this.scrollOptions=options;this.focusedWhenScrolled=node.focused===id;},
   });
   const featured = ['ai','ai','marketing','marketing'].map((f,i) => node(f,`selected-${i}`));
   const archive = Array.from({length:30}, (_,i) => node(i < 15 ? 'all' : 'crypto', `archive-${i}`));
@@ -61,6 +61,23 @@ test('legacy deep links reveal their archived post and navigation cleans up list
   assert.equal(p.archive[28].scrolled,true);
   p.handlers['site:before-render']();
   assert.equal(p.windowHandlers.hashchange,undefined);
+});
+test('Show more focuses and scrolls to the first new row for All first/final and filtered batches', () => {
+  const p=writingPage();
+  function reveal(index) {
+    p.elements['.writing-show-more'].click();
+    assert.equal(p.archive[index].hidden,false);
+    assert.equal(p.archive[index].scrolled,true);
+    assert.equal(p.archive[index].focusedWhenScrolled,true);
+    assert.equal(p.archive[index].scrollOptions.block,'start');
+    assert.equal(p.archive[index].scrollOptions.behavior,'instant');
+  }
+  reveal(12);
+  reveal(24);
+  assert.equal(p.elements['.writing-show-more'].hidden,true);
+  p.filters[2].click();
+  reveal(27);
+  assert.equal(p.elements['.writing-show-more'].hidden,true);
 });
 test('Back restores expanded archive state and reading position instead of jumping to the old hash', () => {
   const p=writingPage();

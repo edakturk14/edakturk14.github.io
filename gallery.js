@@ -60,8 +60,10 @@ if (typeof document !== 'undefined') {
       limit += 12;
       render(true);
       // Continue reading at the first revealed row, including the final batch
-      // when Show more disappears, rather than losing keyboard focus.
+      // when Show more disappears. Scroll anchoring may have followed the
+      // button down, so explicitly reveal the newly focused row as well.
       next?.querySelector('a')?.focus({preventScroll:true});
+      next?.scrollIntoView({block:'start', behavior:'instant'});
     });
     function revealLinkedPost() {
       let target;
