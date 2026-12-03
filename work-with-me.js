@@ -34,10 +34,12 @@
     function tick(now) {
       const elapsed = last ? Math.min(now - last, 64) : 0;
       last = now;
-      rows.forEach(row => {
+      const limits = rows.map(row => Math.max(0, row.scrollWidth - row.clientWidth));
+      const longest = Math.max(1, ...limits);
+      rows.forEach((row, index) => {
         // Reverse at each end instead of appending duplicate quote cards.
-        const maximum = Math.max(0, row.scrollWidth - row.clientWidth);
-        const next = (offsets.get(row) || 0) + directions.get(row) * elapsed * 0.018;
+        const maximum = limits[index];
+        const next = (offsets.get(row) || 0) + directions.get(row) * elapsed * 0.018 * maximum / longest;
         const offset = Math.max(0, Math.min(maximum, next));
         if (next >= maximum) directions.set(row, -1);
         else if (next <= 0) directions.set(row, 1);

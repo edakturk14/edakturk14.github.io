@@ -100,6 +100,18 @@ test('two rows start at opposite ends and drift in opposite directions without d
   assert.ok(second.scrollLeft > 0);
 });
 
+test('unequal row lengths drift oppositely without rapid short-row reversals', () => {
+  const s = setup();
+  s.rows[1].scrollWidth = s.rows[1].clientWidth + 48;
+  s.rows[1].scrollLeft = 48;
+  s.document.emit('visibilitychange');
+  s.advance(100);
+  for (let i = 1; i <= 60; i++) s.advance(100 + i * 64);
+  assert.ok(s.rows[0].scrollLeft > 0);
+  assert.ok(s.rows[1].scrollLeft > 0 && s.rows[1].scrollLeft < 48);
+  assert.ok(Math.abs(s.rows[0].scrollLeft / 428 + s.rows[1].scrollLeft / 48 - 1) < 0.000001);
+});
+
 test('hover, keyboard focus, and touch on either row pause both rows', () => {
   const s = setup();
   s.advance(100); s.advance(116);
@@ -139,24 +151,24 @@ test('reduced motion stops auto-scroll, including live preference changes', () =
 
 test('arrow keys cover either row without skipping text, including narrow screens and focused links', () => {
   for (const width of [820, 264]) {
-  const s = setup({reduced:true});
-  for (const row of s.rows) {
-    row.clientWidth = width;
-    row.emit('keydown', {key:'ArrowRight', target:row});
-    assert.equal(row.scrollLeft, Math.min(row.scrollWidth - width, width * 0.8));
-    assert.ok(row.scrollLeft <= width);
-    row.emit('keydown', {key:'ArrowLeft', target:row});
-    assert.equal(row.scrollLeft, 0);
-    const link = {};
-    let prevented = 0;
-    for (const key of ['ArrowRight', 'ArrowLeft']) {
-      row.emit('keydown', {key, target:link, preventDefault:() => prevented++});
+    const s = setup({reduced:true});
+    for (const row of s.rows) {
+      row.clientWidth = width;
+      row.emit('keydown', {key:'ArrowRight', target:row});
+      assert.equal(row.scrollLeft, Math.min(row.scrollWidth - width, width * 0.8));
+      assert.ok(row.scrollLeft <= width);
+      row.emit('keydown', {key:'ArrowLeft', target:row});
       assert.equal(row.scrollLeft, 0);
+      const link = {};
+      let prevented = 0;
+      for (const key of ['ArrowRight', 'ArrowLeft']) {
+        row.emit('keydown', {key, target:link, preventDefault:() => prevented++});
+        assert.equal(row.scrollLeft, 0);
+      }
+      assert.equal(prevented, 2);
+      row.emit('keydown', {key:'Enter', target:link, preventDefault:() => prevented++});
+      assert.equal(prevented, 2);
     }
-    assert.equal(prevented, 2);
-    row.emit('keydown', {key:'Enter', target:link, preventDefault:() => prevented++});
-    assert.equal(prevented, 2);
-  }
   }
 });
 
