@@ -9,13 +9,20 @@ function writingPage() {
   const node = (filter, id) => ({dataset:{writingFilter:filter}, id, hidden:false, attributes:{},
     setAttribute(k,v) {this.attributes[k]=v;},
     addEventListener(k,fn) {this[k]=fn;},
+    focus() {this.focused=true;},
     querySelector() {return {focus() {node.focused = id;}};},
     scrollIntoView(options) {this.scrolled=true;this.scrollOptions=options;this.focusedWhenScrolled=node.focused===id;},
   });
   const featured = ['ai','ai','marketing','marketing'].map((f,i) => node(f,`selected-${i}`));
   const archive = Array.from({length:30}, (_,i) => node(i < 15 ? 'all' : 'crypto', `archive-${i}`));
   const filters = ['all','ai','crypto','marketing'].map(f => Object.assign(node(),{dataset:{filter:f}}));
-  const elements = Object.fromEntries(['#selected-writing','#more-writing','.writing-show-more','#writing-results','.writing-filters'].map(k => [k,node()]));
+  const elements = Object.fromEntries(['#selected-writing','#more-writing','.writing-show-more','#writing-results','.writing-filters','.writing-empty','.writing-reset'].map(k => [k,node()]));
+  const carousel=Object.assign(node(),{scrollLeft:0,scrollWidth:1336,clientWidth:996,querySelectorAll:()=>featured});
+  carousel.scrollTo=({left})=>{carousel.scrollLeft=left;carousel.scroll();};
+  const previous=node(),next=node();
+  elements['.writing-carousel']=carousel;
+  elements['.writing-carousel-controls']={querySelector:s=>s==='[data-writing-previous]'?previous:next};
+  featured.forEach((card,i)=>{card.offsetLeft=i*340;});
   const root = {dataset:{},querySelector:s=>elements[s],querySelectorAll:s=>s==='[data-filter]'?filters:s==='.writing-row'?archive:featured};
   const handlers = {};
   const windowHandlers = {};
@@ -24,8 +31,8 @@ function writingPage() {
   const document = {querySelector:()=>currentRoot, getElementById:id=>archive.find(n=>n.id===id), addEventListener:(k,fn)=>{handlers[k]=fn;}};
   const history = {state:{},replaceState(state) {this.state=state;}};
   const window = {history,scrollTo(position) {this.position=position;},addEventListener:(k,fn)=>{windowHandlers[k]=fn;},removeEventListener:k=>{delete windowHandlers[k];}};
-  vm.runInNewContext(source,{document,window,location,decodeURIComponent});
-  return {root,featured,archive,filters,elements,handlers,windowHandlers,location,window,history,setRoot:next=>{currentRoot=next;}};
+  vm.runInNewContext(source,{document,window,location,decodeURIComponent,AbortController});
+  return {root,featured,archive,filters,elements,handlers,windowHandlers,location,window,history,carousel,setRoot:next=>{currentRoot=next;}};
 }
 
 test('Writing starts with All, four selected cards and twelve archive rows', () => {
@@ -35,10 +42,11 @@ test('Writing starts with All, four selected cards and twelve archive rows', () 
   assert.equal(p.filters[0].attributes['aria-pressed'],'true');
   assert.equal(p.elements['.writing-show-more'].hidden,false);
 });
-test('all filters include the entire archive before pagination and hide empty sections', () => {
+test('filters affect the full archive before pagination, never the four selected cards', () => {
   const p=writingPage();
   p.filters[2].click();
-  assert.equal(p.elements['#selected-writing'].hidden,true);
+  assert.equal(p.elements['#selected-writing'].hidden,false);
+  assert.equal(p.featured.filter(n=>!n.hidden).length,4);
   assert.equal(p.archive.filter(n=>!n.hidden).length,12);
   assert.equal(p.archive[15].hidden,false); // beyond All's initial batch
   assert.equal(p.archive[0].hidden,true);
@@ -46,13 +54,45 @@ test('all filters include the entire archive before pagination and hide empty se
   assert.equal(p.archive.filter(n=>!n.hidden).length,15);
   assert.equal(p.elements['.writing-show-more'].hidden,true);
   p.filters[1].click();
-  assert.equal(p.featured.filter(n=>!n.hidden).length,2);
-  assert.equal(p.elements['#more-writing'].hidden,true);
+  assert.equal(p.featured.filter(n=>!n.hidden).length,4);
+  assert.equal(p.elements['#more-writing'].hidden,false);
+  assert.equal(p.elements['.writing-empty'].hidden,false);
+  p.elements['.writing-reset'].click();
+  assert.equal(p.elements['.writing-empty'].hidden,true);
+  assert.equal(p.filters[0].focused,true);
+  assert.equal(p.archive.filter(n=>!n.hidden).length,12);
   p.filters[3].click();
-  assert.equal(p.featured.filter(n=>!n.hidden).length,2);
+  assert.equal(p.featured.filter(n=>!n.hidden).length,4);
   p.filters[0].click();
   assert.equal(p.archive.filter(n=>!n.hidden).length,12);
   assert.equal(p.elements['#selected-writing'].hidden,false);
+});
+test('the header platform links and selected carousel precede archive-only filters', () => {
+  const html=fs.readFileSync('writing/index.html','utf8');
+  const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+  assert.ok(html.indexOf('class="writing-platforms"') < html.indexOf('id="selected-writing"'));
+  assert.ok(html.indexOf('id="selected-writing"') < html.indexOf('id="more-writing"'));
+  assert.ok(html.indexOf('id="more-writing-title"') < html.indexOf('class="writing-filters"'));
+  assert.ok(html.indexOf('class="writing-filters"') < html.indexOf('id="writing-archive-rows"'));
+  assert.equal(html.includes('writing-profiles'),false);
+  for (const url of ['https://edatweets.substack.com/','https://paragraph.com/@edatweets','https://eda.hashnode.dev/']) {
+    assert.equal(main.split(`href="${url}"`).length-1,1);
+  }
+  assert.ok(html.includes('aria-roledescription="carousel"'));
+  assert.ok(html.includes('aria-label="Previous selected post"'));
+  assert.ok(html.includes('aria-label="Next selected post"'));
+});
+test('every archive filter leaves the carousel position, order and all four posts unchanged', () => {
+  const p=writingPage();
+  p.carousel.scrollLeft=340;p.carousel.scroll();
+  for (const filter of p.filters) {
+    filter.click();
+    assert.equal(p.carousel.scrollLeft,340);
+    assert.deepEqual(p.featured.map(n=>n.id),['selected-0','selected-1','selected-2','selected-3']);
+    assert.ok(p.featured.every(n=>!n.hidden));
+    assert.equal(p.elements['#selected-writing'].hidden,false);
+    assert.equal(p.history.state.writing.carouselLeft,340);
+  }
 });
 test('legacy deep links reveal their archived post and navigation cleans up listeners', () => {
   const p=writingPage();

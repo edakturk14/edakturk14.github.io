@@ -122,20 +122,31 @@ main {
 .card-links:not(:empty) { margin-top: 10px; }
 .card-links .external-link { font-size:14px; font-weight:400; }
 
-/* Writing-only additions; the selected cards inherit the approved grid,
-   original images, and light portfolio typography unchanged. */
-.writing-heading { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:24px; margin-bottom:32px; }
+/* Writing-only additions keep the compact cards, imagery and typography. */
+.writing-heading { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:24px; margin-bottom:44px; }
 .writing-heading h1 { margin:0; font-size:32px; font-weight:400; line-height:1.25; letter-spacing:-1px; }
+.writing-platforms { margin:8px 0 0; color:var(--muted); font-size:12px; line-height:1.8; }
+.writing-platforms a { text-decoration:underline; text-underline-offset:3px; }
 .writing-page .writing-subscribe { font-size:14px; font-weight:400; white-space:nowrap; text-decoration:none; }
 .writing-signup p { margin:8px 0 0; color:var(--muted); font-size:13px; }
-.writing-filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:36px; }
+.writing-filters { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 28px; }
 .writing-filters button, .writing-show-more { min-height:44px; padding:9px 14px; border:1px solid var(--line); border-radius:5px; background:transparent; font-size:13px; line-height:1.5; }
 .writing-filters button[aria-pressed='true'] { color:var(--paper); background:var(--ink); border-color:var(--ink); }
 .writing-filters button:not([aria-pressed='true']):hover, .writing-show-more:hover { border-color:var(--muted); }
 .writing-section-title { margin:0 0 24px; font-size:22px; font-weight:400; line-height:1.4; letter-spacing:-.5px; }
+.writing-selected-heading { display:flex; align-items:center; flex-wrap:wrap; gap:8px 20px; margin-bottom:20px; }
+.writing-selected-heading .writing-section-title, .writing-archive > .writing-section-title { margin:0; }
+.writing-carousel-controls { display:flex; gap:4px; }
+.writing-carousel-controls button { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:4px; background:transparent; font-size:18px; }
+.writing-carousel-controls button[aria-disabled='true'] { opacity:.3; cursor:default; }
+.writing-carousel-controls button:not([aria-disabled='true']):hover { color:var(--accent-focus); }
+#portfolio.writing-page .gallery.writing-carousel { display:flex; gap:24px; width:100%; min-width:0; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:thin; padding:4px 0 8px; }
+.writing-carousel > .card { flex:0 0 calc((100% - 48px) / 3); scroll-snap-align:start; }
+.writing-carousel:focus-visible { outline:2px solid var(--accent-focus); outline-offset:4px; }
+.writing-carousel a:focus-visible { outline-offset:-2px; }
 .writing-page .card-meta, .writing-row-meta { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 7px; }
 .writing-topic { padding:0 6px; border:1px solid var(--line); border-radius:4px; font-size:11px; line-height:1.6; }
-.writing-archive { margin-top:56px; }
+.writing-archive { margin-top:64px; }
 .writing-rows { padding:0; margin:0; list-style:none; }
 .writing-row { padding:0 0 24px; overflow-wrap:anywhere; scroll-margin-top:100px; }
 .writing-row-title { font-size:16px; font-weight:400; line-height:1.5; text-underline-offset:4px; }
@@ -143,18 +154,22 @@ main {
 .writing-row-meta { margin:5px 0 0; color:var(--muted); font-size:12px; line-height:1.6; }
 .writing-row-links { display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:4px; }
 .writing-row-links .external-link { font-size:12px; }
-.writing-profiles { display:flex; flex-wrap:wrap; gap:12px 24px; margin-top:28px; }
-.writing-profiles .external-link { font-size:13px; }
+.writing-empty { margin:0; color:var(--muted); font-size:13px; }
+.writing-reset { min-height:44px; padding:8px; border:0; background:transparent; color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
 .writing-footer { margin-top:44px; }
 .writing-footer > p { margin:0 0 12px; }
 .writing-footer .writing-contact { margin:24px 0 0; color:var(--muted); font-size:13px; }
 .writing-contact .external-link { color:var(--ink); font-size:13px; }
+@media(min-width:701px) and (max-width:1099px) {
+  .writing-carousel > .card { flex-basis:calc((100% - 24px) / 2); }
+}
 @media(max-width:700px) {
-  .writing-heading { flex-direction:column; gap:20px; margin-bottom:28px; }
+  .writing-heading { flex-direction:column; gap:20px; }
   .writing-heading h1 { font-size:28px; }
   .writing-filters { margin-bottom:28px; }
   .writing-section-title { font-size:21px; margin-bottom:20px; }
-  .writing-archive { margin-top:40px; }
+  #portfolio.writing-page .gallery.writing-carousel { gap:18px; }
+  .writing-carousel > .card { flex-basis:calc(100% - 32px); }
 }
 .external-link { display: inline-flex; gap: 12px; align-items: baseline; font-size: 11px; padding: 3px 0; border-bottom: 1px solid var(--line); }
 @media(hover:hover) { .external-link:hover { border-color:var(--ink); } }

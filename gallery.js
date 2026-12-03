@@ -19,15 +19,59 @@ function legacyDestination(hash) {
 // without JavaScript. Reconnect after the site's existing soft navigation.
 if (typeof document !== 'undefined') {
   const writingRoots = new WeakSet();
+  function connectWritingCarousel(root, initialLeft = 0, remember = () => {}) {
+    const gallery = root.querySelector('.writing-carousel');
+    if (!gallery) return () => {};
+    const cards = [...gallery.querySelectorAll('.card')];
+    const controls = root.querySelector('.writing-carousel-controls');
+    const previous = controls.querySelector('[data-writing-previous]');
+    const next = controls.querySelector('[data-writing-next]');
+    const events = new AbortController();
+    const options = {signal:events.signal};
+    const maximum = () => Math.max(0, gallery.scrollWidth - gallery.clientWidth);
+    const positions = () => cards.map(card => card.offsetLeft - cards[0].offsetLeft);
+    const current = () => positions().reduce((nearest, left, index, offsets) =>
+      Math.abs(left - gallery.scrollLeft) < Math.abs(offsets[nearest] - gallery.scrollLeft) ? index : nearest, 0);
+    function update() {
+      controls.hidden = maximum() <= 1;
+      previous.setAttribute('aria-disabled', String(gallery.scrollLeft <= 1));
+      next.setAttribute('aria-disabled', String(gallery.scrollLeft >= maximum() - 1));
+    }
+    function scroll(left) {
+      gallery.scrollTo({left:Math.max(0, Math.min(left, maximum())),
+        behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    }
+    previous.addEventListener('click', () => {
+      if (previous.getAttribute('aria-disabled') !== 'true') scroll(gallery.scrollLeft - (positions()[1] || gallery.clientWidth));
+    }, options);
+    next.addEventListener('click', () => {
+      if (next.getAttribute('aria-disabled') !== 'true') scroll(gallery.scrollLeft + (positions()[1] || gallery.clientWidth));
+    }, options);
+    gallery.addEventListener('scroll', () => {update(); remember(gallery.scrollLeft);}, {...options, passive:true});
+    gallery.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const focused = cards.findIndex(card => card.contains(document.activeElement));
+      const index = focused < 0 ? current() : focused;
+      const targets = {ArrowLeft:index - 1, ArrowRight:index + 1, Home:0, End:cards.length - 1};
+      if (!(event.key in targets)) return;
+      event.preventDefault();
+      const target = Math.max(0, Math.min(cards.length - 1, targets[event.key]));
+      cards[target].querySelector('a').focus({preventScroll:true});
+      scroll(positions()[target]);
+    }, options);
+    window.addEventListener('resize', update, options);
+    gallery.scrollLeft = Math.min(initialLeft, maximum());
+    update();
+    return () => events.abort();
+  }
   function connectWriting(event) {
     const root = document.querySelector('.writing-page');
     if (!root || writingRoots.has(root)) return;
     writingRoots.add(root);
     const filters = [...root.querySelectorAll('[data-filter]')];
-    const featured = [...root.querySelectorAll('.writing-selected [data-writing-filter]')];
     const archive = [...root.querySelectorAll('.writing-row')];
-    const selectedSection = root.querySelector('#selected-writing');
-    const archiveSection = root.querySelector('#more-writing');
+    const empty = root.querySelector('.writing-empty');
+    const reset = root.querySelector('.writing-reset');
     const showMore = root.querySelector('.writing-show-more');
     const results = root.querySelector('#writing-results');
     const restoring = event?.detail?.restoring === true;
@@ -37,17 +81,14 @@ if (typeof document !== 'undefined') {
     let limit = saved?.limit || 12;
     const matches = item => active === 'all' || item.dataset.writingFilter === active;
     function render(announce = false) {
-      let selectedCount = 0;
-      featured.forEach(item => {item.hidden = !matches(item); if (!item.hidden) selectedCount++;});
       const matchingArchive = archive.filter(matches);
       archive.forEach(item => {item.hidden = true;});
       matchingArchive.slice(0, limit).forEach(item => {item.hidden = false;});
-      selectedSection.hidden = selectedCount === 0;
-      archiveSection.hidden = matchingArchive.length === 0;
+      empty.hidden = matchingArchive.length !== 0;
       showMore.hidden = matchingArchive.length <= limit;
       filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === active)));
-      window.history.replaceState({...window.history.state, writing:{active, limit}}, '', location.href);
-      if (announce) results.textContent = `${selectedCount} selected posts. Showing ${Math.min(limit, matchingArchive.length)} of ${matchingArchive.length} archive posts.`;
+      window.history.replaceState({...window.history.state, writing:{...window.history.state?.writing, active, limit}}, '', location.href);
+      if (announce) results.textContent = `Showing ${Math.min(limit, matchingArchive.length)} of ${matchingArchive.length} archive posts.`;
     }
     root.querySelector('.writing-filters').hidden = false;
     filters.forEach(button => button.addEventListener('click', () => {
@@ -55,6 +96,12 @@ if (typeof document !== 'undefined') {
       limit = 12;
       render(true);
     }));
+    reset.addEventListener('click', () => {
+      active = 'all';
+      limit = 12;
+      render(true);
+      filters[0].focus({preventScroll:true});
+    });
     showMore.addEventListener('click', () => {
       const next = archive.filter(matches)[limit];
       limit += 12;
@@ -75,13 +122,19 @@ if (typeof document !== 'undefined') {
       target.scrollIntoView({block:'start'});
     }
     render();
+    const cleanupCarousel = connectWritingCarousel(root, saved?.carouselLeft || 0, left => {
+      window.history.replaceState({...window.history.state, writing:{...window.history.state?.writing, carouselLeft:left}}, '', location.href);
+    });
     if (restoring) {
       // Navigation restores scroll before page-ready. Restore the archive's
       // expanded/filter state first, then the saved position, not the old hash.
       if (restoredPosition) window.scrollTo({left:restoredPosition.x, top:restoredPosition.y, behavior:'instant'});
     } else revealLinkedPost();
     window.addEventListener('hashchange', revealLinkedPost);
-    document.addEventListener('site:before-render', () => window.removeEventListener('hashchange', revealLinkedPost), {once:true});
+    document.addEventListener('site:before-render', () => {
+      window.removeEventListener('hashchange', revealLinkedPost);
+      cleanupCarousel();
+    }, {once:true});
   }
   connectWriting();
   document.addEventListener('site:page-ready', connectWriting);
