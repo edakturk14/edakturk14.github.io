@@ -1,5 +1,6 @@
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
 import {items, workGroups} from '../content/gallery.mjs';
 import {featuredWriting, featuredIDs, archiveWriting, subscriptionURL, writingFilter} from '../content/writing.mjs';
 import {origin, pages} from '../content/site.mjs';
@@ -8,7 +9,13 @@ import {loadThumbnails, imageSizes} from './thumbnails.mjs';
 const root = new URL('../', import.meta.url);
 const read = path => readFile(new URL(path, root), 'utf8');
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const template = await read('content/layout.html');
+let template = await read('content/layout.html');
+// Content-based URLs keep repeat visitors on the current CSS/runtime without
+// relying on manual version bumps or a particular host's cache headers.
+for (const [, asset] of template.matchAll(/(?:src|href)="(\/[^"?#]+\.(?:css|js))"/g)) {
+  const version = createHash('sha256').update(await read(asset.slice(1))).digest('hex').slice(0, 12);
+  template = template.replaceAll(`"${asset}"`, `"${asset}?v=${version}"`);
+}
 const thumbnails = await loadThumbnails(root, items);
 const external = (url, label, className = '') => `<a${className ? ` class="${className}"` : ''} href="${escape(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 
