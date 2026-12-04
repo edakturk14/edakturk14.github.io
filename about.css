@@ -42,9 +42,10 @@
 .home-page .home-contact {
   font-size: 17px;
 }
+.home-page .home-background,
 .home-background .about-photos {
-  /* Keep the original strip width despite the shared header's width reset. */
-  max-width: 640px;
+  /* Match the project carousel's shared canvas without widening the copy. */
+  max-width: none;
 }
 @media (max-width: 700px) {
   .home-page .home-background,

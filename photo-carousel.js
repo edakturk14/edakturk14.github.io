@@ -5,8 +5,6 @@
     const events = new AbortController();
     const listen = (target, type, handler) => target.addEventListener(type, handler, {signal:events.signal});
     const track = carousel.querySelector('.photo-track');
-    const controls = carousel.querySelector('.photo-controls');
-    const play = carousel.querySelector('.photo-play');
     const slides = [...track.children];
     const originals = slides.map(slide => slide.querySelector('.photo-open'));
     const viewer = carousel.querySelector('.photo-viewer');
@@ -56,9 +54,7 @@
     function update() {
       cancelAnimationFrame(frame);
       previousTime = undefined;
-      play.textContent = paused ? 'Play' : 'Pause';
-      play.setAttribute('aria-label', paused ? 'Play photo strip' : 'Pause photo strip');
-      if (!paused && !hovered && !focused && visible && entered && !viewer.open && !document.hidden && loopWidth > 0) {
+      if (!paused && !reducedMotion.matches && !hovered && !focused && visible && entered && !viewer.open && !document.hidden && loopWidth > 0) {
         position = track.scrollLeft % loopWidth;
         frame = requestAnimationFrame(tick);
       }
@@ -130,7 +126,15 @@
       original.focus({preventScroll:true});
       update();
     });
-    listen(play, 'click', () => { paused = !paused; update(); });
+    track.setAttribute('aria-keyshortcuts', 'Space');
+    track.setAttribute('aria-label', 'Event photos. Scroll to explore, or select a photo to enlarge it. Press Space to pause or resume automatic scrolling.');
+    listen(track, 'keydown', event => {
+      if (event.target !== track || event.key !== ' ' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || reducedMotion.matches) return;
+      event.preventDefault();
+      if (event.repeat) return;
+      paused = !paused;
+      update();
+    });
     listen(carousel, 'mouseenter', () => { hovered = true; update(); });
     listen(carousel, 'mouseleave', () => { hovered = false; update(); });
     // Touch scrolling should stay put; a click opens the viewer without turning autoplay off.
@@ -172,7 +176,6 @@
       }, {threshold:0.15});
       observer.observe(carousel);
     } else { visible = true; enter(); }
-    controls.hidden = false;
     update();
     return () => {
       requestId += 1;
