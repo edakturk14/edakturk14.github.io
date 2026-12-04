@@ -29,7 +29,7 @@ function setup({automatic = true} = {}) {
       closest() {return this;}
     };
   }
-  const links = routes.map(path => anchor(path));
+  const links = routes.map(path => anchor(path === '/' ? '/#background-title' : path));
   const main = {
     ...attributeNode(),
     replaceChildren(...nodes) {state.page = nodes[0].route;},
@@ -61,7 +61,7 @@ function setup({automatic = true} = {}) {
     querySelectorAll() {return links;},
     importNode(node) {return {...node};},
     getElementById(id) {
-      return id === 'buidlguidl' ? {scrollIntoView() {window.scrollY = 540;}} : null;
+      return ['buidlguidl','background-title'].includes(id) ? {scrollIntoView() {window.scrollY = 540;}} : null;
     },
     addEventListener(type,handler) {documentHandlers.set(type,handler);},
     dispatchEvent(event) {state.events.push(event.type);}
@@ -130,6 +130,18 @@ test('page links replace only main content and update URL, title, metadata, and 
   assert.equal(page.announcement.textContent, 'Page /experience/');
   assert.deepEqual(page.state.events, ['site:navigate','site:before-render','site:page-ready']);
   assert.deepEqual(page.state.fallbacks, []);
+});
+test('About reaches its section without falsely marking the homepage as the current About page', async () => {
+  const page = setup();
+  await page.click('/work/');
+  await page.click('/#background-title');
+  assert.equal(page.state.page, '/');
+  assert.equal(page.window.scrollY, 540);
+  assert.ok(page.links.every(link => link.getAttribute('aria-current') === null));
+  await page.click('/');
+  assert.ok(page.links.every(link => link.getAttribute('aria-current') === null));
+  await page.click('/writing/');
+  assert.equal(page.links[3].getAttribute('aria-current'), 'page');
 });
 test('modified clicks, downloads, external links, new tabs, skip links, and photo links stay native', async () => {
   const page = setup();

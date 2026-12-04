@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 ROUTES = ['/', '/experience/', '/work/', '/writing/', '/work-with-me/']
-NAV_ROUTES = [route for route in ROUTES if route != '/experience/']
+NAV_ROUTES = ['/#background-title', '/work/', '/writing/', '/work-with-me/']
 
 
 class Page(HTMLParser):

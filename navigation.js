@@ -86,7 +86,8 @@
       }
       renderedURL = url;
       links.forEach(link => {
-        if (new URL(link.href).pathname === url.pathname) link.setAttribute('aria-current', 'page');
+        const destination = new URL(link.href);
+        if (!destination.hash && destination.pathname === url.pathname) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       });
       placePage(url, position);
