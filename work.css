@@ -6,7 +6,7 @@
 @media(prefers-reduced-motion:reduce) { .work-page .card img { transition:none; } }
 .work-page { --work-blue:var(--accent); --work-selected:var(--accent-soft); }
 :root[data-theme='dark'] .work-page { --work-blue:var(--accent); --work-selected:var(--accent-soft); }
-.work-heading { margin-bottom:var(--space-20); }
+.work-heading { margin-bottom:var(--space-24); }
 #portfolio.work-page .work-heading h1 { margin:0; }
 .work-section-nav { position:sticky; top:var(--work-header-height,84px); z-index:12; margin-bottom:var(--space-32); padding:var(--space-12) 0; background:var(--paper); }
 .work-section-links { display:flex; align-items:center; flex-wrap:wrap; gap:var(--space-8); }
