@@ -60,9 +60,13 @@ function setup({reduced = false} = {}) {
   const page = new Element();
   const section = new Element();
   const rows = [new Element()];
+  const controls = new Element();
+  const previous = new Element();
+  const next = new Element();
+  controls.selectors = {'[data-testimonials-previous]':previous, '[data-testimonials-next]':next};
   rows.forEach(row => row.append(new Element()));
   section.children = rows;
-  section.selectors = {'.testimonial-row':rows};
+  section.selectors = {'.testimonial-row':rows, '.testimonial-controls':controls};
   page.selectors = {'.testimonials':section};
   document.selectors = {'.work-with-me':page};
   const preference = new Element(); preference.matches = reduced;
@@ -72,8 +76,10 @@ function setup({reduced = false} = {}) {
     observe() { this.fn([{isIntersecting:true}]); }
     disconnect() { this.disconnected = true; }
   }
+  const window = new Element();
+  Object.assign(window, {matchMedia:() => preference, IntersectionObserver:Observer});
   runInNewContext(source, {
-    document, window:{matchMedia:() => preference, IntersectionObserver:Observer},
+    document, window,
     IntersectionObserver:Observer, AbortController,
     requestAnimationFrame:fn => {frames.set(++frameId, fn); return frameId;},
     cancelAnimationFrame:id => frames.delete(id)
@@ -81,8 +87,36 @@ function setup({reduced = false} = {}) {
   const advance = now => {
     const pending = [...frames.values()]; frames.clear(); pending.forEach(fn => fn(now));
   };
-  return {document, page, section, rows, preference, observers, frames, advance};
+  return {document, window, page, section, rows, controls, previous, next, preference, observers, frames, advance};
 }
+
+test('click-only readers can reach every quote with reduced motion and no scrollbar', () => {
+  const s = setup({reduced:true});
+  const row = s.rows[0];
+  assert.equal(row.attributes['data-carousel-controls'], '');
+  row.clientWidth = 264;
+  s.window.emit('resize');
+  assert.equal(s.controls.hidden, false);
+  assert.equal(s.previous.attributes['aria-disabled'], 'true');
+  assert.equal(s.next.attributes['aria-disabled'], 'false');
+  for (let i = 0; i < 8; i++) s.next.emit('click');
+  assert.equal(row.scrollLeft, row.scrollWidth - row.clientWidth);
+  assert.equal(s.next.attributes['aria-disabled'], 'true');
+  assert.equal(s.frames.size, 0);
+  for (let i = 0; i < 8; i++) s.previous.emit('click');
+  assert.equal(row.scrollLeft, 0);
+  assert.equal(s.previous.attributes['aria-disabled'], 'true');
+  row.scrollLeft = 200;
+  row.emit('scroll');
+  assert.equal(s.previous.attributes['aria-disabled'], 'false');
+  row.clientWidth = row.scrollWidth;
+  s.window.emit('resize');
+  assert.equal(s.controls.hidden, true);
+  s.document.emit('site:before-render');
+  s.window.emit('resize');
+  s.next.emit('click');
+  assert.equal(row.scrollLeft, 200, 'Detached controls must not retain navigation handlers');
+});
 
 test('quotes move at fractional speeds, reverse at the ends, and pause for reading or manual control', () => {
   const s = setup();

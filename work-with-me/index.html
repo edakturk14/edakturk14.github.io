@@ -117,9 +117,13 @@
       <section class="testimonials" aria-labelledby="testimonials-title">
         <header class="testimonials-header">
           <h2 id="testimonials-title">Testimonials</h2>
+          <div class="testimonial-controls" hidden>
+            <button type="button" data-testimonials-previous aria-label="Previous testimonials" aria-controls="testimonial-row" aria-disabled="true"><span aria-hidden="true">←</span></button>
+            <button type="button" data-testimonials-next aria-label="Next testimonials" aria-controls="testimonial-row" aria-disabled="false"><span aria-hidden="true">→</span></button>
+          </div>
         </header>
         <div class="testimonials-window">
-          <div class="testimonial-row" tabindex="0" role="region" aria-label="Public testimonials. Scroll to explore.">
+          <div class="testimonial-row" id="testimonial-row" tabindex="0" role="region" aria-label="Public testimonials. Scroll to explore.">
             <div class="testimonial-group">
               <figure class="testimonial-card">
                 <blockquote><p>“Here are 15+ hours of video starting from scratch!”</p><p>“&lt; 3 &lt; 3 <a href="https://x.com/edatweets_" target="_blank" rel="noopener noreferrer">@edatweets_</a> &amp;&amp; <a href="https://x.com/_carletex_" target="_blank" rel="noopener noreferrer">@_carletex_</a>”</p></blockquote>
