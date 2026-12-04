@@ -5,6 +5,7 @@
     const nav = root.querySelector('.work-section-nav');
     const links = [...root.querySelectorAll('[data-work-section]')];
     const select = root.querySelector('[data-work-section-select]');
+    const go = root.querySelector('[data-work-section-go]');
     const sections = links.map(link => document.getElementById(link.getAttribute('href').slice(1)));
     if (!nav || !select || !sections.length || sections.some(section => !section)) return () => {};
     const header = document.querySelector('.sidebar');
@@ -41,9 +42,13 @@
       frame = requestAnimationFrame(updateActive);
     }
     // Native anchors keep keyboard/history behavior; do not add scroll animation.
-    select.addEventListener('change', () => {
+    function jump() {
       links.find(link => link.getAttribute('href') === select.value)?.click();
-    }, options);
+    }
+    select.addEventListener('change', jump, options);
+    // A native picker does not fire change when its current option is chosen.
+    // Keep a repeatable jump without clearing the selected section's name.
+    go?.addEventListener('click', jump, options);
     window.addEventListener('scroll', schedule, {...options, passive:true});
     window.addEventListener('resize', measure, options);
     let observer;

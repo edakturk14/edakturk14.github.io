@@ -39,16 +39,17 @@ function page({hash = '', padding = ''} = {}) {
       click() {this.clicked=(this.clicked||0)+1;location.hash=attributes.href;section.scrollIntoView({block:'start',behavior:'instant'});}};
   });
   const select = Object.assign(eventTarget(),{value:''});
+  const go = eventTarget();
   const header = {height:72,getBoundingClientRect() {return {height:this.height};}};
   const nav = {height:68,getBoundingClientRect() {return {height:this.height};}};
-  const root = {style:style(),querySelector:s=>s==='.work-section-nav'?nav:select,querySelectorAll:()=>links};
+  const root = {style:style(),querySelector:s=>s==='.work-section-nav'?nav:s==='[data-work-section-select]'?select:go,querySelectorAll:()=>links};
   let currentRoot = root;
   const document = Object.assign(eventTarget(),{documentElement,querySelector:s=>s==='.work-page'?currentRoot:header,
     getElementById:id=>sections.find(section=>section.id===id)});
   const observers=[];
   class ResizeObserver {constructor(fn) {this.fn=fn;this.targets=[];observers.push(this);}observe(target) {this.targets.push(target);}disconnect() {this.disconnected=true;}}
   runInNewContext(source,{window,document,location,AbortController,ResizeObserver,requestAnimationFrame:raf,cancelAnimationFrame:id=>frames.delete(id)});
-  return {document,window,sections,links,select,header,nav,root,pageStyle,observers,frames,flush,setRoot:value=>{currentRoot=value;}};
+  return {document,window,sections,links,select,go,header,nav,root,pageStyle,observers,frames,flush,setRoot:value=>{currentRoot=value;}};
 }
 
 test('section state follows scrolling, including a short final section at the page bottom', () => {
@@ -89,6 +90,19 @@ test('direct section bookmarks are corrected without motion; Back keeps its save
   assert.ok(p.sections.every(section=>!section.scrollOptions));
 });
 
+test('Go returns to the active section heading after reading further without changing the picker', () => {
+  const p=page();
+  p.select.value='#work-videos';p.select.fire('change');
+  p.sections.forEach(section=>{section.top-=400;});p.window.scrollY+=400;
+  p.window.fire('scroll');p.flush();
+  assert.equal(p.select.value,'#work-videos');
+  assert.ok(p.sections[1].getBoundingClientRect().top<0);
+  p.go.fire('click');
+  assert.equal(p.links[1].clicked,2);
+  assert.equal(p.sections[1].getBoundingClientRect().top,156);
+  assert.equal(p.select.value,'#work-videos');
+});
+
 test('leaving Work restores shared offsets and cancels old listeners, observers and pending jumps', () => {
   const p=page({hash:'#work-talks',padding:'104px'});
   p.window.fire('scroll');
@@ -98,6 +112,7 @@ test('leaving Work restores shared offsets and cancels old listeners, observers 
   assert.equal(p.pageStyle.getPropertyValue('scroll-padding-top'),'104px');
   assert.equal(p.window.handlers.get('scroll').size,0);
   assert.equal(p.select.handlers.get('change').size,0);
+  assert.equal(p.go.handlers.get('click').size,0);
   assert.equal(p.observers[0].disconnected,true);
   assert.equal(p.sections[2].scrollOptions,undefined);
   p.setRoot(p.root);p.document.fire('site:page-ready',{detail:{navigation:true,restoring:true}});
