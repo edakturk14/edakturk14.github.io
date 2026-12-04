@@ -77,6 +77,7 @@ test('identity and service data describe the visible person and existing service
     assert.ok(faq.includes(question.answer));
   }
   assert.ok(faq.includes('href="mailto:edakturk19@gmail.com"'));
+  assert.match(faq, /<\/p><a class="external-link" href="mailto:edakturk19@gmail.com">Email me<\/a><\/dd>/, 'Keep the 44px email link separate from answer punctuation');
 });
 
 test('sharing asset is a real 1200 by 630 PNG', () => {
