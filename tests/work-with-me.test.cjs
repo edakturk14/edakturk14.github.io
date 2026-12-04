@@ -203,9 +203,19 @@ test('soft navigation cleans up animation without duplicating quotes or accumula
 test('testimonials lead with Austin, include ETHIstanbul, and omit removed podcast posts without duplicates', () => {
   const html = readFileSync(require.resolve('../content/work-with-me.html'), 'utf8');
   const links = [...html.matchAll(/class="testimonial-source" href="([^\"]+)"/g)].map(match => match[1]);
-  assert.equal(links.length, 7);
+  assert.equal(links.length, 15);
   assert.equal(links[0], 'https://x.com/austingriffith/status/1570794474812633088');
   assert.ok(links.includes('https://x.com/ETHIstanbul/status/1581016882639179777'));
+  assert.deepEqual(links.slice(7), [
+    'https://x.com/ptimfv/status/1894095629204291716',
+    'https://x.com/pixawna/status/1510544485666631681',
+    'https://x.com/0xrishavsharma/status/1575510548615114753',
+    'https://x.com/SuhailKakar/status/1458748760243073027',
+    'https://x.com/aalimsahin/status/1895107804937040236',
+    'https://x.com/austingriffith/status/1818748839702282265',
+    'https://x.com/dinaturalist/status/1633985065595068416',
+    'https://x.com/huicanu/status/1889401740291944719'
+  ]);
   assert.equal(new Set(links).size, links.length);
   assert.doesNotMatch(html, /pumatheuma|Uma Roy|StaniKulechov|>Stani<|sreeramkannan|Sreeram Kannan/);
   assert.doesNotMatch(html, /testimonials-toggle/);

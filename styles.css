@@ -393,7 +393,6 @@ main {
 .button-primary::after { content:''; position:absolute; left:var(--space-16); right:var(--space-16); bottom:6px; height:1px; background:currentColor; pointer-events:none; transform:scaleX(0); transform-origin:right; transition:transform 320ms var(--motion-ease); }
 .button-primary:focus-visible { text-decoration:none; box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 30%,transparent); }
 .button-primary:focus-visible::after { transform:scaleX(1); transform-origin:left; }
-.button-primary:active { opacity:.86; background:var(--button-hover,var(--primary-hover)); border-color:var(--button-hover,var(--primary-hover)); box-shadow:inset 0 2px 0 color-mix(in srgb,currentColor 24%,transparent); }
 .button-primary:active::after { transform:scaleX(.8); transform-origin:center; }
 :is(.button-primary,.external-link) > span[aria-hidden='true'] { display:inline-block; transition:transform 320ms var(--motion-ease); }
 .external-link:not(.button-primary), .writing-row-title { transition:color var(--motion-fast),text-underline-offset 240ms var(--motion-ease),text-decoration-color var(--motion-fast); }
@@ -402,7 +401,7 @@ main {
 :is(.writing-carousel-controls,.home-gallery-controls,.testimonial-controls) button[aria-label^='Previous'] { --control-shift:-4px; }
 :is(.writing-carousel-controls,.home-gallery-controls,.testimonial-controls) button > span { display:inline-block; transition:transform 280ms var(--motion-ease); }
 :is(.writing-carousel-controls,.home-gallery-controls,.testimonial-controls) button:not([aria-disabled='true']):focus-visible { color:var(--accent-focus); background:var(--surface-hover); }
-:is(.external-link:not(.button-primary), .writing-row-title, .nav-link, .contact-links a):active { opacity:.75; color:var(--ink); }
+:is(.external-link:not(.button-primary), .writing-row-title, .nav-link, .contact-links a):active { opacity:1; color:var(--ink); }
 :is(.writing-carousel-controls, .home-gallery-controls, .testimonial-controls) button:not([aria-disabled='true']):active { opacity:1; color:var(--accent-hover); }
 @media(hover:hover) {
   .button-primary:hover { background:var(--button-hover,var(--primary-hover)); border-color:var(--button-hover,var(--primary-hover)); box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 30%,transparent); text-decoration:none; }
@@ -411,6 +410,7 @@ main {
   .external-link:not(.button-primary):hover, .writing-row-title:hover { text-decoration:underline; text-underline-offset:6px; }
   :is(.writing-carousel-controls,.home-gallery-controls,.testimonial-controls) button:not([aria-disabled='true']):hover { background:var(--surface-hover); box-shadow:inset 0 0 0 1px var(--line); }
 }
+.button-primary:active { opacity:1; background:var(--button-hover,var(--primary-hover)); border-color:var(--button-hover,var(--primary-hover)); box-shadow:inset 0 2px 0 color-mix(in srgb,currentColor 24%,transparent); }
 @media(pointer:fine) and (prefers-reduced-motion:no-preference) {
   :is(.button-primary,.external-link):focus-visible > span[aria-hidden='true'] { transform:translate(3px,-3px); }
   :is(.writing-carousel-controls,.home-gallery-controls,.testimonial-controls) button:not([aria-disabled='true']):focus-visible > span { transform:translateX(var(--control-shift)); }

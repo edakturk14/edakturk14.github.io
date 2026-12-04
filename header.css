@@ -81,7 +81,7 @@ main { flex: 1; padding: var(--space-24) 0 0; outline: 0; }
 .footer-links svg { flex:none; width:18px; height:18px; fill:currentColor; transition:transform 280ms var(--motion-ease); }
 .footer-links svg[fill='none'] { fill:none; }
 .footer-links a:focus-visible { color:var(--accent-focus); background:var(--surface-hover); }
-.footer-links a:active { opacity:.75; color:var(--ink); }
+.footer-links a:active { opacity:1; color:var(--ink); }
 @media(hover:hover) { .footer-links a:hover { color:var(--ink); background:var(--surface-hover); } }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) { .footer-links a:hover svg { transform:translateY(-2px); } .footer-links a:active svg { transform:scale(.92); } }
 .socials { gap: 10px; max-width: none; margin: 0; }
