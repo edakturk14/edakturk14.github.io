@@ -384,14 +384,39 @@ main {
 .work-with-me .services-contact h2, .contact-card h2 { font-size:var(--text-card); font-weight:var(--weight-medium); line-height:1.5; letter-spacing:-.15px; }
 .work-with-me .services-contact p, .contact-card p { max-width:640px; margin:var(--space-16) 0 0; color:var(--body-copy); font-size:var(--text-interface); font-weight:var(--weight-regular); line-height:1.5; }
 .work-with-me .services-contact .project-cta, .contact-card .button-primary { margin-top:var(--space-24); }
-.button-primary { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:var(--control-target); padding:10px var(--space-16); border:1px solid var(--button-background,var(--primary)); border-radius:var(--radius-control); background:var(--button-background,var(--primary)); color:var(--button-text,var(--primary-text)); font-size:var(--text-interface); font-weight:var(--weight-regular); line-height:var(--leading-body); text-decoration:none; transition:background-color var(--motion-base) var(--motion-ease),border-color var(--motion-base) var(--motion-ease),opacity var(--motion-fast) var(--motion-ease); }
-.button-primary:focus-visible { text-decoration:underline; text-underline-offset:4px; }
-.button-primary:active { opacity:.86; background:var(--button-hover,var(--primary-hover)); border-color:var(--button-hover,var(--primary-hover)); }
+.button-primary { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:var(--control-target); padding:10px var(--space-16); border:1px solid var(--button-background,var(--primary)); border-radius:var(--radius-control); background:var(--button-background,var(--primary)); color:var(--button-text,var(--primary-text)); font-size:var(--text-interface); font-weight:var(--weight-regular); line-height:var(--leading-body); text-decoration:none; transition:background-color var(--motion-base) var(--motion-ease),border-color var(--motion-base) var(--motion-ease),box-shadow 280ms var(--motion-ease),opacity var(--motion-fast) var(--motion-ease); }
+/* Animate decoration and glyphs, never the clickable box or its neighbours. */
+.button-primary::after { content:''; position:absolute; left:var(--space-16); right:var(--space-16); bottom:6px; height:1px; background:currentColor; pointer-events:none; transform:scaleX(0); transform-origin:right; transition:transform 320ms var(--motion-ease); }
+.button-primary:focus-visible { text-decoration:none; box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 30%,transparent); }
+.button-primary:focus-visible::after { transform:scaleX(1); transform-origin:left; }
+.button-primary:active { opacity:.86; background:var(--button-hover,var(--primary-hover)); border-color:var(--button-hover,var(--primary-hover)); box-shadow:inset 0 2px 0 color-mix(in srgb,currentColor 24%,transparent); }
+.button-primary:active::after { transform:scaleX(.8); transform-origin:center; }
+:is(.button-primary,.external-link) > span[aria-hidden='true'] { display:inline-block; transition:transform 320ms var(--motion-ease); }
+.external-link:not(.button-primary), .writing-row-title { transition:color var(--motion-fast),text-underline-offset 240ms var(--motion-ease),text-decoration-color var(--motion-fast); }
+.external-link:not(.button-primary):focus-visible, .writing-row-title:focus-visible { text-underline-offset:6px; }
+:is(.writing-carousel-controls,.home-gallery-controls,.testimonial-controls) button { --control-shift:4px; transition:background-color var(--motion-fast),color var(--motion-fast),box-shadow var(--motion-fast),opacity var(--motion-fast); }
+:is(.writing-carousel-controls,.home-gallery-controls,.testimonial-controls) button[aria-label^='Previous'] { --control-shift:-4px; }
+:is(.writing-carousel-controls,.home-gallery-controls,.testimonial-controls) button > span { display:inline-block; transition:transform 280ms var(--motion-ease); }
+:is(.writing-carousel-controls,.home-gallery-controls,.testimonial-controls) button:not([aria-disabled='true']):focus-visible { color:var(--accent-focus); background:var(--surface-hover); }
 :is(.external-link:not(.button-primary), .writing-row-title, .nav-link, .contact-links a):active { opacity:.75; color:var(--ink); }
 :is(.writing-carousel-controls, .home-gallery-controls, .testimonial-controls) button:not([aria-disabled='true']):active { opacity:1; color:var(--accent-hover); }
 @media(hover:hover) {
-  .button-primary:hover { background:var(--button-hover,var(--primary-hover)); border-color:var(--button-hover,var(--primary-hover)); text-decoration:none; }
-  .external-link:not(.button-primary):hover, .writing-row-title:hover { text-decoration:underline; text-underline-offset:4px; }
+  .button-primary:hover { background:var(--button-hover,var(--primary-hover)); border-color:var(--button-hover,var(--primary-hover)); box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 30%,transparent); text-decoration:none; }
+  .button-primary:hover::after { transform:scaleX(1); transform-origin:left; }
+  .button-primary:active::after { transform:scaleX(.8); transform-origin:center; }
+  .external-link:not(.button-primary):hover, .writing-row-title:hover { text-decoration:underline; text-underline-offset:6px; }
+  :is(.writing-carousel-controls,.home-gallery-controls,.testimonial-controls) button:not([aria-disabled='true']):hover { background:var(--surface-hover); box-shadow:inset 0 0 0 1px var(--line); }
+}
+@media(prefers-reduced-motion:no-preference) {
+  :is(.button-primary,.external-link):focus-visible > span[aria-hidden='true'] { transform:translate(3px,-3px); }
+  :is(.writing-carousel-controls,.home-gallery-controls,.testimonial-controls) button:not([aria-disabled='true']):focus-visible > span { transform:translateX(var(--control-shift)); }
+  :is(.writing-carousel-controls,.home-gallery-controls,.testimonial-controls) button:not([aria-disabled='true']):active > span { transform:translateX(calc(var(--control-shift) / 2)) scale(.9); }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  :is(.button-primary,.external-link):hover > span[aria-hidden='true'] { transform:translate(3px,-3px); }
+  :is(.button-primary,.external-link):active > span[aria-hidden='true'] { transform:translate(1px,-1px); }
+  :is(.writing-carousel-controls,.home-gallery-controls,.testimonial-controls) button:not([aria-disabled='true']):hover > span { transform:translateX(var(--control-shift)); }
+  :is(.writing-carousel-controls,.home-gallery-controls,.testimonial-controls) button:not([aria-disabled='true']):active > span { transform:translateX(calc(var(--control-shift) / 2)) scale(.9); }
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .work-with-me .service-card:hover { transform:scale(1.015); }
