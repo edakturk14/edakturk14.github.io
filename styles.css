@@ -141,7 +141,7 @@ main {
 .writing-carousel-controls button[aria-disabled='true'] { opacity:.3; cursor:default; }
 .writing-carousel-controls button:not([aria-disabled='true']):hover { color:var(--accent-focus); }
 .writing-page .writing-carousel-controls button:focus-visible { outline:2px solid var(--accent-focus); outline-offset:2px; }
-#portfolio.writing-page .gallery.writing-carousel { display:flex; gap:24px; width:100%; min-width:0; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; padding:4px 0 8px; }
+#portfolio.writing-page .gallery.writing-carousel { display:flex; align-items:stretch; gap:24px; width:100%; min-width:0; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; padding:4px 0 8px; }
 .writing-page .writing-carousel::-webkit-scrollbar { display:none; }
 .writing-carousel > .card { flex:0 0 calc((100% - 48px) / 3); scroll-snap-align:start; }
 .writing-page .card-inner { display:flex; flex-direction:column; height:100%; }

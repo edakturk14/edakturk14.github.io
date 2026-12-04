@@ -1,6 +1,5 @@
 /* One quiet, aligned column using the site's existing typography and palette. */
-.header-inner, main, .sidebar-footer { width: min(1040px, calc(100% - 96px)); margin-inline: auto; }
-body:has(.home-page) .header-inner, main:has(.home-page), .sidebar-footer { width:min(960px, calc(100% - 96px)); }
+.header-inner, main, .sidebar-footer { width:min(960px, calc(100% - 96px)); margin-inline:auto; }
 body { min-height: 100svh; display: flex; flex-direction: column; }
 html { scroll-padding-top: 112px; }
 .skip-link { z-index: 30; }
@@ -16,6 +15,11 @@ html { scroll-padding-top: 112px; }
   border: 0;
   background: var(--paper);
   z-index: 20;
+}
+/* Blur the scrolling backdrop, not the navigation or its opaque dropdown. */
+@supports ((backdrop-filter:blur(18px)) or (-webkit-backdrop-filter:blur(18px))) {
+  .sidebar { background:rgba(255,255,255,.78); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
+  :root[data-theme='dark'] .sidebar { background:rgba(24,26,30,.78); }
 }
 .header-inner { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 16px 0; }
 .identity { display: block; padding: 0; }
@@ -35,9 +39,9 @@ html { scroll-padding-top: 112px; }
 .header-contact summary::after { content: ''; width: 5px; height: 5px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); }
 .header-contact[open] summary, .header-contact summary:hover { color: var(--ink); background: var(--surface-hover); }
 .header-contact summary:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: 5px; }
-.contact-links.socials { position: absolute; top: calc(100% + 8px); right: 0; display: grid; width: 184px; max-height: calc(100svh - 100px); overflow-y: auto; gap: 2px; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); box-shadow: var(--shadow-border); z-index: 3; }
-.contact-links.socials a { display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; height: auto; min-height: 44px; padding: 10px 12px; border-radius: 4px; font-size: 13px; line-height: 20px; color: var(--muted); opacity: 1; }
-.contact-links.socials a:hover, .contact-links.socials a:focus-visible { color: var(--ink); background: var(--surface-hover); }
+.contact-links.socials { position:absolute; top:calc(100% + 8px); right:0; display:grid; grid-template-columns:minmax(0,1fr); justify-content:stretch; justify-items:stretch; align-items:stretch; width:184px; max-height:calc(100svh - 100px); overflow-y:auto; gap:2px; padding:6px; border:1px solid var(--line); border-radius:8px; background:var(--paper); box-shadow:var(--shadow-border); z-index:3; }
+.contact-links.socials a { display:flex; flex:none; align-items:center; justify-content:flex-start; gap:12px; width:100%; min-width:0; max-width:none; height:auto; min-height:44px; padding:10px 12px; border-radius:4px; font-size:13px; line-height:20px; color:var(--muted); opacity:1; }
+.contact-links.socials a:hover, .contact-links.socials a:focus-visible, .contact-links.socials a:active { color:var(--ink); background:var(--surface-hover); }
 .contact-links.socials a:focus-visible { outline-offset: -2px; }
 .contact-links.socials svg { flex: 0 0 16px; width: 16px; height: 16px; }
 .identity-actions { grid-column: 3; grid-row: 1; gap: 12px; }
@@ -66,7 +70,6 @@ main { flex: 1; padding: 24px 0 0; outline: 0; }
   html { scroll-padding-top: 272px; }
   html.enhanced:not(:has(.sidebar[data-menu-open='true'])) { scroll-padding-top: 104px; }
   .header-inner, main, .sidebar-footer { width: calc(100% - 48px); }
-  body:has(.home-page) .header-inner, main:has(.home-page), .sidebar-footer { width:calc(100% - 48px); }
   .header-inner { grid-template-columns: 1fr auto; gap: 0 8px; padding: 18px 0 16px; }
   .identity { grid-column: 1; display: block; }
   .identity-actions { grid-column: 2; grid-row: 1; gap: 6px; }
@@ -96,7 +99,7 @@ main { flex: 1; padding: 24px 0 0; outline: 0; }
   .contact-links.socials { position: static; max-height: none; margin-top: 8px; }
 }
 
-/* The homepage has a narrower canvas; its existing hero top spacing stays. */
+/* Every route shares the same canvas; the existing hero top spacing stays. */
 .home-page .home-intro { margin:0; }
 .home-page .home-intro h1 { margin:0 0 32px; font-size:clamp(43px, 3.75vw, 48px); line-height:1.15; letter-spacing:-1.6px; }
 .home-title-line { display:inline; }
@@ -107,16 +110,16 @@ main { flex: 1; padding: 24px 0 0; outline: 0; }
 .home-links .home-primary:hover { background:var(--muted); }
 .home-links a[href='#selected-work'] { border:0; font-size:12px; }
 .home-history { margin-top:64px; }
-.home-history .eyebrow { margin:0 0 12px; font-size:10px; }
+.home-history .eyebrow { margin:0 0 20px; font-size:10px; }
 .history-logos { display:flex; flex-wrap:wrap; align-items:center; gap:24px 48px; margin:0; padding:0; list-style:none; }
 .history-logos li { display:flex; align-items:center; min-height:34px; }
 .history-logos img { display:block; object-fit:contain; flex-shrink:0; filter:brightness(0); opacity:.65; }
 .history-ethereum-foundation { width:104px; height:auto; }
 :root[data-theme="dark"] .history-logos img { filter:brightness(0) invert(1); opacity:.72; }
-.home-work { margin-top:128px; scroll-margin-top:16px; }
+.home-work { margin-top:120px; scroll-margin-top:16px; }
 .home-work:focus { outline:none; }
 .home-section-title { margin:0 0 24px; font-size:22px; font-weight:400; line-height:1.4; letter-spacing:-.5px; color:var(--ink); }
-.home-work-heading { display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:24px; }
+.home-work-heading { display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:36px; }
 .home-work-heading .home-section-title { margin:0; }
 .home-projects { position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; min-width:0; }
 .home-project { display:flex; flex-direction:column; gap:18px; min-width:0; }
@@ -126,12 +129,12 @@ main { flex: 1; padding: 24px 0 0; outline: 0; }
    the 16:9 artwork. Cover removes only those bars, not the cover content. */
 .home-project-image--web3 img { object-fit:cover; }
 .home-project-image:focus-visible { outline-offset:-3px; }
-.home-project h3 { margin:0 0 12px; font-size:21px; font-weight:600; line-height:1.35; letter-spacing:-.4px; }
+.home-project h3 { margin:0 0 12px; font-size:16px; font-weight:500; line-height:1.4; letter-spacing:-.15px; }
 .home-project h3 a { text-underline-offset:4px; }
 .home-project h3 a:focus-visible { text-decoration:underline; }
-.home-project .home-project-meta { margin:0 0 8px; font-size:13px; line-height:1.5; color:var(--muted); }
-.home-project p { margin:0 0 20px; max-width:500px; font-size:14px; font-weight:400; line-height:1.5; color:var(--muted); }
-.home-project .external-link { font-size:14px; }
+.home-project .home-project-meta { margin:0 0 8px; font-size:12px; line-height:1.5; color:var(--muted); }
+.home-project p { margin:0 0 20px; max-width:500px; font-size:13px; font-weight:400; line-height:1.6; color:var(--muted); }
+.home-project .external-link { font-size:12px; }
 .home-background > .bio, .home-contact { max-width:720px; }
 .home-background .bio { font-size:15px; line-height:1.6; }
 .home-all-work { flex-shrink:0; }
@@ -155,7 +158,6 @@ main { flex: 1; padding: 24px 0 0; outline: 0; }
   .home-work-heading { gap:12px; margin-bottom:20px; }
   .home-projects { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:calc(100% - 32px); gap:18px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:thin; padding-bottom:8px; }
   .home-project { scroll-snap-align:start; scroll-snap-stop:always; }
-  .home-project p { font-size:15px; }
 }
 
 /* Headings and space provide separation; ordinary paragraph links stay underlined. */
@@ -177,6 +179,10 @@ main { flex: 1; padding: 24px 0 0; outline: 0; }
 /* Full Work and Writing pages remain ordinary grids, separate from the
    homepage's swipe gallery. Fixed columns also keep incomplete rows compact. */
 #portfolio { margin-inline:auto; }
+#portfolio .work-group-title { font-size:18px; line-height:1.4; letter-spacing:-.2px; }
+#portfolio:not(.writing-page) .card-caption :is(h2,h3) { font-size:16px; }
+#portfolio:not(.writing-page) .card-description { font-size:13px; line-height:1.6; }
+#portfolio:not(.writing-page) .card-meta, #portfolio:not(.writing-page) .card-links .external-link { font-size:12px; }
 #portfolio .gallery[data-section='writing'], #portfolio .work-grid {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));

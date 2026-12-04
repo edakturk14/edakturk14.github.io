@@ -1,11 +1,11 @@
 (() => {
   function connectMotion({navigation = false, restoring = false} = {}) {
-    // This page is a static service list; its testimonial carousel runs separately.
-    if (document.querySelector('.work-with-me')) return () => {};
+    // Services share the page entrance, but never animate individual cards.
+    const staticServices = Boolean(document.querySelector('.work-with-me'));
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (preference.matches || !('IntersectionObserver' in window)) return () => {};
     const events = new AbortController();
-    const targets = [...document.querySelectorAll([
+    const targets = staticServices ? [] : [...document.querySelectorAll([
       '.home-intro > .eyebrow', '.home-intro > h1', '.bio > p',
       '.experience-intro', '.experience-role', '.education-section',
       '.gallery-heading:not(.sr-only)', '.work-group-title', '.card',
@@ -24,15 +24,15 @@
     targets.forEach(element => {
       element.classList.add('reveal');
       const rect = element.getBoundingClientRect();
-      // Page changes get a quick entrance; scrolling still reveals later sections.
+      // Page changes get a gentle entrance; scrolling still reveals later sections.
       if (navigation && rect.top < window.innerHeight && rect.bottom > 0) reveal(element);
       else observer.observe(element);
     });
     document.documentElement.classList.add('motion-ready');
     const main = document.querySelector('#main');
     const entrance = navigation && !restoring && typeof main.animate === 'function' ? main.animate([
-      {opacity:0, transform:'translateY(6px)'}, {opacity:1, transform:'none'}
-    ], {duration:200, easing:'ease-out'}) : null;
+      {opacity:0, transform:'translateY(4px)'}, {opacity:1, transform:'none'}
+    ], {duration:320, easing:'ease-out'}) : null;
     document.addEventListener('focusin', event => {
       const target = event.target.closest('.reveal');
       if (target) reveal(target);
