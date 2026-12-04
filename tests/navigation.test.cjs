@@ -179,6 +179,20 @@ test('Back and Forward restore keyboard focus as well as scroll across an About 
   assert.equal(page.document.activeElement, page.document.getElementById('background-title'));
   assert.equal(page.window.scrollY, 540);
 });
+test('a focus change without scrolling is saved for the next Forward visit', async () => {
+  const page = setup();
+  await page.click('/#background-title');
+  const link = page.anchor('https://www.linkedin.com/in/eda/');
+  link.parentElement = page.main;
+  page.main.children = [link];
+  link.focus();
+  page.documentHandlers.get('focusin')({target:link});
+  const saved = page.history.state.edaFocus;
+  await page.pop('/', {x:0,y:0});
+  await page.pop('/#background-title', {x:0,y:540}, saved);
+  assert.equal(page.document.activeElement, link);
+  assert.equal(page.window.scrollY, 540);
+});
 test('history resolves an unnumbered CTA in restored markup instead of keeping a detached focus reference', async () => {
   const page = setup();
   const cta = page.anchor('/work/');

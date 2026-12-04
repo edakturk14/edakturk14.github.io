@@ -148,7 +148,10 @@
     if (url) loadPage(url).catch(() => {});
   };
   document.addEventListener('pointerover', prefetch);
-  document.addEventListener('focusin', prefetch);
+  document.addEventListener('focusin', event => {
+    prefetch(event);
+    rememberPosition();
+  });
   window.addEventListener('popstate', event => navigate(new URL(location.href), {fromHistory:true, position:event.state?.edaScroll}));
   window.addEventListener('hashchange', () => {
     const url = new URL(location.href);
