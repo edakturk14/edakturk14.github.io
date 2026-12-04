@@ -411,7 +411,7 @@ main {
   .external-link:not(.button-primary):hover, .writing-row-title:hover { text-decoration:underline; text-underline-offset:6px; }
   :is(.writing-carousel-controls,.home-gallery-controls,.testimonial-controls) button:not([aria-disabled='true']):hover { background:var(--surface-hover); box-shadow:inset 0 0 0 1px var(--line); }
 }
-@media(prefers-reduced-motion:no-preference) {
+@media(pointer:fine) and (prefers-reduced-motion:no-preference) {
   :is(.button-primary,.external-link):focus-visible > span[aria-hidden='true'] { transform:translate(3px,-3px); }
   :is(.writing-carousel-controls,.home-gallery-controls,.testimonial-controls) button:not([aria-disabled='true']):focus-visible > span { transform:translateX(var(--control-shift)); }
   :is(.writing-carousel-controls,.home-gallery-controls,.testimonial-controls) button:not([aria-disabled='true']):active > span { transform:translateX(calc(var(--control-shift) / 2)) scale(.9); }
