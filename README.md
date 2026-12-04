@@ -53,11 +53,34 @@ Vercel Web Analytics is loaded on all five pages through `analytics.js` in the s
 
 ## Future domain move
 
-Update `origin` in `content/site.mjs`, then run `npm run build` to refresh canonical URLs, social metadata, the sitemap, and robots.txt. Internal links and assets use host-relative paths. When the new domain is ready, configure permanent redirects on the existing host from both edatweets.com and www.edatweets.com to the new domain, preserving paths and query strings. No domain or hosting changes have been made.
+The active URL remains `https://www.edatweets.com`. When ready to move, change the single `origin` value in `content/site.mjs` to `https://edaakturk.com`, then run `npm run build`. Canonical URLs, the sitemap, robots.txt, JSON-LD identifiers, and social image URLs all read from that value. Internal links and assets stay host-relative.
+
+This site is hosted on Vercel, not GitHub Pages; there is no repository `CNAME` file to change. No DNS, project-domain settings, redirects, or live deployment have been changed for this preparation.
+
+1. Add `edaakturk.com` and `www.edaakturk.com` in the existing Vercel project's **Settings → Domains**, only when the domain is owned and ready for the move.
+2. At the current DNS provider, set these website records to the **exact values Vercel shows for that project/domain**:
+
+   | Name | Type | Value |
+   | --- | --- | --- |
+   | `@` | `A` | The IPv4 address recommended by Vercel for `edaakturk.com` |
+   | `www` | `CNAME` | The project's unique Vercel DNS target for `www.edaakturk.com` |
+   | `_vercel` | `TXT`, only if requested | The ownership-verification value shown by Vercel |
+
+   Vercel uses project-specific DNS targets; literal values cannot be determined from this repository or safely guessed before the new domain is configured. Keep existing email and other unrelated records. Do not substitute GitHub Pages IP addresses. See [Vercel domain configuration](https://vercel.com/docs/domains/working-with-domains/add-a-domain).
+3. Once DNS and HTTPS are valid, switch `origin`, rebuild, and deploy. Redirect `www.edaakturk.com` to the preferred apex `edaakturk.com`.
+4. Keep both `edatweets.com` and `www.edatweets.com` attached in Vercel and configure permanent domain redirects to `https://edaakturk.com`, preserving paths and query strings. DNS aliases alone are not redirects. Check `/work/`, `/writing/`, `/work-with-me/`, and a query-string URL before retiring anything; see [Vercel redirects](https://vercel.com/docs/redirects).
+
+## Search and sharing
+
+`content/site.mjs` contains unique page titles and descriptions under Eda Akturk's name, aimed at technical founders and teams. The shared layout renders matching canonical, Open Graph, and large-image Twitter/X metadata. `assets/social/eda-akturk.png` is the 1200×630 sharing card; regenerate it with `python3 scripts/render-social.py` when its approved wording or source assets change (Pillow is needed only for that optional command).
+
+`content/seo.mjs` creates linked `WebSite`, `Person`, page, and `ProfessionalService` data. The four service offers use the same `content/services.mjs` source as the visible cards. No prices, ratings, office address, client claims, or availability are invented. Client-side navigation updates the page's JSON-LD and social metadata too.
+
+The Work with me questions are visible in the delivered HTML without JavaScript. robots.txt allows all user agents, including search and AI-search crawlers, and points to the generated sitemap. This preserves the existing crawl policy; it does not ensure indexing, rankings, AI citations, or search rich results. Hosting authentication/firewall policy and real crawler access must also be checked after publication. Google's [AI search guidance](https://developers.google.com/search/docs/appearance/ai-features) recommends the same foundational SEO and useful, visible content, not a special AI-only schema or file. OpenAI documents its search crawler as [OAI-SearchBot](https://platform.openai.com/docs/bots).
 
 ## Work with me
 
-The services live on `/work-with-me/`, separate from the About introduction. Edit `content/work-with-me.html` and rebuild. The old `/#work-with-me` link redirects to the standalone page.
+The services live on `/work-with-me/`, separate from the About introduction. Edit service cards and questions in `content/services.mjs`, or the surrounding layout in `content/work-with-me.html`, and rebuild. The old `/#work-with-me` link redirects to the standalone page.
 
 ## Color theme
 

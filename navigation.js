@@ -74,7 +74,7 @@
   }
   function updateMetadata(page) {
     document.title = page.title;
-    for (const selector of ['meta[name="description"]', 'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[property="og:image"]', 'meta[property="og:url"]', 'link[rel="canonical"]']) {
+    for (const selector of ['meta[name="description"]', 'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[property="og:image"]', 'meta[property="og:url"]', 'meta[name="twitter:title"]', 'meta[name="twitter:description"]', 'meta[name="twitter:image"]', 'link[rel="canonical"]']) {
       const current = document.querySelector(selector);
       const next = page.querySelector(selector);
       if (current && next) {
@@ -82,6 +82,9 @@
         current.setAttribute(attribute, next.getAttribute(attribute));
       }
     }
+    const currentData = document.querySelector('#site-structured-data');
+    const nextData = page.querySelector('#site-structured-data');
+    if (currentData && nextData) currentData.textContent = nextData.textContent;
   }
   function placePage(url, position, smooth = false) {
     if (position && Number.isFinite(position.x) && Number.isFinite(position.y)) {

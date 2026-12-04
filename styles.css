@@ -390,6 +390,12 @@ main {
 .services-contact :is(h2,h3), .contact-card h2 { margin:0; font-size:var(--section-title-size); font-weight:var(--weight-regular); letter-spacing:-.5px; line-height:var(--leading-heading); }
 .work-with-me .services-contact :is(h2,h3), .contact-card h2 { font-size:var(--text-card); font-weight:var(--weight-medium); line-height:1.5; letter-spacing:-.15px; }
 .work-with-me .services-enquiry { margin-top:var(--space-64); }
+.work-with-me .services-faq { margin-top:var(--space-64); }
+.service-questions { margin:0; }
+.service-question { padding:var(--space-24) 0; border-top:var(--border-subtle); }
+.service-question dt { font-size:var(--text-card); font-weight:var(--weight-medium); line-height:1.5; letter-spacing:-.15px; }
+.service-question dd { max-width:var(--lede-width); margin:var(--space-12) 0 0; color:var(--body-copy); font-size:var(--text-body); line-height:1.6; }
+.service-question p { margin:0; }
 .work-with-me .services-enquiry .services-contact { margin-top:var(--space-24); }
 .work-with-me .services-contact p, .contact-card p { max-width:640px; margin:var(--space-16) 0 0; color:var(--body-copy); font-size:var(--text-interface); font-weight:var(--weight-regular); line-height:1.5; }
 .work-with-me .services-contact .project-cta, .contact-card .button-primary { margin-top:var(--space-24); }

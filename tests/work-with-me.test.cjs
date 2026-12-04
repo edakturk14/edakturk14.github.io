@@ -5,7 +5,7 @@ const {runInNewContext} = require('node:vm');
 const source = readFileSync(require.resolve('../work-with-me.js'), 'utf8');
 
 test('services use the supplied introduction and exactly four cards with exact summaries and three deliverables each', () => {
-  const html = readFileSync(require.resolve('../content/work-with-me.html'), 'utf8');
+  const html = readFileSync(require.resolve('../work-with-me/index.html'), 'utf8');
   assert.match(html, /<p class="services-intro">I work with founders and teams on content, marketing, and growth for developer tools and AI products\.<\/p>/);
   const services = [...html.matchAll(/<article class="service-card">\s*<h3>(.*?)<\/h3>\s*<p class="service-summary">(.*?)<\/p>\s*<ul role="list">([\s\S]*?)<\/ul>\s*<\/article>/g)]
     .map(([, title, summary, list]) => [title.replaceAll('&amp;', '&'), summary, [...list.matchAll(/<li>(.*?)<\/li>/g)].map(([, text]) => text.replace(/<[^>]*>/g, ''))]);
@@ -16,7 +16,8 @@ test('services use the supplied introduction and exactly four cards with exact s
     ['DevRel & growth strategy', 'Plan how developers discover and build with your product.', ['Developer outreach and community programs', 'Event and hackathon strategy', 'Technical talks, workshops, and education']]
   ]);
   assert.equal([...html.matchAll(/class="service-card"/g)].length, 4);
-  assert.doesNotMatch(html, /Also available|Technical content|Onboarding Flow Design|Content that resonates with developers|I help decide what’s worth creating|Reviewing the path from signup|Identifying where to focus/);
+  const section = html.match(/<section class="services-grid"[\s\S]*?<\/section>/)[0];
+  assert.doesNotMatch(section, /Also available|Technical content|Onboarding Flow Design|Content that resonates with developers|I help decide what’s worth creating|Reviewing the path from signup|Identifying where to focus/);
 });
 
 test('Reach out jumps past the services and testimonials to the plain Email me contact section', () => {

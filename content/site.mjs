@@ -1,9 +1,9 @@
 // Change this one origin and rebuild when moving domains. Keep internal links relative to the host.
 export const origin = 'https://www.edatweets.com';
 export const pages = [
-  {id:'home', path:'/', navHref:'/#background-title', label:'About me', title:'Eda Akturk', description:'Developer relations, technical marketing, and partner engineering. Experience and work from Hyperlane, BuidlGuidl, World Bank, Cisco, and GE. Brooklyn, New York.'},
-  {id:'experience', path:'/experience/', label:'Experience', title:'Experience — Eda Akturk', description:'From engineering and enterprise technology to developer relations, product, and partner engineering. My experience at Hyperlane, BuidlGuidl, World Bank, Cisco, and GE.'},
-  {id:'work', path:'/work/', label:'Projects', title:'Projects — Eda Akturk', description:'Developer programs, videos, demos, and talks by Eda Akturk. BuidlGuidl Batches, The Builder Show, Hyperlane, and more.'},
-  {id:'writing', path:'/writing/', label:'Writing', title:'Writing — Eda Akturk', description:'Technical explainers, tutorials, and writing about products, marketing, and technology by Eda Akturk.'},
-  {id:'work-with-me', path:'/work-with-me/', label:'Work with me', title:'Work with me — Eda Akturk', description:'Technical content, developer onboarding, positioning, DevRel strategy, talks, and content partnerships for developer tools and AI companies.'},
+  {id:'home', path:'/', navHref:'/#background-title', label:'About me', title:'Eda Akturk — Technical Content & DevRel Consultant', description:'Technical content, developer education, and growth for technical founders and teams building developer tools and AI products. Explore Eda Akturk’s work.'},
+  {id:'experience', path:'/experience/', label:'Experience', title:'Developer Relations & Engineering Experience — Eda Akturk', description:'From engineering and enterprise technology to developer relations, product, and partner engineering. My experience at Hyperlane, BuidlGuidl, World Bank, Cisco, and GE.'},
+  {id:'work', path:'/work/', label:'Projects', title:'Developer Programs, Demos & Technical Talks — Eda Akturk', description:'Developer programs, product demos, technical talks, and workshops by Eda Akturk. Explore BuidlGuidl Batches, The Builder Show, Hyperlane, and more.'},
+  {id:'writing', path:'/writing/', label:'Writing', title:'Technical Writing & Developer Education — Eda Akturk', description:'Technical explainers, tutorials, and writing about AI, crypto, marketing, and technology by Eda Akturk. Read selected work and subscribe on Substack.'},
+  {id:'work-with-me', path:'/work-with-me/', label:'Work with me', title:'Technical Content & DevRel Consulting — Eda Akturk', description:'Work with Eda Akturk on technical content, product launches, developer onboarding, and DevRel strategy for technical founders and teams.'},
 ];

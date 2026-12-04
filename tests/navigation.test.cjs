@@ -97,7 +97,7 @@ function setup({automatic = true, onPageReady, mobile = false, reduced = false} 
           if (route === 'invalid') return null;
           if (selector === '#main') return {childNodes:[{route}]};
           if (selector === '.navigation') return {};
-          return attributeNode({content:`Metadata ${route}`,href:`https://www.edatweets.com${route}`});
+          return {...attributeNode({content:`Metadata ${route}`,href:`https://www.edatweets.com${route}`}), textContent:JSON.stringify({route})};
         }
       };
     }
@@ -143,6 +143,10 @@ test('page links replace only main content and update URL, title, metadata, and 
   assert.equal(page.state.page, '/experience/');
   assert.equal(page.document.title, 'Page /experience/');
   assert.equal(page.metadata.get('link[rel="canonical"]').getAttribute('href'), 'https://www.edatweets.com/experience/');
+  for (const field of ['title', 'description', 'image']) {
+    assert.equal(page.metadata.get(`meta[name="twitter:${field}"]`).getAttribute('content'), 'Metadata /experience/');
+  }
+  assert.equal(page.metadata.get('#site-structured-data').textContent, JSON.stringify({route:'/experience/'}));
   assert.equal(page.links, sidebarLinks);
   assert.equal(page.links[1].getAttribute('aria-current'), 'page');
   assert.equal(page.links[0].getAttribute('aria-current'), null);

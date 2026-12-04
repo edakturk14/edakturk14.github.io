@@ -4,6 +4,8 @@ import {createHash} from 'node:crypto';
 import {items, workGroups} from '../content/gallery.mjs';
 import {featuredWriting, featuredIDs, archiveWriting, subscriptionURL, writingFilter} from '../content/writing.mjs';
 import {origin, pages} from '../content/site.mjs';
+import {services, questions} from '../content/services.mjs';
+import {identity, social, structuredData} from '../content/seo.mjs';
 import {loadThumbnails, imageSizes} from './thumbnails.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -110,8 +112,12 @@ function portfolio(section) {
 for (const page of pages) {
   let content = ['home', 'experience', 'work-with-me'].includes(page.id) ? await read(`content/${page.id}.html`) : portfolio(page.id);
   if (page.id === 'home') content = content.replace('{{homeProjects}}', homeProjects()).replace('{{latestWriting}}', latestWriting());
+  if (page.id === 'work-with-me') {
+    content = content.replace('{{serviceCards}}', services.map(service => `<article class="service-card"><h3>${escape(service.name)}</h3><p class="service-summary">${escape(service.description)}</p><ul role="list">${service.examples.map(example => `<li>${escape(example)}</li>`).join('')}</ul></article>`).join('\n'));
+    content = content.replace('{{serviceQuestions}}', questions.map(question => `<div class="service-question"><dt>${escape(question.question)}</dt><dd><p>${escape(question.answer)}${question.contact ? ' <a class="external-link" href="mailto:edakturk19@gmail.com">Email me</a>.' : ''}</p></dd></div>`).join('\n'));
+  }
   const navigation = pages.filter(item => item.id !== 'experience').map(item => `      <a class="nav-link" href="${item.navHref || item.path}"${!item.navHref && item.id === page.id ? ' aria-current="page"' : ''}><svg class="nav-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span>${item.label}</span></a>`).join('\n');
-  const values = {content, navigation, year:new Date().getUTCFullYear(), title:escape(page.title), description:escape(page.description), origin, canonical:`${origin}${page.path}`};
+  const values = {content, navigation, year:new Date().getUTCFullYear(), title:escape(page.title), description:escape(page.description), origin, canonical:`${origin}${page.path}`, siteName:escape(identity.name), socialImage:escape(`${origin}${social.image}`), socialAlt:escape(social.alt), socialWidth:social.width, socialHeight:social.height, structuredData:structuredData(page)};
   const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]);
   const directory = new URL(`.${page.path}`, root);
   await mkdir(directory, {recursive:true});
