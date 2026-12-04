@@ -138,7 +138,7 @@ main { flex: 1; padding: var(--space-24) 0 0; outline: 0; }
 .home-title-line { display:block; }
 .home-title-line + .home-title-line { margin-top:var(--space-4); }
 /* Retain the original italic shapes with a gentler optical slant. */
-.display-serif { display:inline-block; max-width:100%; font-family:var(--font-display); font-style:italic; font-weight:var(--weight-regular); letter-spacing:-.02em; font-optical-sizing:auto; font-synthesis:none; transform:skewX(6deg); }
+.display-serif { display:inline-block; max-width:100%; font-family:'Newsreader Hero',var(--font-display); font-style:italic; font-weight:450; letter-spacing:-.02em; font-optical-sizing:auto; font-synthesis:none; transform:skewX(6deg); }
 .home-intro .bio { max-width:var(--lede-width); font-size:17px; line-height:1.6; }
 .home-intro .bio p { margin-bottom:var(--space-32); }
 .home-links { display:flex; flex-wrap:wrap; gap:var(--space-12) var(--space-24); align-items:center; }
