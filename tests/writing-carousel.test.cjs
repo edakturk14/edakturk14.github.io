@@ -53,6 +53,14 @@ test('three-card desktop carousel reveals the fourth, never loops, and keeps end
   p.click(p.next);assert.equal(p.moves.length,1);
   p.click(p.previous);assert.equal(p.gallery.scrollLeft,0);
 });
+test('manual carousel never schedules automatic movement on connection or resize',()=>{
+  const p=setup();
+  assert.equal(p.timers.size,0);
+  p.window.dispatchEvent(new Event('resize'));
+  p.flush();
+  assert.equal(p.moves.length,0);
+  assert.equal(p.timers.size,0);
+});
 test('mobile carousel supports all cards, native scroll updates and reduced-motion keyboard controls',()=>{
   const p=setup({mobile:true,reduced:true});
   p.click(p.next);assert.equal(p.gallery.scrollLeft,338);

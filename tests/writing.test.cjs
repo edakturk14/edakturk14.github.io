@@ -156,3 +156,35 @@ test('verified archive has no duplicates, valid categories and descending dates'
   for (const p of all) assert.ok((p.category===null && p.topic===null) || (p.category==='Marketing & growth' && p.topic===null) || (p.category==='Technical explainer' && ['AI','Crypto'].includes(p.topic)));
   assert.equal(subscriptionURL,'https://edatweets.substack.com/subscribe');
 });
+test('featured metadata is compact while preserving complete dates, categories and all post destinations', async () => {
+  const {featuredWriting}=await import('../content/writing.mjs');
+  const html=fs.readFileSync('writing/index.html','utf8');
+  for (const item of featuredWriting) {
+    const card=html.match(new RegExp(`<article class="card" id="card-${item.id}"[\\s\\S]*?</article>`))[0];
+    const meta=card.match(/<p class="card-meta">([\s\S]*?)<\/p>/)[1];
+    assert.equal(meta.includes('Substack'),false);
+    const monthYear=new Date(`${item.publishedAt}T12:00:00Z`).toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'});
+    assert.ok(meta.includes(`<time datetime="${item.publishedAt}">${monthYear}</time>`));
+    assert.ok(meta.includes(item.category.replace(/&/g,'&amp;')));
+    if(item.topic)assert.ok(meta.includes(`class="writing-topic">${item.topic}</span>`));
+    for(const [,url] of item.links)assert.ok(card.includes(`href="${url}"`));
+    assert.equal(card.match(/>Read the post /g).length,1);
+    assert.equal(card.includes('writing-platform-link'),false);
+  }
+  assert.equal(html.includes('data-writing-rotation'),false);
+});
+test('archive X links share publication metadata before the unchanged full date', async () => {
+  const {archiveWriting}=await import('../content/writing.mjs');
+  const html=fs.readFileSync('writing/index.html','utf8');
+  for(const item of archiveWriting.filter(item=>item.links?.length>1)) {
+    const row=html.match(new RegExp(`<li class="writing-row" id="card-${item.id}"[\\s\\S]*?</li>`))[0];
+    const meta=row.match(/<p class="writing-row-meta">([\s\S]*?)<\/p>/)[1];
+    const [,url]=item.links[1];
+    assert.ok(meta.indexOf(`>${item.platform}</a>`)<meta.indexOf(`href="${url}"`));
+    assert.ok(meta.indexOf(`href="${url}"`)<meta.indexOf('<time'));
+    const fullDate=new Date(`${item.publishedAt}T12:00:00Z`).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+    assert.ok(meta.includes(`<time datetime="${item.publishedAt}">${fullDate}</time>`));
+    assert.equal(row.split(`href="${url}"`).length-1,1);
+    assert.equal(row.includes('writing-row-links'),false);
+  }
+});
