@@ -203,7 +203,7 @@ test('soft navigation cleans up animation without duplicating quotes or accumula
 test('testimonials lead with Austin, include ETHIstanbul, and omit removed podcast posts without duplicates', () => {
   const html = readFileSync(require.resolve('../content/work-with-me.html'), 'utf8');
   const links = [...html.matchAll(/class="testimonial-source" href="([^\"]+)"/g)].map(match => match[1]);
-  assert.equal(links.length, 15);
+  assert.equal(links.length, 18);
   assert.equal(links[0], 'https://x.com/austingriffith/status/1570794474812633088');
   assert.equal(links[2], 'https://x.com/ETHIstanbul/status/1581016882639179777');
   assert.deepEqual(links.slice(7), [
@@ -214,7 +214,10 @@ test('testimonials lead with Austin, include ETHIstanbul, and omit removed podca
     'https://x.com/aalimsahin/status/1895107804937040236',
     'https://x.com/austingriffith/status/1818748839702282265',
     'https://x.com/dinaturalist/status/1633985065595068416',
-    'https://x.com/huicanu/status/1889401740291944719'
+    'https://x.com/huicanu/status/1889401740291944719',
+    'https://x.com/eth_seoul_/status/1773626978731426233',
+    'https://x.com/keshav0x/status/1572868763854446594',
+    'https://x.com/dabit3/status/1751004340683264216'
   ]);
   assert.equal(new Set(links).size, links.length);
   assert.doesNotMatch(html, /pumatheuma|Uma Roy|StaniKulechov|>Stani<|sreeramkannan|Sreeram Kannan/);
