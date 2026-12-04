@@ -6,7 +6,7 @@ const source = readFileSync(require.resolve('../navigation.js'), 'utf8');
 const origin = 'https://preview.example';
 const routes = ['/', '/experience/', '/work/', '/writing/', '/work-with-me/'];
 
-function setup({automatic = true, onPageReady} = {}) {
+function setup({automatic = true, onPageReady, mobile = false} = {}) {
   const state = {page:'/', requests:[], pending:[], events:[], fallbacks:[], reloads:0, pushes:0, focus:0};
   let address = new URL(origin);
   const location = {
@@ -28,17 +28,19 @@ function setup({automatic = true, onPageReady} = {}) {
       classList:{contains(name) {return options.skip && name === 'skip-link';}},
       matches() {return true;},
       focus() {document.activeElement = this;},
-      closest() {return this;}
+      closest(selector) {return selector === 'a[href]' ? this : selector === '#site-navigation' && options.navigation ? this : null;}
     };
   }
-  const links = routes.map(path => anchor(path === '/' ? '/#background-title' : path));
+  const links = routes.map(path => anchor(path === '/' ? '/#background-title' : path, {navigation:true}));
+  const toggle = {...anchor('/'), ...attributeNode({'aria-expanded':'false'}), getClientRects() {return mobile ? [{}] : [];}};
   const main = {
     ...attributeNode(), id:'main',
     replaceChildren(...nodes) {state.page = nodes[0].route;},
     matches() {return true;},
+    closest() {return null;},
     focus() {state.focus++; document.activeElement = main;}
   };
-  const body = {children:[...links,main], contains(element) {
+  const body = {children:[...links,main,toggle], contains(element) {
     while (element) {if (element === body) return true; element = element.parentElement;}
     return false;
   }};
@@ -62,6 +64,7 @@ function setup({automatic = true, onPageReady} = {}) {
   const targets = new Map(['buidlguidl','background-title'].map(id => [id, {
     ...attributeNode(), id,
     matches() {return this.getAttribute('tabindex') !== null;},
+    closest() {return null;},
     scrollIntoView() {window.scrollY = 540;},
     focus() {state.targetFocus = id; document.activeElement = this;},
     addEventListener(type,handler) {state.targetBlur = handler;}
@@ -71,6 +74,7 @@ function setup({automatic = true, onPageReady} = {}) {
     querySelector(selector) {
       if (selector === '#main') return main;
       if (selector === '#page-announcement') return announcement;
+      if (selector === '.mobile-menu-toggle') return toggle;
       return meta(selector);
     },
     querySelectorAll() {return links;},
@@ -126,7 +130,7 @@ function setup({automatic = true, onPageReady} = {}) {
     address = new URL(path,origin);
     return windowHandlers.get('hashchange')();
   }
-  return {state, main, links, document, window, metadata, announcement, history, click, pop, nativeHash, response, documentHandlers, windowHandlers, anchor};
+  return {state, main, links, toggle, document, window, metadata, announcement, history, click, pop, nativeHash, response, documentHandlers, windowHandlers, anchor};
 }
 
 test('page links replace only main content and update URL, title, metadata, and active navigation', async () => {
@@ -178,6 +182,16 @@ test('Back and Forward restore keyboard focus as well as scroll across an About 
   await page.pop('/#background-title', {x:0,y:540}, aboutFocus);
   assert.equal(page.document.activeElement, page.document.getElementById('background-title'));
   assert.equal(page.window.scrollY, 540);
+});
+test('Back to a closed mobile navigation menu restores its visible trigger instead of losing focus', async () => {
+  const page = setup({mobile:true});
+  page.links[0].focus();
+  page.windowHandlers.get('pagehide')();
+  const saved = page.history.state.edaFocus;
+  await page.click('/#background-title');
+  await page.pop('/', {x:0,y:0}, saved);
+  assert.equal(page.document.activeElement, page.toggle);
+  assert.equal(page.toggle.getAttribute('aria-expanded'), 'false');
 });
 test('a focus change without scrolling is saved for the next Forward visit', async () => {
   const page = setup();

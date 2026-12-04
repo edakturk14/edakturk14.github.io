@@ -32,6 +32,9 @@
     return saved.path.reduce((element,index) => element?.children[index], document.body);
   }
   function focusElement(element) {
+    // Navigation closes the mobile menu; restore its visible trigger, not a hidden link.
+    const toggle = element.closest('#site-navigation') && document.querySelector('.mobile-menu-toggle');
+    if (toggle && toggle.getAttribute('aria-expanded') === 'false' && toggle.getClientRects().length) element = toggle;
     // Headings need a temporary focus target; native controls keep their tab order.
     if (!element.matches('a[href],button,input,select,textarea,summary,[contenteditable],[tabindex]')) {
       element.setAttribute('tabindex', '-1');
