@@ -62,6 +62,7 @@
       try {target = url.hash && document.getElementById(decodeURIComponent(url.hash.slice(1)));} catch {}
       if (target) target.scrollIntoView({behavior:'instant', block:'start'});
       else window.scrollTo({left:0, top:0, behavior:'instant'});
+      return target;
     }
   }
   async function navigate(url, {fromHistory = false, position} = {}) {
@@ -90,13 +91,20 @@
         if (!destination.hash && destination.pathname === url.pathname) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       });
-      placePage(url, position);
+      const target = placePage(url, position);
       main.removeAttribute('aria-busy');
       if (replaceContent) {
         document.dispatchEvent(new CustomEvent('site:page-ready', {detail:{navigation:true, restoring:fromHistory}}));
         if (announcement) announcement.textContent = document.title;
       }
-      if (!fromHistory) main.focus({preventScroll:true});
+      if (!fromHistory) {
+        // Fragment navigation must move the keyboard's reading position too.
+        if (target && target.getAttribute('tabindex') === null) {
+          target.setAttribute('tabindex', '-1');
+          target.addEventListener('blur', () => target.removeAttribute('tabindex'), {once:true});
+        }
+        (target || main).focus({preventScroll:true});
+      }
       rememberPosition();
     } catch {
       if (id !== navigationId) return;

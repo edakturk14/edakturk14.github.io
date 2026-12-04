@@ -51,6 +51,12 @@ function setup({automatic = true} = {}) {
     scrollTo({left,top}) {this.scrollX = left; this.scrollY = top;},
     addEventListener(type,handler) {windowHandlers.set(type,handler);}
   };
+  const targets = new Map(['buidlguidl','background-title'].map(id => [id, {
+    ...attributeNode(),
+    scrollIntoView() {window.scrollY = 540;},
+    focus() {state.targetFocus = id;},
+    addEventListener(type,handler) {state.targetBlur = handler;}
+  }]));
   const document = {
     title:'About', documentElement:{outerHTML:'/'},
     querySelector(selector) {
@@ -61,7 +67,7 @@ function setup({automatic = true} = {}) {
     querySelectorAll() {return links;},
     importNode(node) {return {...node};},
     getElementById(id) {
-      return ['buidlguidl','background-title'].includes(id) ? {scrollIntoView() {window.scrollY = 540;}} : null;
+      return targets.get(id) || null;
     },
     addEventListener(type,handler) {documentHandlers.set(type,handler);},
     dispatchEvent(event) {state.events.push(event.type);}
@@ -137,6 +143,10 @@ test('About reaches its section without falsely marking the homepage as the curr
   await page.click('/#background-title');
   assert.equal(page.state.page, '/');
   assert.equal(page.window.scrollY, 540);
+  assert.equal(page.state.targetFocus, 'background-title');
+  assert.equal(page.document.getElementById('background-title').getAttribute('tabindex'), '-1');
+  page.state.targetBlur();
+  assert.equal(page.document.getElementById('background-title').getAttribute('tabindex'), null);
   assert.ok(page.links.every(link => link.getAttribute('aria-current') === null));
   await page.click('/');
   assert.ok(page.links.every(link => link.getAttribute('aria-current') === null));
