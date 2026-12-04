@@ -69,7 +69,7 @@ Events is removed from navigation and the sitemap. The old `/events/` URL redire
 
 ## Site icon
 
-The site icon uses Eda’s supplied lowercase **e**, extracted from her reference image in ivory (#EAE7DF) on black (#000000). `favicon.svg` embeds that raster letter without substituting a font. Matching 16/32/48/64px ICO and 180px Apple touch icons are committed assets. The build fingerprints icon URLs in `content/layout.html` to refresh browser caches.
+The site icon uses a smooth vector redraw of the lowercase **e** in Eda’s reference image, in ivory (#EAE7DF) on black (#000000). `favicon.svg` contains the source curves, not an enlarged bitmap or a font dependency. Matching 16/32/48/64px ICO and 180px Apple touch icons are committed assets. The build fingerprints icon URLs in `content/layout.html` to refresh browser caches.
 
 ## About photos
 
