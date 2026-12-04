@@ -36,7 +36,8 @@
       button.addEventListener('click', () => select(index), options);
       button.addEventListener('keydown', event => {
         if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-        const targets = {ArrowLeft:index-1,ArrowUp:index-1,ArrowRight:index+1,ArrowDown:index+1,Home:0,End:buttons.length-1};
+        // DOM order follows each text column; arrow keys follow the visual grid.
+        const targets = {ArrowLeft:index>=2?index-2:index,ArrowRight:index<2?index+2:index,ArrowUp:index%2?index-1:index,ArrowDown:index%2?index:index+1,Home:0,End:buttons.length-1};
         if (!(event.key in targets)) return;
         event.preventDefault();
         const target = Math.max(0,Math.min(buttons.length-1,targets[event.key]));

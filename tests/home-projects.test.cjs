@@ -58,9 +58,12 @@ test('manual project selection starts at Batches and keeps exactly one matching 
 test('keyboard selection retains focus, supports bounds and leaves modified shortcuts native',()=>{
   const s=setup({reduced:true});
   assert.equal(s.key(0,'ArrowRight').defaultPrevented,true);
-  assert.equal(s.document.activeElement,s.buttons[1]);
-  assert.equal(s.panels[1].hidden,false);
-  s.key(1,'End');assert.equal(s.document.activeElement,s.buttons[3]);
+  assert.equal(s.document.activeElement,s.buttons[2]);
+  assert.equal(s.panels[2].hidden,false);
+  s.key(2,'ArrowDown');assert.equal(s.document.activeElement,s.buttons[3]);
+  s.key(3,'ArrowLeft');assert.equal(s.document.activeElement,s.buttons[1]);
+  s.key(1,'ArrowUp');assert.equal(s.document.activeElement,s.buttons[0]);
+  s.key(0,'End');assert.equal(s.document.activeElement,s.buttons[3]);
   s.key(3,'ArrowRight');assert.equal(s.document.activeElement,s.buttons[3]);
   s.key(3,'Home');assert.equal(s.document.activeElement,s.buttons[0]);
   assert.equal(s.key(0,'ArrowRight',{ctrlKey:true}).defaultPrevented,false);
