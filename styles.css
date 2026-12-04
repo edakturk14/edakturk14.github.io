@@ -1,9 +1,12 @@
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/dm-sans-regular.ttf) format('truetype')}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/dm-sans-medium.ttf) format('truetype')}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/dm-sans-semibold.ttf) format('truetype')}
+@font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/dm-serif-display-regular.woff2) format('woff2')}
+@font-face{font-family:'DM Serif Display';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/dm-serif-display-italic.woff2) format('woff2')}
 :root{color-scheme:light;--ink:#292A27;--muted:#6D6E66;--paper:#F5F2EB;--wash:#FCFAF5;--line:#D7D2C7;--sidebar:224px;--accent:#3C5F8A;--accent-hover:#2F4F78;--accent-soft:#E7EDF5;--accent-focus:#3C5F8A;--accent-line:#D7D2C7}
 :root {
   --font-body:'DM Sans',sans-serif;
+  --font-display:'DM Serif Display',Georgia,serif;
   --weight-regular:400;
   --weight-medium:500;
   --weight-strong:600;
@@ -189,10 +192,11 @@ main {
 
 /* A common page scale leaves About's larger personal introduction distinct. */
 .writing-heading h1, .work-heading h1, .work-with-me h1, .experience-intro h1 { font-size:var(--page-title-size); font-weight:var(--weight-regular); line-height:1.25; letter-spacing:-1px; color:var(--ink); }
+.writing-heading h1, .work-heading h1, .work-with-me .services-header h1 { font-family:var(--font-display); font-size:clamp(36px,4.5vw,44px); line-height:1.15; letter-spacing:-.025em; font-synthesis:none; }
 :root :is(.external-link:not(.home-primary), .writing-platforms a, .writing-row-title, .experience-link) { color:var(--accent); }
 /* Writing-only additions keep the compact cards, imagery and typography. */
 .writing-heading { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:var(--space-24); margin-bottom:44px; }
-.writing-heading h1 { margin:0; }
+.writing-heading h1 { margin:0; font-style:italic; }
 .writing-platforms { margin:var(--space-8) 0 0; color:var(--muted); font-size:var(--text-small); line-height:1.8; }
 .writing-platforms a { text-decoration:underline; text-underline-offset:3px; }
 .writing-page .writing-subscribe { --button-background:var(--subscribe-background); --button-text:var(--subscribe-text); --button-hover:var(--subscribe-hover); white-space:nowrap; }
@@ -530,10 +534,10 @@ html { scrollbar-gutter:stable; }
    never unlocks content: skipped/stalled observations cannot hide a section. */
 @media(prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth; }
-  .motion-ready .reveal.is-revealed { animation:content-reveal .8s var(--motion-ease) var(--reveal-delay,0ms) backwards; }
+  .motion-ready .reveal.is-revealed { animation:content-reveal .9s var(--motion-ease) var(--reveal-delay,0ms) backwards; }
   .motion-ready .reveal.reveal-instant { animation:none; }
   @keyframes content-reveal {
-    from { opacity:0; transform:translateY(32px); }
+    from { opacity:0; transform:translateY(36px); }
     to { opacity:1; transform:none; }
   }
   .photo-viewer[open]::backdrop { animation:viewer-backdrop .3s ease both; }

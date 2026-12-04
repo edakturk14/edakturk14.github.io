@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const vm = require('node:vm');
 
-function page({reduced = false, fragment = false} = {}) {
+function page({reduced = false, fragment = false, services = false} = {}) {
   const element = () => {
     const classes = new Set();
     return {classes, classList:{add:className => classes.add(className), remove:className => classes.delete(className),
@@ -20,10 +20,11 @@ function page({reduced = false, fragment = false} = {}) {
   let entrances = 0;
   const main = {animate() {entrances++; return {cancel() {}};}};
   const document = {documentElement:root, querySelector(selector) {
+    if (selector === '.work-with-me' && services) return {};
     if (selector === '#main') return main;
     if (selector === ':target' && fragment) return targets[0];
     return null;
-  }, querySelectorAll(selector) {selected = selector; return targets;},
+  }, querySelectorAll(selector) {selected = selector; return services && selector === '.services-header' ? targets.slice(0,1) : targets;},
   addEventListener(type,handler) {handlers[type] = handler;}};
   class IntersectionObserver {
     constructor(callback,options) {Object.assign(this,{callback,options,observed:new Set()}); observers.push(this);}
@@ -62,6 +63,16 @@ test('fragment and history restoration are immediate, and navigation disconnects
   assert.ok(p.targets.every(target => target.classes.has('is-revealed')));
   assert.equal(p.observers[1].observed.size,0);
   assert.equal(p.entrances,0);
+});
+
+test('the services opening reveals without adding scroll animations to service cards', () => {
+  const p = page({services:true});
+  assert.equal(p.observers[0].observed.size,1);
+  assert.ok(p.targets[0].classes.has('reveal'));
+  assert.ok(p.targets.slice(1).every(target => !target.classes.has('reveal')));
+  p.observers[0].callback([{target:p.targets[0],isIntersecting:true}]);
+  assert.ok(p.targets[0].classes.has('is-revealed'));
+  assert.ok(p.targets.slice(1).every(target => !target.classes.has('is-revealed')));
 });
 
 test('reduced motion never hides content, including a preference change during a reveal', () => {

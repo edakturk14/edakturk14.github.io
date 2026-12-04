@@ -9,18 +9,17 @@
     target?.classList.toggle('image-active');
   });
   function connectMotion({navigation = false, restoring = false} = {}) {
-    // Services share the page entrance, but never animate individual cards.
+    // Only the services heading enters; preserve the cards' existing hover motion.
     const staticServices = Boolean(document.querySelector('.work-with-me'));
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (preference.matches || !('IntersectionObserver' in window)) return () => {};
     const events = new AbortController();
-    const targets = staticServices ? [] : [...document.querySelectorAll([
+    const targets = [...document.querySelectorAll(staticServices ? '.services-header' : [
       '.home-intro > .eyebrow', '.home-intro > h1', '.home-intro .bio > p', '.home-links', '.home-history',
       '.home-work-heading', '.home-project', '.home-writing-row',
       '.home-background > .home-section-title', '.home-portrait', '.home-background > .bio', '.home-contact',
       '.experience-intro', '.experience-role', '.education-section',
-      '.gallery-heading:not(.sr-only)', '.work-group-title', '.card',
-      '.services-header', '.service-card', '.testimonials-header', '.services-contact'
+      '.gallery-heading:not(.sr-only)', '.writing-heading', '.work-heading', '.work-group-title', '.card'
     ].join(','))];
     const reveal = (element, instant = false) => {
       if (instant) element.classList.add('reveal-instant');
