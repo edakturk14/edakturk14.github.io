@@ -61,7 +61,7 @@ The services live on `/work-with-me/`, separate from the About introduction. Edi
 
 ## Color theme
 
-Midnight navy (#000029) is the default regardless of system appearance, including without JavaScript. Dark panels use #000051, primary buttons use #173DED, and text uses the supplied cool grays. The lighter theme uses a pale #F3F4F8 canvas with navy text and the same vivid blue buttons; dark-mode links use a lighter blue tint for contrast. The shared theme switch remembers an explicit light or dark choice in localStorage. `theme.js` restores that choice before styles load. Both themes use shared CSS variables and respect reduced-motion preferences.
+Near-black navy (#03030D) is the default regardless of system appearance, including without JavaScript. The supplied Black Russian palette is darkened to read less blue across a full screen; panels use #08081E, primary buttons use #173DED, and text uses the supplied cool grays. The lighter theme uses a pale #F3F4F8 canvas with navy text and the same vivid blue buttons; dark-mode links use a lighter blue tint for contrast. The shared theme switch remembers an explicit light or dark choice in localStorage. `theme.js` restores that choice before styles load. Both themes use shared CSS variables and respect reduced-motion preferences.
 
 ## Events page retirement
 
