@@ -1,7 +1,6 @@
 /* Shared rounded, fixed thumbnail frames; original source files stay untouched. */
-.work-page .card-visual { position:relative; flex:0 0 auto; }
-.work-page .card img { position:absolute; inset:0; filter:var(--image-rest); transition:filter var(--motion-image) var(--motion-ease); }
-.work-page #card-turkish-contract-course img { object-fit:cover; }
+.work-page .card img { filter:var(--image-rest); transition:filter var(--motion-image) var(--motion-ease); }
+.work-page #card-turkish-contract-course img { width:100%; height:100%; object-fit:cover; }
 .work-page .card:focus-within img, .work-page .card:active img, .work-page .card.image-active img { filter:saturate(1) brightness(1); }
 @media(hover:hover) { .work-page .card:hover img { filter:saturate(1) brightness(1); } }
 @media(prefers-reduced-motion:reduce) { .work-page .card img { transition:none; } }

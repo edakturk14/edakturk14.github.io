@@ -158,20 +158,21 @@ main {
 .masonry .gallery[data-section=events] { grid-auto-rows: 4px; }
 .card { min-width: 0; scroll-margin-block: 25px; }
 .card-inner { width: 100%; }
-.card-visual { aspect-ratio: 16 / 9; overflow: hidden; border-radius:var(--radius-image); }
+.card-visual { position:relative; flex:0 0 auto; aspect-ratio:16/9; overflow:hidden; border-radius:var(--radius-image); }
 .photo-slide img, .photo-viewer-image { outline:1px solid var(--image-outline); outline-offset:-1px; }
 .card img { display: block; width: 100%; height: 100%; object-fit: contain; filter: saturate(.55); transition: filter .35s; }
+.card-visual img { position:absolute; inset:0; margin:auto; width:auto; height:auto; max-width:100%; max-height:100%; border-radius:var(--radius-image); }
 .card:focus-within img { filter: saturate(.95); }
 /* Only photographic cards fill their frames; artwork and text covers stay
    uncropped. Focal positions retain faces or the subject in each photo. */
-#card-hyperlane-mcp img { object-fit:cover; object-position:50% 40%; }
+#card-hyperlane-mcp img { width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
 #card-ethgunu img { object-position:50% 55%; }
-#card-ethgunu-stage img { object-fit:cover; object-position:50% 48%; }
-#card-fireside img { object-fit:cover; object-position:50% 52%; }
-#card-free-hat img { object-fit:cover; object-position:50% 70%; }
+#card-ethgunu-stage img { width:100%; height:100%; object-fit:cover; object-position:50% 48%; }
+#card-fireside img { width:100%; height:100%; object-fit:cover; object-position:50% 52%; }
+#card-free-hat img { width:100%; height:100%; object-fit:cover; object-position:50% 70%; }
 /* These original 4:3 video thumbnails contain 16:9 artwork between black
    letterbox bars. Cover clips only those bars, not the text or artwork. */
-#card-web2-web3 img, #card-ethcc-intents img, #card-seoul-workshop img { object-fit:cover; }
+#card-web2-web3 img, #card-ethcc-intents img, #card-seoul-workshop img { width:100%; height:100%; object-fit:cover; }
 .card-main-link { display: block; }
 .card-main-link:focus-visible :is(h2,h3) { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
 @media(hover:hover) {
@@ -215,6 +216,9 @@ main {
 .writing-carousel > .card { flex:0 0 calc((100% - 48px) / 3); scroll-snap-align:start; }
 .writing-page .card-inner { display:flex; flex-direction:column; height:100%; }
 #portfolio.writing-page .writing-carousel .card-visual { aspect-ratio:16/9; }
+.writing-page .writing-carousel .card-visual img { width:100%; height:100%; object-fit:cover; }
+/* Fit the whole diagram, rounding its real edges rather than a larger box. */
+#card-jev .card-visual img { width:auto; object-fit:contain; }
 .writing-page .card-caption :is(h2,h3) { min-height:2.8em; font-size:var(--text-card); font-weight:var(--weight-medium); line-height:var(--leading-heading); }
 .writing-page .card-description { font-size:var(--text-meta); }
 .writing-page .card-meta { font-size:var(--text-meta); }
