@@ -4,10 +4,10 @@ const {readFileSync} = require('node:fs');
 const {runInNewContext} = require('node:vm');
 const source = readFileSync(require.resolve('../work-with-me.js'), 'utf8');
 
-test('services use the supplied introduction and exactly four cards with exact summaries and three bullets each', () => {
+test('services use the supplied introduction and exactly four cards with exact summaries and three deliverables each', () => {
   const html = readFileSync(require.resolve('../content/work-with-me.html'), 'utf8');
   assert.match(html, /<p class="services-intro">I work with founders and teams on content, marketing, and growth for developer tools and AI products\.<\/p>/);
-  const services = [...html.matchAll(/<article class="service-card">\s*<h3>(.*?)<\/h3>\s*<p class="service-summary">(.*?)<\/p>\s*<ul>([\s\S]*?)<\/ul>\s*<\/article>/g)]
+  const services = [...html.matchAll(/<article class="service-card">\s*<h3>(.*?)<\/h3>\s*<p class="service-summary">(.*?)<\/p>\s*<ul role="list">([\s\S]*?)<\/ul>\s*<\/article>/g)]
     .map(([, title, summary, list]) => [title.replaceAll('&amp;', '&'), summary, [...list.matchAll(/<li>(.*?)<\/li>/g)].map(([, text]) => text)]);
   assert.deepEqual(services, [
     ['Content', 'From content strategy to publication.', ['Articles, tutorials, and newsletters', 'Product walkthroughs', 'Sponsored deep dives and walkthroughs on my newsletter and X']],
@@ -25,7 +25,7 @@ test('project information precedes testimonials and a blank email enquiry at the
     const sections = ['class="services-header"', 'class="services-grid"', 'class="services-invitation"', 'class="services-working"', 'class="testimonials"', 'id="project-enquiry"'];
     const positions = sections.map(section => html.indexOf(section));
     assert.ok(positions.every((position, i) => position >= 0 && (i === 0 || position > positions[i - 1])), `Incorrect section order: ${path}`);
-    assert.match(html, /<p class="services-invitation">Have something else in mind\? <a href="mailto:edakturk19@gmail\.com">Tell me what you’re building<\/a> and where you need help\.<\/p>/);
+    assert.match(html, /<div class="services-invitation">\s*<div>\s*<p>Have something else in mind\?<\/p>\s*<p>Tell me what you’re building and where you need help\.<\/p>\s*<\/div>\s*<a href="mailto:edakturk19@gmail\.com">Email me<\/a>\s*<\/div>/);
     assert.match(html, /<h2 id="working-together-title">Working together<\/h2>\s*<p>I work on individual projects and ongoing collaborations\. We’ll start by discussing your product, audience, and priorities, then agree on the scope, deliverables, timeline, and pricing\.<\/p>/);
     assert.match(html, /<a class="project-jump"[^>]*href="#project-enquiry"[^>]*data-native-link[^>]*>Reach out<\/a>/);
     assert.match(html, /<section[^>]*id="project-enquiry"[^>]*tabindex="-1"/);
