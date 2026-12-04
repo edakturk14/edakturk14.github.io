@@ -1,7 +1,7 @@
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/dm-sans-regular.ttf) format('truetype')}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/dm-sans-medium.ttf) format('truetype')}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/dm-sans-semibold.ttf) format('truetype')}
-:root{color-scheme:light;--ink:#292A27;--muted:#6D6E66;--paper:#F5F2EB;--wash:#FCFAF5;--line:#D7D2C7;--sidebar:224px;--accent:#3F6472;--accent-soft:#E6ECEB;--accent-focus:#3F6472;--accent-line:#D7D2C7}
+:root{color-scheme:light;--ink:#292A27;--muted:#6D6E66;--paper:#F5F2EB;--wash:#FCFAF5;--line:#D7D2C7;--sidebar:224px;--accent:#3C5F8A;--accent-hover:#2F4F78;--accent-soft:#E7EDF5;--accent-focus:#3C5F8A;--accent-line:#D7D2C7}
 :root {
   --font-body:'DM Sans',sans-serif;
   --weight-regular:400;
@@ -59,7 +59,7 @@
   --paper-rgb:245,242,235;
   --primary:var(--accent);
   --primary-text:var(--surface);
-  --primary-hover:var(--ink);
+  --primary-hover:var(--accent-hover);
   --subscribe-background:var(--primary);
   --subscribe-text:var(--primary-text);
   --subscribe-hover:var(--primary-hover);
