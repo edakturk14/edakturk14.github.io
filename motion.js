@@ -8,8 +8,8 @@
     });
     target?.classList.toggle('image-active');
   });
-  function connectMotion({navigation = false, restoring = false} = {}) {
-    // Only the services heading enters; preserve the cards' existing hover motion.
+  function connectMotion({restoring = false} = {}) {
+    // Leave text, navigation, and services still; only featured visuals enter.
     const staticServices = Boolean(document.querySelector('.work-with-me'));
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (preference.matches || !('IntersectionObserver' in window)) return () => {};
@@ -50,13 +50,11 @@
     heading?.addEventListener('animationend', event => {
       if (event.animationName === 'hero-word-enter' && event.target === heroWords.at(-1)) settleHeading();
     }, {signal:events.signal});
-    const targets = [...document.querySelectorAll(staticServices ? '.services-header' : [
-      '.home-intro > .eyebrow', '.home-intro > h1', '.home-intro .bio > p', '.home-links', '.home-history',
-      '.home-work-heading', '.home-project', '.home-writing-row', '.writing-row',
-      '.home-background > .home-section-title', '.home-portrait', '.home-background > .bio', '.home-contact',
-      '.experience-intro', '.experience-role', '.education-section',
-      '.gallery-heading:not(.sr-only)', '.writing-heading', '.work-heading', '.work-group-title', '.card'
+    const targets = staticServices ? [] : [...document.querySelectorAll([
+      '.home-intro > h1', '.home-project', '.home-writing-row', '.home-portrait',
+      '.work-page .card', '.writing-page .card'
     ].join(','))];
+    if (!targets.length) return () => events.abort();
     const reveal = (element, instant = false) => {
       if (instant) element.classList.add('reveal-instant');
       element.classList.add('is-revealed');
@@ -72,6 +70,10 @@
       const projects = visible.filter(entry => entry.target.matches('.home-project, .work-page .card'));
       const writing = visible.filter(entry => entry.target.matches('.home-writing-row, .writing-row'));
       visible.forEach((entry, index) => {
+        const rect = entry.target.getBoundingClientRect();
+        // A late observer or a fast scroll must never fade out something the
+        // reader can already see. Start entrances only just below the viewport.
+        if (rect.top < window.innerHeight) return reveal(entry.target, true);
         const projectIndex = projects.indexOf(entry);
         const writingIndex = writing.indexOf(entry);
         // Home's three cards keep their order even if observer callbacks split
@@ -85,21 +87,18 @@
         entry.target.style.setProperty('--reveal-delay', `${delay}ms`);
         reveal(entry.target);
       });
-    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    }, {threshold:0, rootMargin:'0px 0px 64px 0px'});
     const fragment = document.querySelector(':target');
     targets.forEach(element => {
       element.classList.add('reveal');
       const rect = element.getBoundingClientRect();
       // Fragment/history positions must never depend on a reveal's transform.
       if (restoring || element === fragment || element.contains(fragment)) reveal(element, true);
-      else if (navigation && rect.top < window.innerHeight && rect.bottom > 0) reveal(element);
+      else if (element === heading) reveal(element, Boolean(fragment));
+      else if (rect.top < window.innerHeight) reveal(element, true);
       else observer.observe(element);
     });
     document.documentElement.classList.add('motion-ready');
-    const main = document.querySelector('#main');
-    const entrance = navigation && !restoring && !fragment && typeof main.animate === 'function' ? main.animate([
-      {opacity:0, transform:'translateY(4px)'}, {opacity:1, transform:'none'}
-    ], {duration:320, easing:'ease-out'}) : null;
     document.addEventListener('focusin', event => {
       const target = event.target.closest('.reveal');
       if (target) reveal(target, true);
@@ -108,7 +107,6 @@
       settleHeading();
       document.documentElement.classList.remove('motion-ready');
       observer.disconnect();
-      entrance?.cancel();
     };
     preference.addEventListener('change', event => {if (event.matches) showAll();}, {signal:events.signal});
     window.addEventListener('pageshow', event => {if (event.persisted) showAll();}, {signal:events.signal});

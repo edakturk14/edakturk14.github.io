@@ -85,14 +85,23 @@ test('the portrait follows the text while keyboard focus bypasses its delay', ()
   assert.ok(p.targets[0].classes.has('reveal-instant'));
 });
 
-test('the services opening reveals without adding scroll animations to service cards', () => {
+test('services and their existing interactions are not wrapped in new page or scroll entrances', () => {
   const p = page({services:true});
-  assert.equal(p.observers[0].observed.size,1);
-  assert.ok(p.targets[0].classes.has('reveal'));
-  assert.ok(p.targets.slice(1).every(target => !target.classes.has('reveal')));
+  assert.equal(p.observers.length,0);
+  assert.ok(p.targets.every(target => !target.classes.has('reveal')));
+  assert.equal(p.entrances,0);
+});
+
+test('a late observer or fast scroll never fades out content that is already visible', () => {
+  const p = page();
+  p.targets[0].getBoundingClientRect = () => ({top:700,bottom:1000});
   p.observers[0].callback([{target:p.targets[0],isIntersecting:true}]);
+  assert.ok(p.targets[0].classes.has('reveal-instant'));
   assert.ok(p.targets[0].classes.has('is-revealed'));
-  assert.ok(p.targets.slice(1).every(target => !target.classes.has('is-revealed')));
+  assert.equal(p.observers[0].observed.has(p.targets[0]),false);
+  assert.ok(!p.selected.includes('.home-work-heading'));
+  assert.ok(!p.selected.includes('.writing-row'));
+  assert.ok(!p.selected.includes('.home-background > .bio'));
 });
 
 test('reduced motion never hides content, including a preference change during a reveal', () => {
