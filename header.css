@@ -18,8 +18,7 @@ html { scroll-padding-top: 112px; }
 }
 /* Blur the scrolling backdrop, not the navigation or its opaque dropdown. */
 @supports ((backdrop-filter:blur(18px)) or (-webkit-backdrop-filter:blur(18px))) {
-  .sidebar { background:rgba(255,255,255,.78); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
-  :root[data-theme='dark'] .sidebar { background:rgba(24,26,30,.78); }
+  .sidebar { background:rgba(var(--paper-rgb),.78); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
 }
 .header-inner { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 16px 0; }
 .identity { display: block; padding: 0; }
@@ -33,13 +32,15 @@ html { scroll-padding-top: 112px; }
 .nav-link:hover { color: var(--ink); background: var(--surface); }
 .nav-link[href='/work-with-me/'] { color: var(--accent-focus); background: var(--accent-soft); margin-left: 6px; }
 .nav-link[href='/work-with-me/']:hover { color: var(--ink); }
+:root:not([data-theme='dark']) .nav-link[href='/work-with-me/'] { color:var(--primary-text); background:var(--primary); }
+:root:not([data-theme='dark']) .nav-link[href='/work-with-me/']:hover { background:var(--primary-hover); }
 .header-contact { position: relative; }
 .header-contact summary { display: flex; align-items: center; gap: 7px; min-height: 36px; padding: 8px; border-radius: 4px; font-size: 11px; line-height: 20px; color: var(--muted); cursor: pointer; list-style: none; }
 .header-contact summary::-webkit-details-marker { display: none; }
 .header-contact summary::after { content: ''; width: 5px; height: 5px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); }
 .header-contact[open] summary, .header-contact summary:hover { color: var(--ink); background: var(--surface-hover); }
 .header-contact summary:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: 5px; }
-.contact-links.socials { position:absolute; top:calc(100% + 8px); right:0; display:grid; grid-template-columns:minmax(0,1fr); justify-content:stretch; justify-items:stretch; align-items:stretch; width:184px; max-height:calc(100svh - 100px); overflow-y:auto; gap:2px; padding:6px; border:1px solid var(--line); border-radius:8px; background:var(--paper); box-shadow:var(--shadow-border); z-index:3; }
+.contact-links.socials { position:absolute; top:calc(100% + 8px); right:0; display:grid; grid-template-columns:minmax(0,1fr); justify-content:stretch; justify-items:stretch; align-items:stretch; width:184px; max-height:calc(100svh - 100px); overflow-y:auto; gap:2px; padding:6px; border:1px solid var(--line); border-radius:8px; background:var(--raised-surface); box-shadow:var(--shadow-border); z-index:3; }
 .contact-links.socials a { display:flex; flex:none; align-items:center; justify-content:flex-start; gap:12px; width:100%; min-width:0; max-width:none; height:auto; min-height:44px; padding:10px 12px; border-radius:4px; font-size:13px; line-height:20px; color:var(--muted); opacity:1; }
 .contact-links.socials a:hover, .contact-links.socials a:focus-visible, .contact-links.socials a:active { color:var(--ink); background:var(--surface-hover); }
 .contact-links.socials a:focus-visible { outline-offset: -2px; }
@@ -54,7 +55,7 @@ main { flex: 1; padding: 24px 0 0; outline: 0; }
 .experience-page, .work-with-me { max-width: none; }
 .home-intro, .bio, .about-photos { max-width: none; }
 .gallery, .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 25px; }
-.sidebar-footer { display: flex; align-items: center; justify-content: flex-start; padding: 64px 0 28px; border:0; background: var(--paper); }
+.sidebar-footer { display:flex; align-items:center; justify-content:flex-end; margin-top:96px; padding:24px 0 max(28px, env(safe-area-inset-bottom)); border:0; border-top:1px solid var(--line); background:var(--paper); }
 .socials { gap: 10px; max-width: none; margin: 0; }
 .socials a { width: 36px; height: 36px; flex-basis: 36px; }
 .socials svg { width: 14px; height: 14px; }
@@ -86,6 +87,7 @@ main { flex: 1; padding: 24px 0 0; outline: 0; }
   .contact-links.socials { left: 0; right: auto; max-height: max(44px, calc(100svh - 272px)); }
   main { padding: 18px 0 0; }
   .home-page, .experience-page, .work-with-me, #portfolio { margin:38px auto 0; }
+  .sidebar-footer { margin-top:80px; }
   .gallery, .work-grid { gap: 30px 18px; }
   .socials { gap: 12px; }
   .socials a { height: 44px; flex-basis: 40px; width: 40px; }
@@ -106,9 +108,8 @@ main { flex: 1; padding: 24px 0 0; outline: 0; }
 .home-intro .bio { max-width:650px; font-size:17px; line-height:1.6; }
 .home-intro .bio p { margin-bottom:32px; }
 .home-links { display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; }
-.home-links .home-primary { padding:9px 15px; border:0; border-radius:5px; background:var(--ink); color:var(--paper); font-size:12px; }
-.home-links .home-primary:hover { background:var(--muted); }
-.home-links a[href='#selected-work'] { border:0; font-size:12px; }
+.home-links .home-primary { padding:9px 15px; border:0; border-radius:5px; background:var(--primary); color:var(--primary-text); font-size:12px; }
+.home-links .home-primary:hover { background:var(--primary-hover); }
 .home-history { margin-top:80px; }
 .home-history .eyebrow { margin:0 0 24px; font-size:10px; }
 .history-logos { display:flex; flex-wrap:wrap; align-items:center; gap:24px 48px; margin:0; padding:0; list-style:none; }
@@ -181,9 +182,9 @@ main { flex: 1; padding: 24px 0 0; outline: 0; }
    homepage's swipe gallery. Fixed columns also keep incomplete rows compact. */
 #portfolio { margin-inline:auto; }
 #portfolio .work-group-title { font-size:18px; line-height:1.4; letter-spacing:-.2px; }
-#portfolio:not(.writing-page) .card-caption :is(h2,h3) { font-size:16px; }
+#portfolio:not(.writing-page) .card-caption :is(h2,h3) { font-size:18px; }
 #portfolio:not(.writing-page) .card-description { font-size:13px; line-height:1.6; }
-#portfolio:not(.writing-page) .card-meta, #portfolio:not(.writing-page) .card-links .external-link { font-size:12px; }
+#portfolio:not(.writing-page) .card-meta, #portfolio:not(.writing-page) .card-links .external-link { font-size:13px; }
 #portfolio .gallery[data-section='writing'], #portfolio .work-grid {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));

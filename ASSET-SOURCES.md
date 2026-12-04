@@ -14,6 +14,7 @@ Additional images:
 
 - `assets/talk-intents.jpg`: the thumbnail of the [existing ETHCC recording](https://www.youtube.com/watch?v=-nKZEl3M9oY).
 - `assets/talk-seoul.jpg`: the thumbnail of [Eda’s ETH Seoul 2024 workshop](https://www.youtube.com/watch?v=FYuDggnYpFA&t=72s), supplied by Eda. The title was checked against YouTube metadata, and the link preserves the 1:12 start time.
+- `assets/talk-warp-routes.jpg`: the original 1280 × 720 [YouTube thumbnail](https://i.ytimg.com/vi/9FBxWEY2kx4/maxresdefault.jpg) for [Build onchain with Hyperlane Warp Routes](https://www.youtube.com/watch?v=9FBxWEY2kx4&t=2s), requested by Eda. Responsive WebP copies preserve the entire 16:9 thumbnail, including its text and logos.
 
 - `assets/claude-hats.png`: the original image from [2 Hours in Line for a Free Hat](https://edatweets.substack.com/p/2-hours-in-line-for-a-free-hat), copied from the existing local project asset. [Original image](https://substack-post-media.s3.amazonaws.com/public/images/79e3e5a7-defc-4470-8539-53ff1db1d17a_882x802.png).
 - `assets/cover-lovable.png`: an image from [On Lovable](https://edatweets.substack.com/p/on-lovable). [Original image](https://substack-post-media.s3.amazonaws.com/public/images/57a8ad67-b27c-4e8c-a432-4f939a51e7d3_1866x932.png).

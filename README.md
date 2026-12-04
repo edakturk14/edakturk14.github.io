@@ -10,7 +10,7 @@ Run `npm run dev`, then open http://localhost:3000. Requires Node.js and Python 
 
 - `content/home.html`: homepage copy and positioning.
 - `content/experience.html`: career entries and proof links.
-- `content/gallery.mjs`: 22 active portfolio entries, six archived event photos, and two archived demos, links, and work groups.
+- `content/gallery.mjs`: 23 active portfolio entries, six archived event photos, and two archived demos, links, and work groups.
 - `content/layout.html`: shared top header, navigation, social footer, and metadata template.
 - `content/site.mjs`: page metadata and the single production origin.
 - `styles.css`: shared styling and responsive layouts.

@@ -74,7 +74,7 @@ test('selected icon and browser color follow both directions', () => {
   assert.equal(page.state.meta, '#181a1e');
   page.buttons[0].click();
   assert.deepEqual(page.buttons.map(b => b['aria-pressed']), ['true','false']);
-  assert.equal(page.state.saved, 'light'); assert.equal(page.state.meta, '#ffffff');
+  assert.equal(page.state.saved, 'light'); assert.equal(page.state.meta, '#f5f3ef');
 });
 test('unavailable storage does not stop the theme controls', () => {
   const page = load(null, {blocked:true});
