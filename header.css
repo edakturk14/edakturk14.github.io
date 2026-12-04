@@ -50,6 +50,7 @@ html { scroll-padding-top: 112px; }
 .header-contact[open] .contact-links a:nth-child(3) { animation-delay:70ms; }
 .header-contact[open] .contact-links a:nth-child(4) { animation-delay:105ms; }
 .header-contact[open] .contact-links a:nth-child(5) { animation-delay:140ms; }
+.header-contact[open] .contact-links:focus-within, .header-contact[open] .contact-links a:focus-visible { animation:none; }
 @keyframes links-menu-in { from { opacity:0; transform:translateY(-8px) scale(.98); } to { opacity:1; transform:none; } }
 @keyframes links-row-in { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
 .contact-links.socials a { display:flex; flex:none; align-items:center; justify-content:flex-start; gap:var(--space-12); width:100%; min-width:0; max-width:none; height:auto; min-height:var(--control-target); padding:10px var(--space-12); border-radius:var(--radius-small); font-size:var(--text-meta); line-height:20px; color:var(--muted); opacity:1; }
