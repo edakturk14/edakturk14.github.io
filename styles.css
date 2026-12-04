@@ -269,7 +269,10 @@ main {
   .theme-controls { margin-top:8px; }
 }
 /* Reveal the next theme over the previous one, starting at the selected icon. */
-:root[data-theme-transition]::view-transition { inline-size:var(--theme-viewport-width); overflow:clip; }
+/* Chromium's transition layer can add the classic scrollbar gutter to the
+   document's scroll range. Guard only the root's x-axis for the reveal's life;
+   nested carousels retain their own scrolling and sticky layout is unchanged. */
+:root[data-theme-transition] { overflow-x:clip; }
 :root[data-theme-transition]::view-transition-group(root) { animation:none; }
 :root[data-theme-transition]::view-transition-image-pair(root) { isolation:isolate; }
 :root[data-theme-transition]::view-transition-old(root),

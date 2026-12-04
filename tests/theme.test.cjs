@@ -4,10 +4,10 @@ const {readFileSync} = require('node:fs');
 const {runInNewContext} = require('node:vm');
 const source = readFileSync(require.resolve('../theme.js'), 'utf8');
 
-function load(saved, {blocked = false, reduced = false, transition = 'unsupported', clientWidth = 1348} = {}) {
+function load(saved, {blocked = false, reduced = false, transition = 'unsupported'} = {}) {
   const state = {saved, transitions:0};
   const properties = {};
-  const root = {clientWidth, dataset:{}, style:{setProperty(k,v) {properties[k] = v;}}};
+  const root = {dataset:{}, style:{setProperty(k,v) {properties[k] = v;}}};
   const controls = {hidden:true};
   const buttons = ['light','dark'].map((theme, i) => ({
     dataset:{setTheme:theme},
@@ -102,16 +102,6 @@ test('active theme and rapid clicks do not start overlapping transitions', async
   page.buttons[0].click(); assert.equal(page.state.transitions, 2);
   assert.equal(page.root.dataset.theme, 'light');
   page.state.finish(); await flush();
-});
-test('transition overlay geometry excludes a classic scrollbar rather than using full window width', async () => {
-  for (const clientWidth of [1348,1333]) {
-    const page = load('light', {transition:'supported',clientWidth});
-    page.buttons[1].click();
-    assert.equal(page.properties['--theme-viewport-width'],`${clientWidth}px`);
-    assert.ok('themeTransition' in page.root.dataset);
-    page.state.finish(); await flush();
-    assert.ok(!('themeTransition' in page.root.dataset));
-  }
 });
 test('reduced motion changes theme immediately without a reveal', () => {
   const page = load('light', {reduced:true, transition:'supported'});

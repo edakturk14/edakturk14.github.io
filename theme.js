@@ -39,8 +39,6 @@
       root.style.setProperty('--theme-x', `${x}px`);
       root.style.setProperty('--theme-y', `${y}px`);
       root.style.setProperty('--theme-radius', `${Math.ceil(radius)}px`);
-      // The transition layer otherwise includes the classic scrollbar's width.
-      root.style.setProperty('--theme-viewport-width', `${root.clientWidth}px`);
       root.dataset.themeTransition = '';
       transitioning = true;
       try {
