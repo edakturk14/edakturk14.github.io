@@ -33,6 +33,7 @@ html { scroll-padding-top: 112px; }
 .nav-link[href='/work-with-me/'] { color: var(--accent-focus); background: var(--accent-soft); margin-left: 6px; }
 @media(hover:hover) { .nav-link[href='/work-with-me/']:hover { color:var(--ink); } }
 :root:not([data-theme='dark']) .nav-link[href='/work-with-me/'] { color:var(--accent); background:var(--accent-soft); }
+:root:not([data-theme='dark']) .nav-link[href='/work-with-me/']:active { color:var(--ink); }
 @media(hover:hover) { :root:not([data-theme='dark']) .nav-link[href='/work-with-me/']:hover { background:var(--surface-hover); } }
 .header-contact { position: relative; }
 .header-contact summary { display: flex; align-items: center; gap: 7px; min-height: 36px; padding: var(--space-8); border-radius: var(--radius-small); font-size: var(--text-caption); line-height: 20px; color:var(--body-copy); cursor: pointer; list-style: none; }
