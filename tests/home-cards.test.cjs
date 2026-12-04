@@ -23,14 +23,14 @@ test('Home has the three requested static projects with their exact published co
   assert.ok(!/data-project-select|home-project-preview|home-projects\.js/.test(html));
 });
 
-test('latest writing uses the three newest archive posts without invented summaries or thumbnails', async () => {
+test('latest writing uses the four newest archive posts without invented summaries or thumbnails', async () => {
   const {archiveWriting} = await import('../content/writing.mjs');
   const html = readFileSync('index.html','utf8');
   const latest = html.match(/<ul class="home-writing-list">([\s\S]*?)<\/ul>/)[1];
-  assert.equal((latest.match(/class="home-writing-row"/g) || []).length, 3);
+  assert.equal((latest.match(/class="home-writing-row"/g) || []).length, 4);
   assert.ok(!latest.includes('<img'));
   let previous = -1;
-  for (const post of archiveWriting.slice(0,3)) {
+  for (const post of archiveWriting.slice(0,4)) {
     const position = latest.indexOf(escape(post.title));
     assert.ok(position > previous);
     previous = position;

@@ -61,7 +61,7 @@ function homeProjects() {
 }
 
 function latestWriting() {
-  const posts = archiveWriting.slice(0,3);
+  const posts = archiveWriting.slice(0,4);
   const rows = posts.map(item => `<li class="home-writing-row">${external(item.url, escape(item.title), 'home-writing-title')}<p class="home-writing-meta"><span>${escape(item.platform)}</span><span aria-hidden="true">·</span><time datetime="${item.publishedAt}">${new Date(`${item.publishedAt}T12:00:00Z`).toLocaleDateString('en-US', {month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}</time></p></li>`).join('\n');
   return `<section class="home-latest" aria-labelledby="home-writing-title"><div class="home-work-heading"><h2 class="home-section-title" id="home-writing-title">Latest writing</h2><a class="external-link" href="/writing/">View all writing <span aria-hidden="true">↗</span></a></div><ul class="home-writing-list">${rows}</ul></section>`;
 }
