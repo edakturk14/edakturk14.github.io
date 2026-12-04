@@ -1,4 +1,8 @@
 /* Work only: retain the shared canvas, card type and original thumbnail frames. */
+.work-page .card img { filter:saturate(.75) brightness(.95); transition:filter 180ms ease; }
+.work-page .card:focus-within img { filter:saturate(1) brightness(1); }
+@media(hover:hover) { .work-page .card:hover img { filter:saturate(1) brightness(1); } }
+@media(prefers-reduced-motion:reduce) { .work-page .card img { transition:none; } }
 .work-page { --work-blue:var(--accent); --work-selected:var(--surface); }
 :root[data-theme='dark'] .work-page { --work-blue:#a8c7fa; --work-selected:#242e40; }
 .work-heading { margin-bottom:var(--space-20); }

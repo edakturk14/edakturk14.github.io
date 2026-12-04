@@ -25,7 +25,7 @@ export const items = [
   {id:'warp-routes-workshop',section:'work',group:'talks',title:'Build with Hyperlane Warp Routes',meta:'Eco’s Build Onchain series · 2025',image:'assets/talk-warp-routes.jpg',fit:'contain',alt:'Eda Akturk’s Hyperlane Warp Routes workshop for Eco’s Build Onchain series.',description:'Walked developers through deploying a token bridge with Hyperlane Warp Routes.',links:[['Watch the workshop','https://www.youtube.com/watch?v=9FBxWEY2kx4&t=2s']]},
 ];
 export const workGroups = [
-  {id:'community',title:'Projects & community',items:['batches','hyperlane-mcp','bg-newsletter','ethgunu','turkish-contract-course','judging','100-days']},
+  {id:'community',title:'Programs & community',items:['batches','hyperlane-mcp','bg-newsletter','ethgunu','turkish-contract-course','judging','100-days']},
   {id:'videos',title:'Videos',items:['builder-show','web2-web3']},
   {id:'talks',title:'Talks & workshops',items:['ethcc-intents','ethgunu-stage','seoul-workshop','fireside','warp-routes-workshop']}
 ];
