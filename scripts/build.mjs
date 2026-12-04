@@ -25,9 +25,13 @@ function card(item, index) {
     const readPost = external(item.url, `${escape(item.links[0][0])} <span aria-hidden="true">↗</span>`, 'external-link');
     return `<article class="card" id="card-${item.id}" data-writing-filter="${writingFilter(item)}"><div class="card-inner">${external(item.url, visual, 'card-main-link')}<div class="card-caption"><h3>${title}</h3><p class="card-meta">${writingMetadata(item, true)}</p></div>${item.description ? `<p class="card-description">${escape(item.description)}</p>` : ''}<div class="card-links">${readPost}</div></div></article>`;
   }
-  const caption = `<div class="card-caption"><${heading}>${escape(item.title)}</${heading}><p class="card-meta">${item.category ? writingMetadata(item) : escape(item.meta)}</p></div>`;
+  const metadata = item.category ? writingMetadata(item) : escape(item.meta).replace(/\b\d{4}[–—-]\d{4}\b/g, range => `<span class="date-range">${range}</span>`);
+  const caption = `<div class="card-caption"><${heading}>${escape(item.title)}</${heading}><p class="card-meta">${metadata}</p></div>`;
   const main = item.group === 'community' ? visual + caption : external(item.links?.[0]?.[1] || image, visual + caption, 'card-main-link');
-  const links = (item.links || []).map(([label, url]) => external(url, `${escape(label)} <span aria-hidden="true">↗</span>`, 'external-link')).join('\n');
+  // Video thumbnails and titles already link to the first destination.
+  // Keep the other platforms without repeating that same watch link.
+  const additionalLinks = item.section === 'work' && item.group === 'videos' ? (item.links || []).slice(1) : (item.links || []);
+  const links = additionalLinks.map(([label, url]) => external(url, `${escape(label)} <span aria-hidden="true">↗</span>`, 'external-link')).join('\n');
   return `<article class="card" id="card-${item.id}"${item.category ? ` data-writing-filter="${writingFilter(item)}"` : ''}><div class="card-inner">${main}${item.description ? `<p class="card-description">${escape(item.description)}</p>` : ''}<div class="card-links">${links}</div></div></article>`;
 }
 
@@ -44,7 +48,7 @@ function writingMetadata(item, featured = false, archive = false) {
 }
 
 function writingPage() {
-  const subscribe = () => external(subscriptionURL, 'Subscribe on Substack ↗', 'contact-email writing-subscribe');
+  const subscribe = () => external(subscriptionURL, 'Subscribe on Substack ↗', 'contact-email writing-subscribe button-primary');
   const filters = [['all','All'], ['ai','AI explainers'], ['crypto','Crypto explainers'], ['marketing','Marketing & growth']];
   const rows = archiveWriting.map((item, index) => {
     return `<li class="writing-row" id="${item.id ? `card-${item.id}` : `writing-post-${index}`}" data-writing-filter="${writingFilter(item)}">${external(item.url, escape(item.title), 'writing-row-title')}<p class="writing-row-meta">${writingMetadata(item, false, true)}</p></li>`;
