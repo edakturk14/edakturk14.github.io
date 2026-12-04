@@ -3,7 +3,7 @@
   --about-link: var(--accent);
 }
 :root[data-theme="dark"] .home-page {
-  --about-link: #9db9ff;
+  --about-link: var(--accent);
 }
 .home-page .home-background,
 .home-page .home-contact {
