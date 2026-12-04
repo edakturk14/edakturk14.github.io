@@ -388,7 +388,7 @@ main {
 .button-primary:focus-visible { text-decoration:underline; text-underline-offset:4px; }
 .button-primary:active { opacity:.86; background:var(--button-hover,var(--primary-hover)); border-color:var(--button-hover,var(--primary-hover)); }
 :is(.external-link:not(.button-primary), .writing-row-title, .nav-link, .contact-links a):active { opacity:.75; color:var(--ink); }
-:is(.writing-carousel-controls, .home-gallery-controls, .testimonial-controls) button:not([aria-disabled='true']):active { opacity:.65; }
+:is(.writing-carousel-controls, .home-gallery-controls, .testimonial-controls) button:not([aria-disabled='true']):active { opacity:1; color:var(--accent-hover); }
 @media(hover:hover) {
   .button-primary:hover { background:var(--button-hover,var(--primary-hover)); border-color:var(--button-hover,var(--primary-hover)); text-decoration:none; }
   .external-link:not(.button-primary):hover, .writing-row-title:hover { text-decoration:underline; text-underline-offset:4px; }
