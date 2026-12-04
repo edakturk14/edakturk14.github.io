@@ -377,7 +377,9 @@ main {
 .work-with-me .service-card h3 { max-width:none; margin:0 0 14px; font-size:var(--text-card); font-weight:var(--weight-medium); line-height:1.5; letter-spacing:-.15px; }
 .work-with-me .service-card p, .work-with-me .service-card ul { max-width:640px; margin:0; color:var(--body-copy); font-size:var(--text-interface); font-weight:var(--weight-regular); line-height:1.5; }
 .work-with-me .service-summary { min-height:42px; }
-.work-with-me .service-card ul { margin-top:var(--space-24); padding:0; list-style:none; border:0; }
+.work-with-me .service-card ul { margin-top:var(--space-24); padding:0 0 0 var(--space-20); list-style:disc; border:0; }
+.work-with-me .service-card li::marker { color:var(--accent); font-size:.75em; }
+.work-with-me .service-card strong { color:var(--ink); font-weight:var(--weight-strong); }
 .work-with-me .service-card li + li { margin-top:var(--space-12); }
 .work-with-me .services-invitation { margin:var(--space-40) 0 0; color:var(--muted); font-size:var(--text-small); line-height:1.6; }
 .work-with-me .services-invitation a { display:inline-flex; align-items:center; min-height:var(--control-target); color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
