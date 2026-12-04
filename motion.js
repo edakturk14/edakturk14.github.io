@@ -32,7 +32,7 @@
         entry.target.style.setProperty('--reveal-delay', `${Math.min(index, 3) * 100}ms`);
         reveal(entry.target);
       });
-    }, {threshold:.08, rootMargin:'0px 0px -64px 0px'});
+    }, {threshold:.01, rootMargin:'0px 0px 32px 0px'});
     const fragment = document.querySelector(':target');
     targets.forEach(element => {
       element.classList.add('reveal');

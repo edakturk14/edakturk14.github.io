@@ -164,8 +164,7 @@ main {
 .card img { display: block; width: 100%; height: 100%; object-fit: contain; filter: saturate(.55); transition: filter .35s; }
 .card-visual img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; border-radius:var(--radius-image); }
 .card:focus-within img { filter: saturate(.95); }
-/* Only photographic cards fill their frames; artwork and text covers stay
-   uncropped. Focal positions retain faces or the subject in each photo. */
+/* Shared full-bleed frames; focal positions retain photographic subjects. */
 #card-hyperlane-mcp img { width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
 #card-ethgunu img { object-position:50% 55%; }
 #card-ethgunu-stage img { width:100%; height:100%; object-fit:cover; object-position:50% 48%; }
@@ -502,14 +501,21 @@ html { scrollbar-gutter:stable; }
   .photo-viewer-image { max-width:calc(100vw - 28px); max-height:calc(100svh - 125px); }
 }
 
-/* Reveal content once as it enters the viewport; content works without JS. */
+/* Content is visible by default. Intersection only starts a finite entrance,
+   never unlocks content: skipped/stalled observations cannot hide a section. */
 @media(prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth; }
-  .motion-ready .reveal { transition:opacity .8s var(--motion-ease),transform .8s var(--motion-ease); transition-delay:var(--reveal-delay,0ms); }
-  .motion-ready .reveal:not(.is-revealed) { opacity:0; transform:translateY(32px); }
-  .motion-ready .reveal.reveal-instant { transition:none; }
+  .motion-ready .reveal.is-revealed { animation:content-reveal .8s var(--motion-ease) var(--reveal-delay,0ms) backwards; }
+  .motion-ready .reveal.reveal-instant { animation:none; }
+  @keyframes content-reveal {
+    from { opacity:0; transform:translateY(32px); }
+    to { opacity:1; transform:none; }
+  }
   .photo-viewer[open]::backdrop { animation:viewer-backdrop .3s ease both; }
   @keyframes viewer-backdrop { from { opacity:0; } to { opacity:1; } }
+}
+@media print {
+  .motion-ready .reveal { animation:none!important; opacity:1!important; transform:none!important; }
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
