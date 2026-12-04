@@ -205,7 +205,7 @@ test('testimonials lead with Austin, include ETHIstanbul, and omit removed podca
   const links = [...html.matchAll(/class="testimonial-source" href="([^\"]+)"/g)].map(match => match[1]);
   assert.equal(links.length, 15);
   assert.equal(links[0], 'https://x.com/austingriffith/status/1570794474812633088');
-  assert.ok(links.includes('https://x.com/ETHIstanbul/status/1581016882639179777'));
+  assert.equal(links[2], 'https://x.com/ETHIstanbul/status/1581016882639179777');
   assert.deepEqual(links.slice(7), [
     'https://x.com/ptimfv/status/1894095629204291716',
     'https://x.com/pixawna/status/1510544485666631681',
