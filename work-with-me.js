@@ -60,7 +60,7 @@
       rows.forEach(row => {
         // Reverse at each end instead of appending duplicate quote cards.
         const maximum = Math.max(0, row.scrollWidth - row.clientWidth);
-        const next = (offsets.get(row) || 0) + (directions.get(row) || 1) * elapsed * 0.028;
+        const next = (offsets.get(row) || 0) + (directions.get(row) || 1) * elapsed * 0.020;
         const offset = Math.max(0, Math.min(maximum, next));
         if (next >= maximum) directions.set(row, -1);
         else if (next <= 0) directions.set(row, 1);
