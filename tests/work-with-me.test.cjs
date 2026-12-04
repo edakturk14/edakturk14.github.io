@@ -25,7 +25,7 @@ test('project information precedes testimonials and a blank email enquiry at the
     const sections = ['class="services-header"', 'class="services-grid"', 'class="services-invitation"', 'class="services-working"', 'class="testimonials"', 'id="project-enquiry"'];
     const positions = sections.map(section => html.indexOf(section));
     assert.ok(positions.every((position, i) => position >= 0 && (i === 0 || position > positions[i - 1])), `Incorrect section order: ${path}`);
-    assert.match(html, /<p class="services-invitation">Have something else in mind\? Tell me what you’re building and where you need help\.<\/p>/);
+    assert.match(html, /<p class="services-invitation">Have something else in mind\? <a href="mailto:edakturk19@gmail\.com">Tell me what you’re building<\/a> and where you need help\.<\/p>/);
     assert.match(html, /<h2 id="working-together-title">Working together<\/h2>\s*<p>I work on individual projects and ongoing collaborations\. We’ll start by discussing your product, audience, and priorities, then agree on the scope, deliverables, timeline, and pricing\.<\/p>/);
     assert.match(html, /<a class="project-jump"[^>]*href="#project-enquiry"[^>]*data-native-link[^>]*>Reach out<\/a>/);
     assert.match(html, /<section[^>]*id="project-enquiry"[^>]*tabindex="-1"/);
