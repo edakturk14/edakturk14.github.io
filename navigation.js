@@ -14,9 +14,35 @@
   // Capture the initial, unenhanced content before the carousel/motion scripts run.
   const pages = new Map([[pageKey(renderedURL), Promise.resolve(parse(document.documentElement.outerHTML))]]);
 
+  function captureFocus() {
+    let element = document.activeElement;
+    if (!element || element === document.body) return null;
+    if (element.id) return {id:element.id};
+    if (!document.body.contains(element)) return null;
+    const path = [];
+    while (element !== document.body) {
+      path.unshift([...element.parentElement.children].indexOf(element));
+      element = element.parentElement;
+    }
+    return {path};
+  }
+  function restoreFocus(saved) {
+    if (saved?.id) return document.getElementById(saved.id);
+    if (!Array.isArray(saved?.path)) return null;
+    return saved.path.reduce((element,index) => element?.children[index], document.body);
+  }
+  function focusElement(element) {
+    // Headings need a temporary focus target; native controls keep their tab order.
+    if (!element.matches('a[href],button,input,select,textarea,summary,[contenteditable],[tabindex]')) {
+      element.setAttribute('tabindex', '-1');
+      element.addEventListener('blur', () => element.removeAttribute('tabindex'), {once:true});
+    }
+    element.focus({preventScroll:true});
+    if (document.activeElement !== element) main.focus({preventScroll:true});
+  }
   function rememberPosition() {
     if (location.href !== renderedURL.href) return;
-    history.replaceState({...history.state, edaScroll:{x:window.scrollX, y:window.scrollY}}, '', location.href);
+    history.replaceState({...history.state, edaScroll:{x:window.scrollX, y:window.scrollY}, edaFocus:captureFocus()}, '', location.href);
   }
   function destinationFor(link) {
     if (!link || link.hasAttribute('download') || link.hasAttribute('data-native-link') || (link.target && link.target !== '_self') || link.classList.contains('skip-link')) return null;
@@ -67,6 +93,7 @@
   }
   async function navigate(url, {fromHistory = false, position} = {}) {
     const id = ++navigationId;
+    const savedFocus = fromHistory ? history.state?.edaFocus : null;
     const replaceContent = pageKey(url) !== pageKey(renderedURL);
     if (!fromHistory) rememberPosition();
     main.setAttribute('aria-busy', 'true');
@@ -97,14 +124,8 @@
         document.dispatchEvent(new CustomEvent('site:page-ready', {detail:{navigation:true, restoring:fromHistory}}));
         if (announcement) announcement.textContent = document.title;
       }
-      if (!fromHistory) {
-        // Fragment navigation must move the keyboard's reading position too.
-        if (target && target.getAttribute('tabindex') === null) {
-          target.setAttribute('tabindex', '-1');
-          target.addEventListener('blur', () => target.removeAttribute('tabindex'), {once:true});
-        }
-        (target || main).focus({preventScroll:true});
-      }
+      // History restores the original control, not the section just left behind.
+      focusElement((fromHistory ? restoreFocus(savedFocus) : target) || main);
       rememberPosition();
     } catch {
       if (id !== navigationId) return;

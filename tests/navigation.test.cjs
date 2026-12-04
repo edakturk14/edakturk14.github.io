@@ -26,15 +26,23 @@ function setup({automatic = true} = {}) {
       ...attributeNode(), href:new URL(path,origin).href, target:options.target || '',
       hasAttribute(name) {return (name === 'download' && !!options.download) || (name === 'data-native-link' && !!options.native);},
       classList:{contains(name) {return options.skip && name === 'skip-link';}},
+      matches() {return true;},
+      focus() {document.activeElement = this;},
       closest() {return this;}
     };
   }
   const links = routes.map(path => anchor(path === '/' ? '/#background-title' : path));
   const main = {
-    ...attributeNode(),
+    ...attributeNode(), id:'main',
     replaceChildren(...nodes) {state.page = nodes[0].route;},
-    focus() {state.focus++;}
+    matches() {return true;},
+    focus() {state.focus++; document.activeElement = main;}
   };
+  const body = {children:[...links,main], contains(element) {
+    while (element) {if (element === body) return true; element = element.parentElement;}
+    return false;
+  }};
+  body.children.forEach(element => {element.parentElement = body;});
   const announcement = {textContent:''};
   const metadata = new Map();
   const meta = selector => {
@@ -52,13 +60,14 @@ function setup({automatic = true} = {}) {
     addEventListener(type,handler) {windowHandlers.set(type,handler);}
   };
   const targets = new Map(['buidlguidl','background-title'].map(id => [id, {
-    ...attributeNode(),
+    ...attributeNode(), id,
+    matches() {return this.getAttribute('tabindex') !== null;},
     scrollIntoView() {window.scrollY = 540;},
-    focus() {state.targetFocus = id;},
+    focus() {state.targetFocus = id; document.activeElement = this;},
     addEventListener(type,handler) {state.targetBlur = handler;}
   }]));
   const document = {
-    title:'About', documentElement:{outerHTML:'/'},
+    title:'About', documentElement:{outerHTML:'/'}, body,
     querySelector(selector) {
       if (selector === '#main') return main;
       if (selector === '#page-announcement') return announcement;
@@ -67,7 +76,7 @@ function setup({automatic = true} = {}) {
     querySelectorAll() {return links;},
     importNode(node) {return {...node};},
     getElementById(id) {
-      return targets.get(id) || null;
+      return id === 'main' ? main : targets.get(id) || null;
     },
     addEventListener(type,handler) {documentHandlers.set(type,handler);},
     dispatchEvent(event) {state.events.push(event.type);}
@@ -105,9 +114,9 @@ function setup({automatic = true} = {}) {
     await documentHandlers.get('click')(event);
     return event;
   }
-  function pop(path, position) {
+  function pop(path, position, focus) {
     address = new URL(path,origin);
-    history.state = {edaScroll:position};
+    history.state = {edaScroll:position, edaFocus:focus};
     return windowHandlers.get('popstate')({state:history.state});
   }
   function nativeHash(path) {
@@ -152,6 +161,36 @@ test('About reaches its section without falsely marking the homepage as the curr
   assert.ok(page.links.every(link => link.getAttribute('aria-current') === null));
   await page.click('/writing/');
   assert.equal(page.links[3].getAttribute('aria-current'), 'page');
+});
+test('Back and Forward restore keyboard focus as well as scroll across an About fragment visit', async () => {
+  const page = setup();
+  page.links[0].focus();
+  page.windowHandlers.get('pagehide')();
+  const originFocus = page.history.state.edaFocus;
+  await page.click('/#background-title');
+  const aboutFocus = page.history.state.edaFocus;
+  await page.pop('/', {x:0,y:0}, originFocus);
+  assert.equal(page.document.activeElement, page.links[0]);
+  assert.equal(page.window.scrollY, 0);
+  await page.pop('/#background-title', {x:0,y:540}, aboutFocus);
+  assert.equal(page.document.activeElement, page.document.getElementById('background-title'));
+  assert.equal(page.window.scrollY, 540);
+});
+test('history resolves an unnumbered CTA in restored markup instead of keeping a detached focus reference', async () => {
+  const page = setup();
+  const cta = page.anchor('/work/');
+  cta.parentElement = page.main;
+  page.main.children = [cta];
+  cta.focus();
+  page.windowHandlers.get('pagehide')();
+  const saved = page.history.state.edaFocus;
+  await page.click('/work/');
+  const restored = page.anchor('/work/');
+  restored.parentElement = page.main;
+  page.main.children = [restored];
+  await page.pop('/', {x:0,y:700}, saved);
+  assert.equal(page.document.activeElement, restored);
+  assert.equal(page.window.scrollY, 700);
 });
 test('modified clicks, downloads, external links, new tabs, skip links, and photo links stay native', async () => {
   const page = setup();
