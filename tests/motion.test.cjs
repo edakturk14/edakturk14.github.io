@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const vm = require('node:vm');
 
-function page({reduced = false, fragment = false, services = false} = {}) {
+function page({reduced = false, fragment = false, services = false, scrolled = true} = {}) {
   const element = () => {
     const classes = new Set();
     return {classes, classList:{add:className => classes.add(className), remove:className => classes.delete(className),
@@ -13,6 +13,7 @@ function page({reduced = false, fragment = false, services = false} = {}) {
       getBoundingClientRect:() => ({top:1000,bottom:1300})};
   };
   const targets = [element(),element(),element()];
+  if (services) targets.forEach(target => {target.selector = '.service-card';});
   const root = element();
   const handlers = {};
   const observers = [];
@@ -33,9 +34,11 @@ function page({reduced = false, fragment = false, services = false} = {}) {
     unobserve(node) {this.observed.delete(node);}
     disconnect() {this.observed.clear(); this.disconnected = true;}
   }
-  const window = {matchMedia:() => preference, IntersectionObserver, innerHeight:800, addEventListener() {}};
+  const windowHandlers = {};
+  const window = {matchMedia:() => preference, IntersectionObserver, innerHeight:800, scrollY:scrolled ? 1 : 0,
+    addEventListener(type,handler) {windowHandlers[type] = handler;}};
   vm.runInNewContext(readFileSync('motion.js','utf8'), {window,document,IntersectionObserver,AbortController});
-  return {targets,root,handlers,observers,preference,get selected() {return selected;},get entrances() {return entrances;}};
+  return {targets,root,handlers,windowHandlers,observers,preference,get selected() {return selected;},get entrances() {return entrances;}};
 }
 
 test('scroll reveals stagger individual projects and writing rows; keyboard focus never waits for animation', () => {
@@ -85,10 +88,11 @@ test('the portrait follows the text while keyboard focus bypasses its delay', ()
   assert.ok(p.targets[0].classes.has('reveal-instant'));
 });
 
-test('services and their existing interactions are not wrapped in new page or scroll entrances', () => {
+test('service cards enter one by one without a whole-page fade or changing their hover interaction', () => {
   const p = page({services:true});
-  assert.equal(p.observers.length,0);
-  assert.ok(p.targets.every(target => !target.classes.has('reveal')));
+  assert.equal(p.observers[0].observed.size,3);
+  p.observers[0].callback(p.targets.map(target => ({target,isIntersecting:true})));
+  assert.deepEqual(p.targets.map(target => target.style['--reveal-delay']), ['0ms','200ms','400ms']);
   assert.equal(p.entrances,0);
 });
 
@@ -100,8 +104,17 @@ test('a late observer or fast scroll never fades out content that is already vis
   assert.ok(p.targets[0].classes.has('is-revealed'));
   assert.equal(p.observers[0].observed.has(p.targets[0]),false);
   assert.ok(!p.selected.includes('.home-work-heading'));
-  assert.ok(!p.selected.includes('.writing-row'));
+  assert.ok(p.selected.includes('.writing-row:not([hidden])'));
   assert.ok(!p.selected.includes('.home-background > .bio'));
+});
+
+test('visuals near the opening fold wait for the first scroll instead of animating offscreen on load', () => {
+  const p = page({scrolled:false});
+  p.targets.forEach(target => {target.selector = '.home-project';});
+  p.observers[0].callback(p.targets.map(target => ({target,isIntersecting:true})));
+  assert.ok(p.targets.every(target => !target.classes.has('is-revealed')));
+  p.windowHandlers.scroll();
+  assert.deepEqual(p.targets.map(target => target.style['--reveal-delay']), ['0ms','400ms','800ms']);
 });
 
 test('reduced motion never hides content, including a preference change during a reveal', () => {

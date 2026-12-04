@@ -9,8 +9,7 @@
     target?.classList.toggle('image-active');
   });
   function connectMotion({restoring = false} = {}) {
-    // Leave text, navigation, and services still; only featured visuals enter.
-    const staticServices = Boolean(document.querySelector('.work-with-me'));
+    // Section headings and navigation stay still; cards and writing enter once.
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (preference.matches || !('IntersectionObserver' in window)) return () => {};
     // Preserve the heading's exact text, spaces and serif emphasis. Without JS
@@ -50,9 +49,9 @@
     heading?.addEventListener('animationend', event => {
       if (event.animationName === 'hero-word-enter' && event.target === heroWords.at(-1)) settleHeading();
     }, {signal:events.signal});
-    const targets = staticServices ? [] : [...document.querySelectorAll([
+    const targets = [...document.querySelectorAll([
       '.home-intro > h1', '.home-project', '.home-writing-row', '.home-portrait',
-      '.work-page .card', '.writing-page .card'
+      '.work-page .card', '.writing-page .card', '.writing-row:not([hidden])', '.service-card'
     ].join(','))];
     if (!targets.length) return () => events.abort();
     const reveal = (element, instant = false) => {
@@ -64,18 +63,25 @@
       }
       observer.unobserve(element);
     };
-    const observer = new IntersectionObserver(entries => {
+    let scrolling = window.scrollY > 0;
+    const pending = new Set();
+    const enter = (entries, opening = false) => {
       const visible = entries.filter(entry => entry.isIntersecting)
         .sort((a,b) => targets.indexOf(a.target) - targets.indexOf(b.target));
-      const projects = visible.filter(entry => entry.target.matches('.home-project, .work-page .card'));
+      const projects = visible.filter(entry => entry.target.matches('.home-project, .work-page .card, .writing-page .card'));
       const writing = visible.filter(entry => entry.target.matches('.home-writing-row, .writing-row'));
+      const services = visible.filter(entry => entry.target.matches('.service-card'));
       visible.forEach((entry, index) => {
+        // A visual just below the opening fold waits for the reader's first
+        // scroll, rather than finishing its entrance while they read the hero.
+        if (!scrolling && !opening) {pending.add(entry.target); return;}
         const rect = entry.target.getBoundingClientRect();
         // A late observer or a fast scroll must never fade out something the
         // reader can already see. Start entrances only just below the viewport.
-        if (rect.top < window.innerHeight) return reveal(entry.target, true);
+        if (!opening && rect.top < window.innerHeight) return reveal(entry.target, true);
         const projectIndex = projects.indexOf(entry);
         const writingIndex = writing.indexOf(entry);
+        const serviceIndex = services.indexOf(entry);
         // Home's three cards keep their order even if observer callbacks split
         // the grid across frames. Mobile cards still wait until scrolled into view.
         const homeIndex = entry.target.matches('.home-project')
@@ -83,21 +89,34 @@
         const delay = homeIndex >= 0 ? homeIndex * 400
           : projectIndex >= 0 ? (projectIndex % 3) * 400
           : writingIndex >= 0 ? 200 + Math.min(writingIndex, 3) * 180
+          : serviceIndex >= 0 ? serviceIndex * 200
           : entry.target.matches('.home-portrait') ? 650 : Math.min(index, 3) * 120;
         entry.target.style.setProperty('--reveal-delay', `${delay}ms`);
         reveal(entry.target);
       });
-    }, {threshold:0, rootMargin:'0px 0px 64px 0px'});
+    };
+    const observer = new IntersectionObserver(entries => enter(entries), {threshold:0, rootMargin:'0px 0px 192px 0px'});
+    window.addEventListener('scroll', () => {
+      if (scrolling) return;
+      scrolling = true;
+      enter([...pending].map(target => ({target, isIntersecting:true})));
+      pending.clear();
+    }, {passive:true, signal:events.signal});
     const fragment = document.querySelector(':target');
+    const opening = [];
     targets.forEach(element => {
       element.classList.add('reveal');
       const rect = element.getBoundingClientRect();
       // Fragment/history positions must never depend on a reveal's transform.
       if (restoring || element === fragment || element.contains(fragment)) reveal(element, true);
       else if (element === heading) reveal(element, Boolean(fragment));
-      else if (rect.top < window.innerHeight) reveal(element, true);
+      else if (rect.top < window.innerHeight) {
+        if (heading || fragment || rect.bottom <= 0) reveal(element, true);
+        else opening.push({target:element, isIntersecting:true});
+      }
       else observer.observe(element);
     });
+    enter(opening, true);
     document.documentElement.classList.add('motion-ready');
     document.addEventListener('focusin', event => {
       const target = event.target.closest('.reveal');
@@ -107,6 +126,7 @@
       settleHeading();
       document.documentElement.classList.remove('motion-ready');
       observer.disconnect();
+      pending.clear();
     };
     preference.addEventListener('change', event => {if (event.matches) showAll();}, {signal:events.signal});
     window.addEventListener('pageshow', event => {if (event.persisted) showAll();}, {signal:events.signal});
