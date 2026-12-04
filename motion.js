@@ -6,7 +6,8 @@
     if (preference.matches || !('IntersectionObserver' in window)) return () => {};
     const events = new AbortController();
     const targets = staticServices ? [] : [...document.querySelectorAll([
-      '.home-intro > .eyebrow', '.home-intro > h1', '.bio > p',
+      '.home-intro > .eyebrow', '.home-intro > h1', '.home-intro .bio > p',
+      '.home-work', '.home-latest', '.home-background', '.home-contact',
       '.experience-intro', '.experience-role', '.education-section',
       '.gallery-heading:not(.sr-only)', '.work-group-title', '.card',
       '.services-header', '.service-card', '.testimonials-header', '.services-contact'

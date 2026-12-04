@@ -7,7 +7,6 @@
       <div class="home-links">
         <a class="external-link home-primary button-primary" href="/work-with-me/">Work with me <span aria-hidden="true">↗</span></a>
       </div>
-    </section>
 
     <section class="home-history" aria-labelledby="history-title">
       <h2 class="eyebrow" id="history-title">I’ve worked with.</h2>
@@ -19,54 +18,11 @@
         <li><img class="history-wordmark history-cisco" src="/assets/logos/cisco.svg" width="58" height="32" alt="Cisco" /></li>
       </ul>
     </section>
-
-    <section class="home-work" id="selected-work" aria-labelledby="home-work-title" tabindex="-1">
-      <div class="home-work-heading">
-        <h2 class="home-section-title" id="home-work-title">Projects</h2>
-        <a class="external-link home-all-work" href="/work/">View more <span aria-hidden="true">↗</span></a>
-      </div>
-      <p class="sr-only" id="home-projects-help">On small screens, swipe or use the left and right arrow keys to explore projects.</p>
-      <div class="home-projects" id="home-projects" role="group" aria-label="Selected projects" aria-describedby="home-projects-help">
-        <article class="home-project" aria-labelledby="home-hyperlane-title">
-          <a class="home-project-image" href="https://x.com/hyperlane/status/1935063992827092996" target="_blank" rel="noopener noreferrer">
-            <img src="/assets/thumbnails/demo-hyperlane-opening-480.webp" srcset="/assets/thumbnails/demo-hyperlane-opening-480.webp 480w, /assets/thumbnails/demo-hyperlane-opening-960.webp 960w, /assets/thumbnails/demo-hyperlane-opening-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 80px), (max-width: 1296px) calc((100vw - 144px) / 3), 384px" width="480" height="270" alt="Eda presenting the Hyperlane MCP demo in front of a brick wall" loading="eager" decoding="async" />
-          </a>
-          <div>
-            <p class="home-project-meta">Hyperlane · Developer programs</p>
-            <h3 id="home-hyperlane-title"><a href="https://x.com/hyperlane/status/1935063992827092996" target="_blank" rel="noopener noreferrer">AI builder bounty program</a></h3>
-            <p>Created Hyperlane’s bounty program for AI builders and showcased projects from the community.</p>
-            <a class="external-link" href="https://x.com/hyperlane/status/1935063992827092996" target="_blank" rel="noopener noreferrer">Watch the demo <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="home-project" aria-labelledby="home-web3-title">
-          <a class="home-project-image home-project-image--web3" href="https://www.youtube.com/watch?v=zuJ-elbo88E&amp;list=PLJz1HruEnenAf80uOfDwBPqaliJkjKg69" target="_blank" rel="noopener noreferrer">
-            <img src="/assets/thumbnails/talk-web3-480.webp" width="480" height="360" alt="Web2 to Web3: Building on Ethereum video series" loading="eager" decoding="async" />
-          </a>
-          <div>
-            <p class="home-project-meta">BuidlGuidl · Technical content</p>
-            <h3 id="home-web3-title"><a href="https://www.youtube.com/watch?v=zuJ-elbo88E&amp;list=PLJz1HruEnenAf80uOfDwBPqaliJkjKg69" target="_blank" rel="noopener noreferrer">Web2 to Web3</a></h3>
-            <p>Co-created a 15-part developer video series with Austin Griffith and Carlos.</p>
-            <a class="external-link" href="https://www.youtube.com/watch?v=zuJ-elbo88E&amp;list=PLJz1HruEnenAf80uOfDwBPqaliJkjKg69" target="_blank" rel="noopener noreferrer">Watch the series <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="home-project" aria-labelledby="home-batches-title">
-          <a class="home-project-image" href="https://buidlguidl.com/batches" target="_blank" rel="noopener noreferrer">
-            <img src="/assets/thumbnails/batches-onboarding-480.webp" srcset="/assets/thumbnails/batches-onboarding-480.webp 480w, /assets/thumbnails/batches-onboarding-960.webp 960w" sizes="(max-width: 700px) calc(100vw - 80px), (max-width: 1296px) calc((100vw - 144px) / 3), 384px" width="480" height="282" alt="BG Onboarding Batches artwork with an illustrated slide and the text From beginner to expert in open source dApp development" loading="lazy" decoding="async" />
-          </a>
-          <div>
-            <p class="home-project-meta">BuidlGuidl · Developer onboarding</p>
-            <h3 id="home-batches-title"><a href="https://buidlguidl.com/batches" target="_blank" rel="noopener noreferrer">BuidlGuidl Batches</a></h3>
-            <p>Helped design, launch, and run a program where developers build Ethereum apps together.</p>
-            <a class="external-link" href="https://buidlguidl.com/batches" target="_blank" rel="noopener noreferrer">Explore the program <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-      </div>
-      <div class="home-gallery-controls" role="group" aria-label="Project gallery controls" hidden>
-        <span class="sr-only" role="status" aria-live="polite" data-project-status></span>
-        <button type="button" data-project-previous aria-label="Previous project" aria-controls="home-projects">←</button>
-        <button type="button" data-project-next aria-label="Next project" aria-controls="home-projects">→</button>
-      </div>
     </section>
+
+    {{homeProjects}}
+
+    {{latestWriting}}
 
     <section class="home-background" aria-labelledby="background-title">
       <h2 class="home-section-title" id="background-title">About me</h2>
@@ -76,7 +32,7 @@
         <p>I helped create and launch BuidlGuidl Batches, where developers build Ethereum apps together and contribute to open source. The program has since run 24 cohorts, with over 200 graduates.</p>
         <p>Writing is a big part of how I think and work. I’ve been writing online since 2021, now on Substack and previously on Paragraph and Hashnode.</p>
         <p>You can find me terminally online on X.</p>
-        <p><a href="https://www.linkedin.com/in/eda-akturk-a9624b105/" target="_blank" rel="noopener noreferrer"><strong>More on LinkedIn <span aria-hidden="true">↗</span></strong></a></p>
+        <p><a href="https://www.linkedin.com/in/eda-akturk-a9624b105/" target="_blank" rel="noopener noreferrer">More on LinkedIn <span aria-hidden="true">↗</span></a></p>
       </div>
       <section class="about-photos" aria-label="Photos from talks, workshops, and the community" aria-roledescription="carousel">
         <div class="photo-track" tabindex="0" aria-label="Event photos. Scroll to explore, or select a photo to enlarge it.">
@@ -160,8 +116,9 @@
       </section>
     </section>
 
-    <section class="home-contact bio" aria-labelledby="home-contact-title">
+    <section class="home-contact contact-card" aria-labelledby="home-contact-title">
       <h2 class="home-section-title" id="home-contact-title">Get in touch</h2>
-      <p>Want to work together? <a class="home-email" href="/work-with-me/">Work with me <span aria-hidden="true">↗</span></a></p>
+      <p>Want to work together?</p>
+      <a class="home-email button-primary" href="/work-with-me/">Work with me <span aria-hidden="true">↗</span></a>
     </section>
     </div>

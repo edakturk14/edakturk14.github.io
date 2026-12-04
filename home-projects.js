@@ -1,49 +1,52 @@
 (() => {
   function connectProjects() {
-    const gallery = document.getElementById('home-projects');
-    const controls = document.querySelector('.home-gallery-controls');
-    if (!gallery || !controls) return () => {};
-    const cards = [...gallery.querySelectorAll('.home-project')];
-    const previous = controls.querySelector('[data-project-previous]');
-    const next = controls.querySelector('[data-project-next]');
-    const status = controls.querySelector('[data-project-status]');
+    const root = document.querySelector('[data-project-showcase]');
+    if (!root) return () => {};
+    const buttons = [...root.querySelectorAll('[data-project-select]')];
+    const cards = [...root.querySelectorAll('[data-project-card]')];
+    const panels = [...root.querySelectorAll('[data-project-panel]')];
+    const preview = root.querySelector('[data-project-preview]');
+    const status = root.querySelector('[data-project-status]');
+    const wide = window.matchMedia('(min-width: 1100px)');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const events = new AbortController();
     const options = {signal:events.signal};
-    const positions = () => cards.map(card => card.offsetLeft - cards[0].offsetLeft);
-    const current = () => positions().reduce((nearest, left, index, offsets) =>
-      Math.abs(left - gallery.scrollLeft) < Math.abs(offsets[nearest] - gallery.scrollLeft) ? index : nearest, 0);
-    function update() {
-      const maximum = gallery.scrollWidth - gallery.clientWidth;
-      controls.hidden = maximum <= 1;
-      previous.setAttribute('aria-disabled', String(gallery.scrollLeft <= 1));
-      next.setAttribute('aria-disabled', String(gallery.scrollLeft >= maximum - 1));
-      status.textContent = `Project ${current() + 1} of ${cards.length}`;
+    let selected = 0;
+    function select(index, animate = true) {
+      selected = index;
+      buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i === index)));
+      panels.forEach((panel,i) => {panel.hidden = i !== index;});
+      const image = panels[index].querySelector('img');
+      if (animate && !reduced.matches && typeof image.animate === 'function') {
+        image.animate([{opacity:.45},{opacity:1}], {duration:180,easing:'ease-out'});
+      }
+      status.textContent = buttons[index].querySelector('[data-project-name]').textContent + ' preview selected.';
     }
-    function show(index) {
-      const target = Math.max(0, Math.min(cards.length - 1, index));
-      gallery.scrollTo({
-        left:Math.min(positions()[target], gallery.scrollWidth - gallery.clientWidth),
-        behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    function layout() {
+      const focused = buttons.indexOf(document.activeElement);
+      root.classList.toggle('is-interactive', wide.matches);
+      preview.hidden = !wide.matches;
+      buttons.forEach((button,i) => {
+        button.hidden = !wide.matches;
+        cards[i].querySelector('[data-project-static]').hidden = wide.matches;
       });
+      if (!wide.matches && focused !== -1) cards[focused].querySelector('a').focus();
     }
-    previous.addEventListener('click', () => {
-      if (previous.getAttribute('aria-disabled') !== 'true') show(current() - 1);
-    }, options);
-    next.addEventListener('click', () => {
-      if (next.getAttribute('aria-disabled') !== 'true') show(current() + 1);
-    }, options);
-    gallery.addEventListener('scroll', update, {...options, passive:true});
-    gallery.addEventListener('keydown', event => {
-      if (controls.hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      const targets = {ArrowLeft:current() - 1, ArrowRight:current() + 1, Home:0, End:cards.length - 1};
-      if (!(event.key in targets)) return;
-      event.preventDefault();
-      const index = Math.max(0, Math.min(cards.length - 1, targets[event.key]));
-      cards[index].querySelector('a').focus();
-      show(index);
-    }, options);
-    window.addEventListener('resize', update, options);
-    update();
+    buttons.forEach((button,index) => {
+      button.addEventListener('click', () => select(index), options);
+      button.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const targets = {ArrowLeft:index-1,ArrowUp:index-1,ArrowRight:index+1,ArrowDown:index+1,Home:0,End:buttons.length-1};
+        if (!(event.key in targets)) return;
+        event.preventDefault();
+        const target = Math.max(0,Math.min(buttons.length-1,targets[event.key]));
+        buttons[target].focus();
+        select(target);
+      }, options);
+    });
+    wide.addEventListener('change', layout, options);
+    select(selected, false);
+    layout();
     return () => events.abort();
   }
   let cleanup = connectProjects();
