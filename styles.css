@@ -43,8 +43,8 @@
   --control-size:40px;
   --radius-small:4px;
   --radius-control:6px;
-  --radius-menu:8px;
-  --radius-card:12px;
+  --radius-menu:0px;
+  --radius-card:0px;
   --radius-image:6px;
   --border-subtle:1px solid var(--line);
   --focus-offset:4px;
@@ -405,15 +405,15 @@ main {
 .work-with-me .testimonial-row[data-carousel-controls]::-webkit-scrollbar { display:none; }
 .testimonial-row:focus-visible { outline:2px solid var(--accent-focus); outline-offset:3px; }
 .testimonial-group { display:flex; align-items:stretch; gap:var(--space-16); flex-shrink:0; }
-.testimonial-card { display:flex; flex-direction:column; width:300px; min-width:0; margin:0; padding:var(--space-24); border:1px solid transparent; border-radius:var(--radius-card); background:var(--raised-surface); box-shadow:var(--shadow-border); transition:box-shadow var(--motion-fast) var(--motion-ease); }
+.testimonial-card { display:flex; flex-direction:column; width:300px; min-width:0; margin:0; padding:var(--space-24); border:var(--border-subtle); border-radius:var(--radius-card); background:var(--panel-surface); box-shadow:none; transition:border-color var(--motion-fast) var(--motion-ease); }
 .testimonial-card blockquote { color:var(--body-copy); }
-.testimonial-card:focus-within { box-shadow:var(--shadow-border-hover); }
-@media(hover:hover) { .testimonial-card:hover { box-shadow:var(--shadow-border-hover); } }
+.testimonial-card:focus-within { border-color:var(--accent); }
+@media(hover:hover) { .testimonial-card:hover { border-color:var(--accent); } }
 .testimonial-card blockquote { margin:0 0 18px; font-size:var(--text-interface); line-height:1.8; letter-spacing:-.1px; }
 .testimonial-card blockquote p { margin:0; }
 .testimonial-card blockquote p + p { margin-top:9px; }
 .testimonial-card blockquote a, .testimonial-context { color:var(--accent-focus); text-decoration:underline; text-decoration-color:var(--accent-line); text-underline-offset:3px; overflow-wrap:anywhere; }
-.testimonial-link-preview { display:block; margin:0 0 var(--space-16); overflow:hidden; border:var(--border-subtle); border-radius:10px; background:var(--surface); }
+.testimonial-link-preview { display:block; margin:0 0 var(--space-16); overflow:hidden; border:var(--border-subtle); border-radius:var(--radius-card); background:var(--panel-surface); }
 .testimonial-link-preview img { display:block; width:100%; height:auto; }
 .testimonial-link-preview > span { display:block; padding:10px var(--space-12); }
 .testimonial-link-preview small { display:block; margin-bottom:var(--space-4); color:var(--muted); font-size:10px; }
