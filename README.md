@@ -57,7 +57,7 @@ The active URL remains `https://www.edatweets.com`. When ready to move, change t
 
 This site is hosted on Vercel, not GitHub Pages; there is no repository `CNAME` file to change. No DNS, project-domain settings, redirects, or live deployment have been changed for this preparation.
 
-1. Add `edaakturk.com` and `www.edaakturk.com` in the existing Vercel project's **Settings → Domains**, only when the domain is owned and ready for the move.
+1. Add `edaakturk.com` and `www.edaakturk.com` in the existing Vercel project's [Settings → Domains](https://vercel.com/edakturk14s-projects/edakturk14-github-io/settings/domains), only when the domain is owned and ready for the move.
 2. At the current DNS provider, set these website records to the **exact values Vercel shows for that project/domain**:
 
    | Name | Type | Value |
