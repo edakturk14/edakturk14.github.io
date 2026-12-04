@@ -97,7 +97,7 @@ class ContentTests(unittest.TestCase):
 
     def test_responsive_images_and_loading_priority(self):
         for section, page in self.pages.items():
-            images = [e for e in page.elements if e.tag == "img"]
+            images = [e for e in page.elements if e.tag == "img" and not e.has_class("brand-wordmark")]
             for index, image in enumerate(images):
                 a = image.attributes
                 self.assertEqual(a["loading"], "eager" if index < 3 else "lazy")

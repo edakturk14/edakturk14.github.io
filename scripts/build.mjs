@@ -12,12 +12,11 @@ const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;',
 let template = await read('content/layout.html');
 // Content-based URLs keep repeat visitors on the current CSS/runtime without
 // relying on manual version bumps or a particular host's cache headers.
-for (const [, asset] of template.matchAll(/(?:src|href)="(\/[^"?#]+\.(?:css|js))"/g)) {
-  const version = createHash('sha256').update(await read(asset.slice(1))).digest('hex').slice(0, 12);
+for (const [, asset] of template.matchAll(/(?:src|href)="(\/[^"?#]+\.(?:css|js|png))"/g)) {
+  const version = createHash('sha256').update(await readFile(new URL(asset.slice(1), root))).digest('hex').slice(0, 12);
   template = template.replaceAll(`"${asset}"`, `"${asset}?v=${version}"`);
 }
 const thumbnails = await loadThumbnails(root, items);
-const wordmark = (await read('assets/logos/eda-akturk-wordmark.svg')).replace('<svg ', '<svg class="brand-wordmark" aria-hidden="true" focusable="false" ');
 const external = (url, label, className = '') => `<a${className ? ` class="${className}"` : ''} href="${escape(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 
 function card(item, index) {
@@ -112,7 +111,7 @@ for (const page of pages) {
   let content = ['home', 'experience', 'work-with-me'].includes(page.id) ? await read(`content/${page.id}.html`) : portfolio(page.id);
   if (page.id === 'home') content = content.replace('{{homeProjects}}', homeProjects()).replace('{{latestWriting}}', latestWriting());
   const navigation = pages.filter(item => item.id !== 'experience').map(item => `      <a class="nav-link" href="${item.navHref || item.path}"${!item.navHref && item.id === page.id ? ' aria-current="page"' : ''}><svg class="nav-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span>${item.label}</span></a>`).join('\n');
-  const values = {content, navigation, wordmark, year:new Date().getUTCFullYear(), title:escape(page.title), description:escape(page.description), origin, canonical:`${origin}${page.path}`};
+  const values = {content, navigation, year:new Date().getUTCFullYear(), title:escape(page.title), description:escape(page.description), origin, canonical:`${origin}${page.path}`};
   const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]);
   const directory = new URL(`.${page.path}`, root);
   await mkdir(directory, {recursive:true});
