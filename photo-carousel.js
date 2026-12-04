@@ -24,7 +24,8 @@
     [...track.children].forEach((slide, index) => {
       slide.style.setProperty('--photo-delay', `${Math.min(index, 5) * 105}ms`);
     });
-    let paused = reducedMotion.matches;
+    let paused = false;
+    let touched = false;
     let hovered = false;
     let focused = false;
     let visible = false;
@@ -54,7 +55,7 @@
     function update() {
       cancelAnimationFrame(frame);
       previousTime = undefined;
-      if (!paused && !reducedMotion.matches && !hovered && !focused && visible && entered && !viewer.open && !document.hidden && loopWidth > 0) {
+      if (!paused && !touched && !reducedMotion.matches && !hovered && !focused && visible && entered && !viewer.open && !document.hidden && loopWidth > 0) {
         position = track.scrollLeft % loopWidth;
         frame = requestAnimationFrame(tick);
       }
@@ -137,9 +138,11 @@
     });
     listen(carousel, 'mouseenter', () => { hovered = true; update(); });
     listen(carousel, 'mouseleave', () => { hovered = false; update(); });
-    // Touch scrolling should stay put; a click opens the viewer without turning autoplay off.
-    listen(track, 'pointerdown', event => {
-      if (event.pointerType === 'touch') { paused = true; update(); }
+    // Pause touch/pen reading until a tap outside, independently of Space's persistent pause.
+    listen(document, 'pointerdown', event => {
+      if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+      touched = carousel.contains(event.target);
+      update();
     });
     listen(carousel, 'focusin', () => {
       focused = true;
@@ -156,14 +159,13 @@
     listen(document, 'visibilitychange', update);
     listen(reducedMotion, 'change', () => {
       if (reducedMotion.matches) {
-        paused = true;
         entered = true;
         entering = false;
         clearTimeout(entryTimer);
         zoom?.cancel();
         carousel.classList.remove('photos-waiting', 'photos-entering');
-        update();
       }
+      update();
     });
     if (!reducedMotion.matches) carousel.classList.add('photos-waiting');
     measure();
