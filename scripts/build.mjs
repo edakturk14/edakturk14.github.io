@@ -50,9 +50,10 @@ function writingMetadata(item, featured = false, archive = false) {
 function writingPage() {
   const subscribe = () => external(subscriptionURL, 'Subscribe on Substack ↗', 'contact-email writing-subscribe button-primary');
   const filters = [['all','All'], ['ai','AI explainers'], ['crypto','Crypto explainers'], ['marketing','Marketing & growth'], ['life','Life']];
-  const rows = archiveWriting.map((item, index) => {
+  const rows = archiveWriting.map(item => {
     // Preserve original card anchors without duplicating a selected card's ID.
-    const rowID = item.id ? `${featuredIDs.includes(item.id) ? 'writing-post' : 'card'}-${item.id}` : `writing-post-${index}`;
+    const rowID = item.archiveId || (item.id ? `${featuredIDs.includes(item.id) ? 'writing-post' : 'card'}-${item.id}` : null);
+    if (!rowID) throw new Error(`Missing stable archiveId for ${item.url}`);
     return `<li class="writing-row" id="${rowID}" data-writing-filter="${writingFilter(item)}">${external(item.url, escape(item.title), 'writing-row-title')}<p class="writing-row-meta">${writingMetadata(item, false, true)}</p></li>`;
   }).join('\n');
   return `<section id="portfolio" class="writing-page" aria-labelledby="section-title">

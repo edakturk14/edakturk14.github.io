@@ -187,6 +187,18 @@ test('all three selected AI posts are also findable in the archive, with Free Ha
   assert.equal(archiveWriting.filter(item=>item.id==='free-hat').length,1);
   assert.match(html,/<li class="writing-row" id="card-free-hat" data-writing-filter="marketing"/);
 });
+test('numbered archive bookmarks remain attached to their posts rather than sorted positions', async () => {
+  const {additionalWriting}=await import('../content/writing.mjs');
+  const html=fs.readFileSync('writing/index.html','utf8');
+  assert.ok(additionalWriting.every(post=>/^writing-post-\d+$/.test(post.archiveId)));
+  assert.equal(new Set(additionalWriting.map(post=>post.archiveId)).size,additionalWriting.length);
+  for (const [anchor,path] of [['writing-post-1','notes-from-the-future-san-francisco'],['writing-post-2','building-in-public-alexandr-wangs'],['writing-post-3','what-happened-online-september']]) {
+    const url=`https://edatweets.substack.com/p/${path}`;
+    assert.equal(additionalWriting.find(post=>post.url===url).archiveId,anchor);
+    const row=html.match(new RegExp(`<li class="writing-row" id="${anchor}"[\\s\\S]*?</li>`))[0];
+    assert.ok(row.includes(`href="${url}"`));
+  }
+});
 test('featured metadata is compact while preserving complete dates, categories and all post destinations', async () => {
   const {featuredWriting}=await import('../content/writing.mjs');
   const html=fs.readFileSync('writing/index.html','utf8');
