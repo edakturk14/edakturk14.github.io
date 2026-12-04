@@ -13,6 +13,30 @@
     const staticServices = Boolean(document.querySelector('.work-with-me'));
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (preference.matches || !('IntersectionObserver' in window)) return () => {};
+    // Preserve the heading's exact text, spaces and serif emphasis. Without JS
+    // (or motion support), the original, fully visible heading is untouched.
+    const heading = document.querySelector('.home-intro > h1');
+    if (heading && !heading.querySelector('.hero-word')) {
+      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      let wordIndex = 0;
+      nodes.forEach(node => {
+        const fragment = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) fragment.append(document.createTextNode(part));
+          else {
+            const word = document.createElement('span');
+            word.className = 'hero-word';
+            word.textContent = part;
+            word.style.setProperty('--word-index', wordIndex++);
+            fragment.append(word);
+          }
+        });
+        node.replaceWith(fragment);
+      });
+    }
     const events = new AbortController();
     const targets = [...document.querySelectorAll(staticServices ? '.services-header' : [
       '.home-intro > .eyebrow', '.home-intro > h1', '.home-intro .bio > p', '.home-links', '.home-history',
@@ -27,8 +51,16 @@
       observer.unobserve(element);
     };
     const observer = new IntersectionObserver(entries => {
-      entries.filter(entry => entry.isIntersecting).forEach((entry, index) => {
-        entry.target.style.setProperty('--reveal-delay', `${Math.min(index, 3) * 100}ms`);
+      const visible = entries.filter(entry => entry.isIntersecting)
+        .sort((a,b) => targets.indexOf(a.target) - targets.indexOf(b.target));
+      const projects = visible.filter(entry => entry.target.matches('.home-project, .work-page .card'));
+      visible.forEach((entry, index) => {
+        const projectIndex = projects.indexOf(entry);
+        // Sequence cards together, not behind an unrelated section heading.
+        // A card entering alone on mobile doesn't wait for offscreen siblings.
+        const delay = projectIndex >= 0 ? (projectIndex % 3) * 220
+          : entry.target.matches('.home-portrait') ? 300 : Math.min(index, 3) * 100;
+        entry.target.style.setProperty('--reveal-delay', `${delay}ms`);
         reveal(entry.target);
       });
     }, {threshold:.01, rootMargin:'0px 0px 32px 0px'});

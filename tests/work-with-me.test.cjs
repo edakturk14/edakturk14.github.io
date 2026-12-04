@@ -31,7 +31,7 @@ test('Reach out jumps past the services and testimonials to the plain Email me c
     assert.match(html, /href="#project-enquiry" data-native-link>Reach out<\/a>/);
     assert.equal([...html.matchAll(/id="project-enquiry"/g)].length, 1, 'Replace the existing enquiry instead of duplicating it');
     assert.match(html, /<section[^>]*id="project-enquiry"[^>]*tabindex="-1"/);
-    assert.match(html, /<h2 id="contact-title">Let’s discuss your project<\/h2>\s*<p>Tell me what you’re building, where you need help, and any timeline you have in mind\.<\/p>\s*<a class="[^"]*\bproject-cta\b[^"]*" href="mailto:edakturk19@gmail\.com">Email me<\/a>\s*<\/section>/);
+    assert.match(html, /<h3 id="contact-title">Let’s discuss your project<\/h3>\s*<p>Tell me what you’re building, where you need help, and any timeline you have in mind\.<\/p>\s*<a class="[^"]*\bproject-cta\b[^"]*" href="mailto:edakturk19@gmail\.com">Email me<\/a>\s*<\/section>/);
     for (const [, address] of html.matchAll(/href="(mailto:[^"]+)"/g)) assert.ok(!address.includes('?'), 'Email must not prefill a questionnaire, subject, or body');
     assert.doesNotMatch(html, /Share what you’re building|rough budget|Email me about a project|Tell me about your project|services-working|working-together-title|contact-address|<form\b/);
   }

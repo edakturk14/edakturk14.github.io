@@ -9,6 +9,7 @@ function page({reduced = false, fragment = false, services = false} = {}) {
     return {classes, classList:{add:className => classes.add(className), remove:className => classes.delete(className),
       toggle:className => classes.has(className) ? classes.delete(className) : classes.add(className)},
       style:{setProperty(name,value) {this[name] = value;}}, contains(node) {return this === node;},
+      matches(selector) {return selector.split(',').some(part => part.trim() === this.selector);},
       getBoundingClientRect:() => ({top:1000,bottom:1300})};
   };
   const targets = [element(),element(),element()];
@@ -63,6 +64,25 @@ test('fragment and history restoration are immediate, and navigation disconnects
   assert.ok(p.targets.every(target => target.classes.has('is-revealed')));
   assert.equal(p.observers[1].observed.size,0);
   assert.equal(p.entrances,0);
+});
+
+test('projects sequence in DOM order independently of headings; a lone card does not wait', () => {
+  const p = page();
+  p.targets.forEach(target => {target.selector = '.home-project';});
+  const observer = p.observers[0];
+  observer.callback([...p.targets].reverse().map(target => ({target,isIntersecting:true})));
+  assert.deepEqual(p.targets.map(target => target.style['--reveal-delay']), ['0ms','220ms','440ms']);
+  observer.callback([{target:p.targets[2],isIntersecting:true}]);
+  assert.equal(p.targets[2].style['--reveal-delay'],'0ms');
+});
+
+test('the portrait follows the text while keyboard focus bypasses its delay', () => {
+  const p = page();
+  p.targets[0].selector = '.home-portrait';
+  p.observers[0].callback([{target:p.targets[0],isIntersecting:true}]);
+  assert.equal(p.targets[0].style['--reveal-delay'],'300ms');
+  p.handlers.focusin({target:{closest:() => p.targets[0]}});
+  assert.ok(p.targets[0].classes.has('reveal-instant'));
 });
 
 test('the services opening reveals without adding scroll animations to service cards', () => {
