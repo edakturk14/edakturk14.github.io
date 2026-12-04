@@ -200,24 +200,28 @@ test('soft navigation cleans up animation without duplicating quotes or accumula
   assert.equal(s.frames.size, 1);
 });
 
-test('testimonials lead with Austin, include ETHIstanbul, and omit removed podcast posts without duplicates', () => {
+test('testimonials lead with the Devcon award and specific work endorsements, without duplicates', () => {
   const html = readFileSync(require.resolve('../content/work-with-me.html'), 'utf8');
   const links = [...html.matchAll(/class="testimonial-source" href="([^\"]+)"/g)].map(match => match[1]);
-  assert.equal(links.length, 18);
-  assert.equal(links[0], 'https://x.com/austingriffith/status/1570794474812633088');
-  assert.equal(links[2], 'https://x.com/ETHIstanbul/status/1581016882639179777');
-  assert.deepEqual(links.slice(7), [
-    'https://x.com/ptimfv/status/1894095629204291716',
-    'https://x.com/pixawna/status/1510544485666631681',
-    'https://x.com/0xrishavsharma/status/1575510548615114753',
-    'https://x.com/SuhailKakar/status/1458748760243073027',
-    'https://x.com/aalimsahin/status/1895107804937040236',
-    'https://x.com/austingriffith/status/1818748839702282265',
-    'https://x.com/dinaturalist/status/1633985065595068416',
-    'https://x.com/huicanu/status/1889401740291944719',
+  assert.deepEqual(links, [
+    'https://x.com/ETHIstanbul/status/1581016882639179777',
+    'https://x.com/thePalenimbus/status/1848068464797454423',
+    'https://x.com/dabit3/status/1817912307453735112',
     'https://x.com/eth_seoul_/status/1773626978731426233',
+    'https://x.com/LC/status/1531942666396651521',
+    'https://x.com/o1_labs/status/1592518845914566656',
+    'https://x.com/austingriffith/status/1570794474812633088',
+    'https://x.com/dabit3/status/1751004340683264216',
+    'https://x.com/austingriffith/status/1818748839702282265',
+    'https://x.com/ptimfv/status/1894095629204291716',
+    'https://x.com/aalimsahin/status/1895107804937040236',
+    'https://www.devntell.com/podcast/getting-started-with-hyperlane',
+    'https://x.com/0xrishavsharma/status/1575510548615114753',
     'https://x.com/keshav0x/status/1572868763854446594',
-    'https://x.com/dabit3/status/1751004340683264216'
+    'https://x.com/huicanu/status/1889401740291944719',
+    'https://x.com/pixawna/status/1510544485666631681',
+    'https://x.com/SuhailKakar/status/1458748760243073027',
+    'https://x.com/dinaturalist/status/1633985065595068416'
   ]);
   assert.equal(new Set(links).size, links.length);
   assert.doesNotMatch(html, /pumatheuma|Uma Roy|StaniKulechov|>Stani<|sreeramkannan|Sreeram Kannan/);
