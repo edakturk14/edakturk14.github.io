@@ -291,8 +291,7 @@ main {
 .work-with-me .services-intro { max-width:650px; margin:0; font-size:17px; line-height:1.6; }
 .project-jump { display:inline-flex; align-items:center; gap:6px; margin-top:18px; padding:4px 0; border-bottom:1px solid var(--accent-line); font-size:13px; }
 @media(hover:hover) { .project-jump:hover { border-color:var(--ink); } }
-.work-with-me .project-jump { margin-top:32px; padding:9px 15px; border:0; border-radius:5px; background:var(--ink); color:var(--paper); font-size:12px; }
-.work-with-me .project-jump:hover { background:var(--muted); text-decoration:none; }
+.work-with-me .project-jump { margin-top:32px; }
 .email-emoji { font-size:12px; line-height:1; }
 .work-with-me .services-grid { max-width:1040px; margin-top:80px; }
 .work-with-me .services-title { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
@@ -315,16 +314,17 @@ main {
 .work-with-me .services-working h2 { margin:0; font-size:22px; font-weight:400; letter-spacing:-.5px; line-height:1.4; }
 .work-with-me .services-working p { max-width:640px; margin:12px 0 0; color:var(--muted); font-size:16px; line-height:1.5; }
 .services-contact { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-top:36px; padding-top:28px; border-top:1px solid var(--accent-line); scroll-margin-top:36px; }
-.work-with-me .services-contact { margin-top:56px; padding-top:0; border:0; }
+.work-with-me .services-contact { flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:0; margin-top:56px; padding:36px; border:1px solid var(--line); border-radius:12px; background:var(--surface-hover); }
 .work-with-me #project-enquiry:focus { outline:none; }
 .services-contact h2 { margin:0; font-size:22px; font-weight:400; letter-spacing:-.5px; line-height:1.4; }
-.work-with-me .services-contact > div { min-width:0; }
-.work-with-me .services-contact p { max-width:640px; margin:12px 0 0; color:var(--muted); font-size:16px; line-height:1.5; }
-.work-with-me .services-contact .contact-email { flex-shrink:0; }
+.work-with-me .services-contact p { max-width:640px; margin:16px 0 0; color:var(--muted); font-size:16px; line-height:1.5; }
+.work-with-me .services-contact .project-cta { margin-top:24px; }
+.work-with-me .services-contact .contact-address { margin-top:12px; font-size:13px; overflow-wrap:anywhere; user-select:text; }
 .contact-email { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:10px 20px 10px 22px; border:1px solid var(--ink); border-radius:6px; background:var(--ink); color:var(--paper); font-size:14px; transition:opacity .2s,transform .2s; }
-.work-with-me .contact-email { transition:none; }
 @media(hover:hover) { .contact-email:hover { opacity:.82; transform:translateY(-2px); } }
-.work-with-me .contact-email:hover { transform:none; }
+.work-with-me .project-cta { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:9px 15px; border:0; border-radius:5px; background:var(--ink); color:var(--paper); font-size:12px; line-height:1.6; transition:none; }
+.work-with-me .project-cta:hover { background:var(--muted); opacity:1; transform:none; text-decoration:none; }
+.work-with-me .project-cta:focus-visible { text-decoration:underline; }
 .testimonials { min-width:0; margin-top:64px; }
 .testimonials-header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px; }
 .testimonial-controls { display:flex; flex-shrink:0; gap:8px; }
@@ -377,7 +377,7 @@ main {
   .testimonial-card { width:280px; padding:22px; }
   .services-contact { margin-top:24px; padding-top:26px; }
   .services-contact h2 { font-size:20px; }
-  .work-with-me .services-contact { align-items:flex-start; flex-direction:column; gap:16px; margin-top:40px; padding-top:0; }
+  .work-with-me .services-contact { margin-top:40px; padding:24px; }
 }
 @media(max-width:380px) { .services-contact { align-items:flex-start; flex-direction:column; } }
 @media(prefers-reduced-motion:reduce) {

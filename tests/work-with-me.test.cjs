@@ -25,14 +25,15 @@ test('project information precedes testimonials and a blank email enquiry at the
     const sections = ['class="services-header"', 'class="services-grid"', 'class="services-invitation"', 'class="services-working"', 'class="testimonials"', 'id="project-enquiry"'];
     const positions = sections.map(section => html.indexOf(section));
     assert.ok(positions.every((position, i) => position >= 0 && (i === 0 || position > positions[i - 1])), `Incorrect section order: ${path}`);
-    assert.match(html, /<div class="services-invitation">\s*<div>\s*<p>Have something else in mind\?<\/p>\s*<p>Tell me what you’re building and where you need help\.<\/p>\s*<\/div>\s*<a href="mailto:edakturk19@gmail\.com">Email me<\/a>\s*<\/div>/);
+    assert.match(html, /<div class="services-invitation">\s*<div>\s*<p>Have something else in mind\?<\/p>\s*<p>Tell me what you’re building and where you need help\.<\/p>\s*<\/div>\s*<\/div>/);
     assert.match(html, /<h2 id="working-together-title">Working together<\/h2>\s*<p>I work on individual projects and ongoing collaborations\. We’ll start by discussing your product, audience, and priorities, then agree on the scope, deliverables, timeline, and pricing\.<\/p>/);
-    assert.match(html, /<a class="project-jump"[^>]*href="#project-enquiry"[^>]*data-native-link[^>]*>Reach out<\/a>/);
+    const ctas = [...html.matchAll(/<a class="(?:project-jump|contact-email) project-cta" href="([^"]+)">([^<]+)<\/a>/g)];
+    assert.deepEqual(ctas.map(([, href, label]) => [href, label]), Array(2).fill(['mailto:edakturk19@gmail.com', 'Email me about a project']));
+    assert.equal([...html.matchAll(/id="project-enquiry"/g)].length, 1, 'Replace the existing enquiry instead of duplicating it');
     assert.match(html, /<section[^>]*id="project-enquiry"[^>]*tabindex="-1"/);
-    assert.match(html, /<h2 id="contact-title">Tell me about your project<\/h2>\s*<p>Tell me what you’re building and where you need help\.<\/p>/);
-    assert.match(html, /<a class="contact-email" href="mailto:edakturk19@gmail\.com">Email me ↗<\/a>/);
+    assert.match(html, /<h2 id="contact-title">Let’s discuss your project<\/h2>\s*<p>Tell me what you’re building, where you need help, and any timeline you have in mind\.<\/p>\s*<a class="contact-email project-cta" href="mailto:edakturk19@gmail\.com">Email me about a project<\/a>\s*<p class="contact-address">edakturk19@gmail\.com<\/p>/);
     for (const [, address] of html.matchAll(/href="(mailto:[^"]+)"/g)) assert.ok(!address.includes('?'), 'Email must not prefill a questionnaire, subject, or body');
-    assert.doesNotMatch(html, /Share what you’re building|rough budget|Email me about a project|<form\b/);
+    assert.doesNotMatch(html, /Share what you’re building|rough budget|Reach out|Tell me about your project|<form\b/);
   }
 });
 
