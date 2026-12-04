@@ -269,6 +269,7 @@ main {
   .theme-controls { margin-top:8px; }
 }
 /* Reveal the next theme over the previous one, starting at the selected icon. */
+:root[data-theme-transition]::view-transition { inline-size:var(--theme-viewport-width); overflow:clip; }
 :root[data-theme-transition]::view-transition-group(root) { animation:none; }
 :root[data-theme-transition]::view-transition-image-pair(root) { isolation:isolate; }
 :root[data-theme-transition]::view-transition-old(root),
