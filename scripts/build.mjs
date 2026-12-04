@@ -48,17 +48,16 @@ function writingMetadata(item, featured = false, archive = false) {
 }
 
 function homeProjects() {
-  const projects = ['batches', 'web2-web3', 'bg-newsletter', 'hyperlane-mcp'].map(id => items.find(item => item.id === id));
-  const image = (item, eager = false) => {
+  const projects = ['batches', 'web2-web3', 'hyperlane-mcp'].map(id => items.find(item => item.id === id));
+  const image = item => {
     const candidates = thumbnails.get(item.image);
     const first = candidates?.[0];
-    const responsive = first ? ` srcset="${escape(candidates.map(candidate => `/${candidate.path} ${candidate.width}w`).join(', '))}" sizes="(min-width: 1100px) 420px, (min-width: 601px) 280px, calc(100vw - 80px)" width="${first.width}" height="${first.height}"` : '';
-    return `<img src="/${escape(first?.path || item.image)}"${responsive} alt="${escape(item.alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" />`;
+    const responsive = first ? ` srcset="${escape(candidates.map(candidate => `/${candidate.path} ${candidate.width}w`).join(', '))}" sizes="(min-width: 900px) 300px, (min-width: 701px) 560px, calc(100vw - 80px)" width="${first.width}" height="${first.height}"` : '';
+    return `<img src="/${escape(first?.path || item.image)}"${responsive} alt="${escape(item.alt)}" loading="lazy" decoding="async" />`;
   };
   const links = item => item.links.map(([label,url]) => external(url, `${escape(label)} <span aria-hidden="true">↗</span>`, 'external-link')).join(' ');
-  const cards = projects.map((item,index) => `<article class="home-project" data-project-card aria-labelledby="home-project-${item.id}"><div class="home-project-static" data-project-static><div class="home-project-image">${image(item)}</div><div class="home-project-copy"><h3 id="home-project-${item.id}">${escape(item.title)}</h3><p>${escape(item.description)}</p><div class="home-project-links">${links(item)}</div></div></div><button class="home-project-select" type="button" data-project-select aria-pressed="${index === 0}" aria-controls="home-preview-${item.id}" hidden><span class="home-project-title" data-project-name>${escape(item.title)}</span><span class="home-project-description">${escape(item.description)}</span></button></article>`).join('\n');
-  const panels = projects.map((item,index) => `<figure class="home-project-panel" id="home-preview-${item.id}" data-project-panel${index ? ' hidden' : ''}><div class="home-project-frame">${image(item, true)}</div><figcaption class="home-project-links">${links(item)}</figcaption></figure>`).join('\n');
-  return `<section class="home-work" id="selected-work" aria-labelledby="home-work-title" tabindex="-1"><div class="home-work-heading"><h2 class="home-section-title" id="home-work-title">Projects</h2><a class="external-link home-all-work" href="/work/">View all projects <span aria-hidden="true">↗</span></a></div><div class="home-showcase" data-project-showcase>${cards}<div class="home-project-preview" data-project-preview aria-label="Project preview" hidden>${panels}</div><p class="sr-only" role="status" aria-live="polite" data-project-status></p></div></section>`;
+  const cards = projects.map(item => `<article class="home-project" data-project-card aria-labelledby="home-project-${item.id}"><div class="home-project-image">${image(item)}</div><h3 id="home-project-${item.id}">${escape(item.title)}</h3><p>${escape(item.description)}</p><div class="home-project-links">${links(item)}</div></article>`).join('\n');
+  return `<section class="home-work" id="selected-work" aria-labelledby="home-work-title" tabindex="-1"><div class="home-work-heading"><h2 class="home-section-title" id="home-work-title">Projects</h2><a class="external-link home-all-work" href="/work/">View all projects <span aria-hidden="true">↗</span></a></div><div class="home-projects-grid">${cards}</div></section>`;
 }
 
 function latestWriting() {
