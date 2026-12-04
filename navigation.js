@@ -83,18 +83,21 @@
       }
     }
   }
-  function placePage(url, position) {
+  function placePage(url, position, smooth = false) {
     if (position && Number.isFinite(position.x) && Number.isFinite(position.y)) {
       window.scrollTo({left:position.x, top:position.y, behavior:'instant'});
     } else {
       let target;
       try {target = url.hash && document.getElementById(decodeURIComponent(url.hash.slice(1)));} catch {}
-      if (target) target.scrollIntoView({behavior:'instant', block:'start'});
+      if (target) target.scrollIntoView({
+        behavior:smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant',
+        block:'start'
+      });
       else window.scrollTo({left:0, top:0, behavior:'instant'});
       return target;
     }
   }
-  async function navigate(url, {fromHistory = false, position} = {}) {
+  async function navigate(url, {fromHistory = false, position, sectionJump = false} = {}) {
     const id = ++navigationId;
     const savedFocus = fromHistory ? history.state?.edaFocus : null;
     const replaceContent = pageKey(url) !== pageKey(renderedURL);
@@ -127,7 +130,9 @@
         if (announcement) announcement.textContent = document.title;
       }
       // Enhancements may change page height (for example, the desktop showcase).
-      const target = placePage(url, position);
+      // User-initiated Projects jumps travel once to the measured sticky offset.
+      // Bookmarks, cross-page positioning and history restoration stay immediate.
+      const target = placePage(url, position, sectionJump && !fromHistory && !replaceContent);
       // History restores the original control, not the section just left behind.
       focusElement((fromHistory ? restoreFocus(savedFocus) : target) || main);
       rememberPosition();
@@ -141,10 +146,11 @@
   }
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const url = destinationFor(event.target.closest('a[href]'));
+    const link = event.target.closest('a[href]');
+    const url = destinationFor(link);
     if (!url) return;
     event.preventDefault();
-    return navigate(url);
+    return navigate(url, {sectionJump:link.hasAttribute('data-work-section')});
   });
   const prefetch = event => {
     const url = destinationFor(event.target.closest('a[href]'));

@@ -6,7 +6,7 @@ const source = readFileSync(require.resolve('../navigation.js'), 'utf8');
 const origin = 'https://preview.example';
 const routes = ['/', '/experience/', '/work/', '/writing/', '/work-with-me/'];
 
-function setup({automatic = true, onPageReady, mobile = false} = {}) {
+function setup({automatic = true, onPageReady, mobile = false, reduced = false} = {}) {
   const state = {page:'/', requests:[], pending:[], events:[], fallbacks:[], reloads:0, pushes:0, focus:0};
   let address = new URL(origin);
   const location = {
@@ -24,7 +24,7 @@ function setup({automatic = true, onPageReady, mobile = false} = {}) {
   function anchor(path, options = {}) {
     return {
       ...attributeNode(), href:new URL(path,origin).href, target:options.target || '',
-      hasAttribute(name) {return (name === 'download' && !!options.download) || (name === 'data-native-link' && !!options.native);},
+      hasAttribute(name) {return (name === 'download' && !!options.download) || (name === 'data-native-link' && !!options.native) || (name === 'data-work-section' && !!options.section);},
       classList:{contains(name) {return options.skip && name === 'skip-link';}},
       matches() {return true;},
       focus() {document.activeElement = this;},
@@ -58,14 +58,15 @@ function setup({automatic = true, onPageReady, mobile = false} = {}) {
   };
   const window = {
     history, scrollX:0, scrollY:0,
+    matchMedia() {return {matches:reduced};},
     scrollTo({left,top}) {this.scrollX = left; this.scrollY = top;},
     addEventListener(type,handler) {windowHandlers.set(type,handler);}
   };
-  const targets = new Map(['buidlguidl','background-title'].map(id => [id, {
+  const targets = new Map(['buidlguidl','background-title','work-videos','work-talks'].map(id => [id, {
     ...attributeNode(), id,
     matches() {return this.getAttribute('tabindex') !== null;},
     closest() {return null;},
-    scrollIntoView() {window.scrollY = 540;},
+    scrollIntoView(options) {this.scrollOptions = options; window.scrollY = 540;},
     focus() {state.targetFocus = id; document.activeElement = this;},
     addEventListener(type,handler) {state.targetBlur = handler;}
   }]));
@@ -168,6 +169,32 @@ test('About reaches its section without falsely marking the homepage as the curr
   assert.ok(page.links.every(link => link.getAttribute('aria-current') === null));
   await page.click('/writing/');
   assert.equal(page.links[3].getAttribute('aria-current'), 'page');
+});
+test('Projects section links animate only intentional same-page jumps and keep history and focus', async () => {
+  const page = setup();
+  await page.click('/work/');
+  await page.click('/work/#work-videos', {section:true});
+  const videos = page.document.getElementById('work-videos');
+  assert.equal(videos.scrollOptions.behavior, 'smooth');
+  assert.equal(page.state.targetFocus, 'work-videos');
+  assert.equal(page.state.pushes, 2);
+  await page.click('/work/#work-videos', {section:true});
+  assert.equal(page.state.pushes, 2);
+  await page.click('/work/#work-talks', {section:true});
+  assert.equal(page.document.getElementById('work-talks').scrollOptions.behavior, 'smooth');
+  await page.pop('/work/#work-videos', {x:0,y:700});
+  assert.equal(page.window.scrollY, 700);
+  assert.equal(page.state.pushes, 3);
+  assert.deepEqual(page.state.requests, ['/work/']);
+});
+test('Projects reduced-motion jumps and cross-page bookmarks are immediate', async () => {
+  const page = setup({reduced:true});
+  await page.click('/work/');
+  await page.click('/work/#work-talks', {section:true});
+  assert.equal(page.document.getElementById('work-talks').scrollOptions.behavior, 'instant');
+  const bookmark = setup();
+  await bookmark.click('/work/#work-videos', {section:true});
+  assert.equal(bookmark.document.getElementById('work-videos').scrollOptions.behavior, 'instant');
 });
 test('Back and Forward restore keyboard focus as well as scroll across an About fragment visit', async () => {
   const page = setup();

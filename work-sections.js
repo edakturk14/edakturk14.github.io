@@ -41,7 +41,8 @@
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(updateActive);
     }
-    // Native anchors keep keyboard/history behavior; do not add scroll animation.
+    // Use the same real anchor as desktop: the router animates intentional jumps
+    // without a second hash correction, and restores history positions instantly.
     function jump() {
       links.find(link => link.getAttribute('href') === select.value)?.click();
     }

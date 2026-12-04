@@ -93,8 +93,9 @@ if (typeof document !== 'undefined') {
     const restoring = event?.detail?.restoring === true;
     const restoredPosition = restoring ? window.history.state?.edaScroll : null;
     const saved = restoring ? window.history.state?.writing : null;
+    const batchSize = 6;
     let active = saved?.active || 'all';
-    let limit = saved?.limit || 12;
+    let limit = saved?.limit || batchSize;
     const matches = item => active === 'all' || item.dataset.writingFilter === active;
     function render(announce = false) {
       const matchingArchive = archive.filter(matches);
@@ -109,18 +110,18 @@ if (typeof document !== 'undefined') {
     root.querySelector('.writing-filters').hidden = false;
     filters.forEach(button => button.addEventListener('click', () => {
       active = button.dataset.filter;
-      limit = 12;
+      limit = batchSize;
       render(true);
     }));
     reset.addEventListener('click', () => {
       active = 'all';
-      limit = 12;
+      limit = batchSize;
       render(true);
       filters[0].focus({preventScroll:true});
     });
     showMore.addEventListener('click', () => {
       const next = archive.filter(matches)[limit];
-      limit += 12;
+      limit += batchSize;
       render(true);
       // Continue reading at the first revealed row, including the final batch
       // when Show more disappears. Scroll anchoring may have followed the
@@ -133,7 +134,7 @@ if (typeof document !== 'undefined') {
       try {target = document.getElementById(decodeURIComponent(location.hash.slice(1)));} catch {return;}
       if (!target || !archive.includes(target)) return;
       active = 'all';
-      limit = Math.max(12, Math.ceil((archive.indexOf(target) + 1) / 12) * 12);
+      limit = Math.max(batchSize, Math.ceil((archive.indexOf(target) + 1) / batchSize) * batchSize);
       render();
       target.scrollIntoView({block:'start'});
     }

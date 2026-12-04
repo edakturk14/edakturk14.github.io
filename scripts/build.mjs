@@ -91,7 +91,7 @@ function portfolio(section) {
   if (section === 'work') {
     let index = 0;
     content = workGroups.map(group => `<section class="work-group" tabindex="-1" id="work-${group.id}" data-group="${group.id}" aria-labelledby="work-${group.id}-title"><h2 class="work-group-title" id="work-${group.id}-title">${escape(group.title)}</h2><div class="work-grid">${group.items.map(id => card(items.find(item => item.id === id), index++)).join('\n')}</div></section>`).join('\n');
-    const jumps = workGroups.map((group, i) => `<a href="#work-${group.id}" data-work-section data-native-link${i === 0 ? ' aria-current="location"' : ''}>${escape(group.title)}</a>`).join('');
+    const jumps = workGroups.map((group, i) => `<a href="#work-${group.id}" data-work-section${i === 0 ? ' aria-current="location"' : ''}>${escape(group.title)}</a>`).join('');
     const options = workGroups.map(group => `<option value="#work-${group.id}">${escape(group.title)}</option>`).join('');
     return `<section id="portfolio" class="work-page" aria-labelledby="section-title"><header class="work-heading"><h1 id="section-title">Projects</h1></header><nav class="work-section-nav" aria-label="Project sections"><div class="work-section-links">${jumps}</div><div class="work-section-mobile"><label for="work-section-select">Jump to section</label><div class="work-section-control"><select id="work-section-select" data-work-section-select>${options}</select><button class="work-section-go" type="button" data-work-section-go aria-label="Jump to selected section">Go</button></div></div></nav><div class="gallery" id="gallery" data-section="work">${content}</div></section>`;
   } else content = selected.map(card).join('\n');
