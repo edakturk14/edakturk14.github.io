@@ -109,8 +109,8 @@ main { flex: 1; padding: 24px 0 0; outline: 0; }
 .home-links .home-primary { padding:9px 15px; border:0; border-radius:5px; background:var(--ink); color:var(--paper); font-size:12px; }
 .home-links .home-primary:hover { background:var(--muted); }
 .home-links a[href='#selected-work'] { border:0; font-size:12px; }
-.home-history { margin-top:64px; }
-.home-history .eyebrow { margin:0 0 20px; font-size:10px; }
+.home-history { margin-top:80px; }
+.home-history .eyebrow { margin:0 0 24px; font-size:10px; }
 .history-logos { display:flex; flex-wrap:wrap; align-items:center; gap:24px 48px; margin:0; padding:0; list-style:none; }
 .history-logos li { display:flex; align-items:center; min-height:34px; }
 .history-logos img { display:block; object-fit:contain; flex-shrink:0; filter:brightness(0); opacity:.65; }
@@ -153,7 +153,8 @@ main { flex: 1; padding: 24px 0 0; outline: 0; }
   .history-logos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 28px; }
   .history-logos img { max-width:100%; height:auto; }
   .history-world-bank { width:125px; height:auto; }
-  .home-work { margin-top:64px; }
+  .home-history, .home-work { margin-top:64px; }
+  .home-history .eyebrow { margin-bottom:20px; }
   .home-section-title { margin-bottom:20px; font-size:21px; }
   .home-work-heading { gap:12px; margin-bottom:20px; }
   .home-projects { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:calc(100% - 32px); gap:18px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:thin; padding-bottom:8px; }
