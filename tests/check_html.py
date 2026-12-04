@@ -6,6 +6,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 ROUTES = ['/', '/experience/', '/work/', '/writing/', '/work-with-me/']
+NAV_ROUTES = [route for route in ROUTES if route != '/experience/']
 
 
 class Page(HTMLParser):
@@ -15,6 +16,7 @@ class Page(HTMLParser):
         self.links = []
         self.headings = 0
         self.current = []
+        self.navigation = []
         self.canonical = None
         self.cards = 0
         self.roles = 0
@@ -40,6 +42,8 @@ class Page(HTMLParser):
             self.canonical = attrs['href']
         if attrs.get('aria-current') == 'page':
             self.current.append(attrs.get('href'))
+        if tag == 'a' and 'nav-link' in attrs.get('class', '').split():
+            self.navigation.append(attrs['href'])
         if tag == 'img':
             assert attrs.get('alt') or (attrs.get('alt') == '' and attrs.get('aria-hidden') == 'true'), f'Missing image description in {self.file}'
         if attrs.get('target') == '_blank':
@@ -50,9 +54,9 @@ pages = {route: Page(ROOT / route.lstrip('/') / 'index.html') for route in ROUTE
 site_origin = pages['/'].canonical.rstrip('/')
 for route, page in pages.items():
     assert page.headings == 1, f'Expected one main heading: {route}'
-    assert page.current == [route], f'Incorrect active navigation: {route}'
+    assert page.current == ([route] if route in NAV_ROUTES else []), f'Incorrect active navigation: {route}'
     assert page.canonical == site_origin + route
-    assert all(target in page.links for target in ROUTES), f'Missing navigation: {route}'
+    assert page.navigation == NAV_ROUTES, f'Incorrect navigation: {route}'
     assert '{{' not in page.file.read_text(), f'Unrendered template: {route}'
     for link in page.links:
         url = urlsplit(link)
