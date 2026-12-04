@@ -5,7 +5,7 @@
 @font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/newsreader-italic.woff2) format('woff2')}
 /* The upright face allows a gentler oblique instead of selecting the full italic. */
 @font-face{font-family:'Newsreader Soft';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/newsreader-regular.woff2) format('woff2')}
-:root{color-scheme:light;--ink:#292A27;--muted:#6D6E66;--paper:#F5F2EB;--wash:#FCFAF5;--line:#D7D2C7;--sidebar:224px;--accent:#3C5F8A;--accent-hover:#2F4F78;--accent-soft:#E7EDF5;--accent-focus:#3C5F8A;--accent-line:#D7D2C7}
+:root{color-scheme:light;--ink:#000029;--muted:#5D6175;--paper:#F3F4F8;--wash:#E8EAF0;--line:#BABABA;--sidebar:224px;--accent:#173DED;--accent-hover:#102FC7;--accent-soft:#E4E8FF;--accent-focus:#173DED;--accent-line:#BABABA}
 :root {
   --font-body:'DM Sans',sans-serif;
   --font-display:'Newsreader',Georgia,serif;
@@ -20,7 +20,7 @@
   --text-card:18px;
   --leading-body:1.6;
   --leading-heading:1.4;
-  --body-copy:#53554E;
+  --body-copy:#2C2F4D;
   --page-width:960px;
   --page-gutter:var(--space-48);
   --page-top:var(--space-96);
@@ -61,9 +61,9 @@
   --motion-ease:cubic-bezier(.22,1,.36,1);
   --page-title-size:32px;
   --section-title-size:24px;
-  --paper-rgb:245,242,235;
+  --paper-rgb:243,244,248;
   --primary:var(--accent);
-  --primary-text:var(--surface);
+  --primary-text:#F3F4F8;
   --primary-hover:var(--accent-hover);
   --subscribe-background:var(--primary);
   --subscribe-text:var(--primary-text);
@@ -325,10 +325,10 @@ main {
 @media(max-width:480px) {
   .gallery:not([data-section=events]), .work-grid { grid-template-columns: minmax(0,1fr); }
 }
-/* Shared theme: charcoal by default; retain an explicit light preference. */
-:root { --surface:#FCFAF5; --surface-hover:#EAE5DC; }
-:root[data-theme="dark"] { color-scheme:dark; --paper:#1D1D1B; --ink:#EAE7DF; --muted:#A39F96; --wash:#252522; --line:#3B3B35; --accent:#ABC1CB; --accent-hover:#BCD0D8; --accent-soft:#283135; --accent-focus:#ABC1CB; --accent-line:#3B3B35; --surface:#252522; --surface-hover:#2E2E2A; }
-:root[data-theme="dark"] { --paper-rgb:29,29,27; --primary:var(--accent); --primary-text:var(--paper); --primary-hover:var(--accent-hover); --subscribe-background:var(--primary); --subscribe-text:var(--primary-text); --subscribe-hover:var(--primary-hover); --raised-surface:var(--surface); --panel-surface:var(--surface); --body-copy:#C4C1B9; }
+/* Shared midnight/blue palette with a lighter cool-gray counterpart. */
+:root { --surface:#DCDEE2; --surface-hover:#CBCFD9; }
+:root[data-theme="dark"] { color-scheme:dark; --paper:#000029; --ink:#DCDEE2; --muted:#A2A6BD; --wash:#000051; --line:#272C69; --accent:#A5B5FF; --accent-hover:#C5CFFF; --accent-soft:#10134A; --accent-focus:#A5B5FF; --accent-line:#272C69; --surface:#000051; --surface-hover:#101359; }
+:root[data-theme="dark"] { --paper-rgb:0,0,41; --primary:#173DED; --primary-text:#DCDEE2; --primary-hover:#2948E5; --subscribe-background:var(--primary); --subscribe-text:var(--primary-text); --subscribe-hover:var(--primary-hover); --raised-surface:var(--surface); --panel-surface:var(--surface); --body-copy:#BABABA; }
 :root[data-theme="dark"] { --image-outline:oklch(1 0 0 / 0.1); --shadow-border:0 0 0 1px var(--line); --shadow-border-hover:0 0 0 1px var(--line); }
 :root[data-theme="dark"] .company-logo { background:#fff; border-radius:var(--radius-small); padding:2px; }
 .identity-actions { display:flex; align-items:center; gap:var(--space-4); }

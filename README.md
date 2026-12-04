@@ -1,6 +1,6 @@
 # Eda Akturk
 
-Personal website, experience, writing, talks, and proof of work. Static HTML/CSS with local DM Sans fonts, a white background, dusty rose accents, and an aligned top header and content column. Compatible with GitHub Pages and static hosting.
+Personal website, experience, writing, talks, and proof of work. Static HTML/CSS with local DM Sans and Newsreader fonts, midnight navy and cool-gray themes, vivid blue accents, and an aligned top header and content column. Compatible with GitHub Pages and static hosting.
 
 ## Local preview
 
@@ -61,7 +61,7 @@ The services live on `/work-with-me/`, separate from the About introduction. Edi
 
 ## Color theme
 
-Neutral near-black is the default regardless of system appearance, including without JavaScript. The shared theme switch remembers an explicit light or dark choice in localStorage. `theme.js` restores that choice before styles load. Both themes use shared CSS variables. Services use lightweight entrance and hover motion and respect reduced-motion preferences.
+Midnight navy (#000029) is the default regardless of system appearance, including without JavaScript. Dark panels use #000051, primary buttons use #173DED, and text uses the supplied cool grays. The lighter theme uses a pale #F3F4F8 canvas with navy text and the same vivid blue buttons; dark-mode links use a lighter blue tint for contrast. The shared theme switch remembers an explicit light or dark choice in localStorage. `theme.js` restores that choice before styles load. Both themes use shared CSS variables and respect reduced-motion preferences.
 
 ## Events page retirement
 

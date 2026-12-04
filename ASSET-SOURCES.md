@@ -91,5 +91,5 @@ Assets are served locally; page visitors do not request these third-party favico
 
 ## Personal brand
 
-- `assets/logos/eda-akturk-wordmark.png` and `eda-akturk-wordmark-ivory.png`: Eda’s supplied lowercase wordmark, with its white screenshot background removed and the exact letterforms retained in the site’s charcoal/ivory colors.
+- `assets/logos/eda-akturk-wordmark.png` and `eda-akturk-wordmark-ivory.png`: Eda’s supplied lowercase wordmark, with its white screenshot background removed and the exact letterforms retained. The theme variants use the palette’s navy (#000029) and cool gray (#DCDEE2); the legacy ivory filename is retained for compatibility.
 - `favicon.svg`, `favicon.ico` and `apple-touch-icon.png`: a smooth vector redraw of the lowercase **e** in Eda’s separately supplied **ea** reference, in ivory on the requested black background. The SVG is the curve source; the raster derivatives are antialiased renders. The ICO includes 16/32/48/64px sizes.
