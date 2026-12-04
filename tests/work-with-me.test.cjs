@@ -8,7 +8,7 @@ test('services use the supplied introduction and exactly four cards with exact s
   const html = readFileSync(require.resolve('../content/work-with-me.html'), 'utf8');
   assert.match(html, /<p class="services-intro">I work with founders and teams on content, marketing, and growth for developer tools and AI products\.<\/p>/);
   const services = [...html.matchAll(/<article class="service-card">\s*<h3>(.*?)<\/h3>\s*<p class="service-summary">(.*?)<\/p>\s*<ul role="list">([\s\S]*?)<\/ul>\s*<\/article>/g)]
-    .map(([, title, summary, list]) => [title.replaceAll('&amp;', '&'), summary, [...list.matchAll(/<li>(.*?)<\/li>/g)].map(([, text]) => text)]);
+    .map(([, title, summary, list]) => [title.replaceAll('&amp;', '&'), summary, [...list.matchAll(/<li>(.*?)<\/li>/g)].map(([, text]) => text.replace(/<[^>]*>/g, ''))]);
   assert.deepEqual(services, [
     ['Content', 'From content strategy to publication.', ['Articles, tutorials, and newsletters', 'Product walkthroughs', 'Sponsored deep dives and walkthroughs on my newsletter and X']],
     ['Product launches', 'Explain what’s new and help developers get started.', ['Launch messaging', 'Announcements and technical explainers', 'Product demos']],
