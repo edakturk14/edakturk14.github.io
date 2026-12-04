@@ -13,7 +13,7 @@ function writingPage() {
     querySelector() {return {focus() {node.focused = id;}};},
     scrollIntoView(options) {this.scrolled=true;this.scrollOptions=options;this.focusedWhenScrolled=node.focused===id;},
   });
-  const featured = ['ai','ai','marketing','marketing'].map((f,i) => node(f,`selected-${i}`));
+  const featured = ['ai','ai','ai'].map((f,i) => node(f,`selected-${i}`));
   const archive = Array.from({length:30}, (_,i) => node(i < 15 ? 'all' : 'crypto', `archive-${i}`));
   const filters = ['all','ai','crypto','marketing','life'].map(f => Object.assign(node(),{dataset:{filter:f}}));
   const elements = Object.fromEntries(['#selected-writing','#more-writing','.writing-show-more','#writing-results','.writing-filters','.writing-empty','.writing-reset'].map(k => [k,node()]));
@@ -37,18 +37,18 @@ function writingPage() {
   return {root,featured,archive,filters,elements,handlers,windowHandlers,location,window,history,carousel,setRoot:next=>{currentRoot=next;}};
 }
 
-test('Writing starts with All, four selected cards and twelve archive rows', () => {
+test('Writing starts with All, three selected cards and twelve archive rows', () => {
   const p=writingPage();
-  assert.equal(p.featured.filter(n=>!n.hidden).length,4);
+  assert.equal(p.featured.filter(n=>!n.hidden).length,3);
   assert.equal(p.archive.filter(n=>!n.hidden).length,12);
   assert.equal(p.filters[0].attributes['aria-pressed'],'true');
   assert.equal(p.elements['.writing-show-more'].hidden,false);
 });
-test('filters affect the full archive before pagination, never the four selected cards', () => {
+test('filters affect the full archive before pagination, never the three selected cards', () => {
   const p=writingPage();
   p.filters[2].click();
   assert.equal(p.elements['#selected-writing'].hidden,false);
-  assert.equal(p.featured.filter(n=>!n.hidden).length,4);
+  assert.equal(p.featured.filter(n=>!n.hidden).length,3);
   assert.equal(p.archive.filter(n=>!n.hidden).length,12);
   assert.equal(p.archive[15].hidden,false); // beyond All's initial batch
   assert.equal(p.archive[0].hidden,true);
@@ -56,7 +56,7 @@ test('filters affect the full archive before pagination, never the four selected
   assert.equal(p.archive.filter(n=>!n.hidden).length,15);
   assert.equal(p.elements['.writing-show-more'].hidden,true);
   p.filters[1].click();
-  assert.equal(p.featured.filter(n=>!n.hidden).length,4);
+  assert.equal(p.featured.filter(n=>!n.hidden).length,3);
   assert.equal(p.elements['#more-writing'].hidden,false);
   assert.equal(p.elements['.writing-empty'].hidden,false);
   p.elements['.writing-reset'].click();
@@ -64,7 +64,7 @@ test('filters affect the full archive before pagination, never the four selected
   assert.equal(p.filters[0].focused,true);
   assert.equal(p.archive.filter(n=>!n.hidden).length,12);
   p.filters[3].click();
-  assert.equal(p.featured.filter(n=>!n.hidden).length,4);
+  assert.equal(p.featured.filter(n=>!n.hidden).length,3);
   p.filters[0].click();
   assert.equal(p.archive.filter(n=>!n.hidden).length,12);
   assert.equal(p.elements['#selected-writing'].hidden,false);
@@ -99,14 +99,14 @@ test('Life finds personal essays beyond the initial page without changing select
   assert.equal(p.carousel.scrollLeft,340);
   assert.ok(p.featured.every(item=>!item.hidden));
 });
-test('every archive filter leaves the carousel position, order and all four posts unchanged', () => {
+test('every archive filter leaves the carousel position, order and all three posts unchanged', () => {
   const p=writingPage();
   p.carousel.scrollLeft=340;p.carousel.scroll();
   p.handlers['site:navigate']();
   for (const filter of p.filters) {
     filter.click();
     assert.equal(p.carousel.scrollLeft,340);
-    assert.deepEqual(p.featured.map(n=>n.id),['selected-0','selected-1','selected-2','selected-3']);
+    assert.deepEqual(p.featured.map(n=>n.id),['selected-0','selected-1','selected-2']);
     assert.ok(p.featured.every(n=>!n.hidden));
     assert.equal(p.elements['#selected-writing'].hidden,false);
     assert.equal(p.history.state.writing.carouselLeft,340);
@@ -161,8 +161,8 @@ test('Back restores expanded archive state and reading position instead of jumpi
 });
 test('verified archive has no duplicates, valid categories and descending dates', async () => {
   const {featuredWriting,archiveWriting,originalWriting,subscriptionURL}=await import('../content/writing.mjs');
-  assert.deepEqual(featuredWriting.map(p=>p.id),['chatgpt-question','jev','grok-bot','free-hat']);
-  const all=[...featuredWriting,...archiveWriting];
+  assert.deepEqual(featuredWriting.map(p=>p.id),['chatgpt-question','jev','grok-bot']);
+  const all=archiveWriting;
   assert.equal(new Set(all.map(p=>p.url)).size,all.length);
   assert.equal(new Set(all.map(p=>p.title.toLowerCase().replace(/[^a-z0-9]/g,''))).size,all.length);
   for (const p of originalWriting) assert.equal(all.filter(x=>x.id===p.id).length,1);
@@ -170,6 +170,22 @@ test('verified archive has no duplicates, valid categories and descending dates'
   assert.deepEqual(archiveWriting.map(p=>p.publishedAt),archiveWriting.map(p=>p.publishedAt).sort().reverse());
   for (const p of all) assert.ok((p.category===null && p.topic===null) || (['Marketing & growth','Life'].includes(p.category) && p.topic===null) || (p.category==='Technical explainer' && ['AI','Crypto'].includes(p.topic)));
   assert.equal(subscriptionURL,'https://edatweets.substack.com/subscribe');
+});
+test('all three selected AI posts are also findable in the archive, with Free Hat in the archive only', async () => {
+  const {featuredWriting,archiveWriting,writingFilter}=await import('../content/writing.mjs');
+  const html=fs.readFileSync('writing/index.html','utf8');
+  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
+  assert.equal(new Set(ids).size,ids.length);
+  for (const post of featuredWriting) {
+    assert.equal(writingFilter(post),'ai');
+    assert.equal(archiveWriting.find(item=>item.id===post.id),post);
+    const row=html.match(new RegExp(`<li class="writing-row" id="writing-post-${post.id}"[\\s\\S]*?</li>`))[0];
+    assert.match(row,/data-writing-filter="ai"/);
+    assert.ok(row.includes(`href="${post.url}"`));
+  }
+  assert.equal(featuredWriting.some(item=>item.id==='free-hat'),false);
+  assert.equal(archiveWriting.filter(item=>item.id==='free-hat').length,1);
+  assert.match(html,/<li class="writing-row" id="card-free-hat" data-writing-filter="marketing"/);
 });
 test('featured metadata is compact while preserving complete dates, categories and all post destinations', async () => {
   const {featuredWriting}=await import('../content/writing.mjs');
@@ -192,7 +208,7 @@ test('archive X links share publication metadata before the unchanged full date'
   const {archiveWriting}=await import('../content/writing.mjs');
   const html=fs.readFileSync('writing/index.html','utf8');
   for(const item of archiveWriting.filter(item=>item.links?.length>1)) {
-    const row=html.match(new RegExp(`<li class="writing-row" id="card-${item.id}"[\\s\\S]*?</li>`))[0];
+    const row=html.match(new RegExp(`<li class="writing-row" id="(?:card|writing-post)-${item.id}"[\\s\\S]*?</li>`))[0];
     const meta=row.match(/<p class="writing-row-meta">([\s\S]*?)<\/p>/)[1];
     const [,url]=item.links[1];
     assert.ok(meta.includes(`<span class="writing-publisher">${item.platform}</span>`));

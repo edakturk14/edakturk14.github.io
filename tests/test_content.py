@@ -84,7 +84,7 @@ class ContentTests(unittest.TestCase):
                     element = element.parent
 
     def test_writing_order_and_original_destinations(self):
-        writing = ["chatgpt-question", "jev", "grok-bot", "free-hat"]
+        writing = ["chatgpt-question", "jev", "grok-bot"]
         cards = [e.attributes["id"] for e in self.pages["writing"].elements if e.has_class("card")]
         self.assertEqual(cards, ["card-" + item for item in writing])
         for item in self.items:

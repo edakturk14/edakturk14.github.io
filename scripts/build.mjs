@@ -1,7 +1,7 @@
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {items, workGroups} from '../content/gallery.mjs';
-import {featuredWriting, archiveWriting, subscriptionURL, writingFilter} from '../content/writing.mjs';
+import {featuredWriting, featuredIDs, archiveWriting, subscriptionURL, writingFilter} from '../content/writing.mjs';
 import {origin, pages} from '../content/site.mjs';
 import {loadThumbnails, imageSizes} from './thumbnails.mjs';
 
@@ -51,7 +51,9 @@ function writingPage() {
   const subscribe = () => external(subscriptionURL, 'Subscribe on Substack ↗', 'contact-email writing-subscribe button-primary');
   const filters = [['all','All'], ['ai','AI explainers'], ['crypto','Crypto explainers'], ['marketing','Marketing & growth'], ['life','Life']];
   const rows = archiveWriting.map((item, index) => {
-    return `<li class="writing-row" id="${item.id ? `card-${item.id}` : `writing-post-${index}`}" data-writing-filter="${writingFilter(item)}">${external(item.url, escape(item.title), 'writing-row-title')}<p class="writing-row-meta">${writingMetadata(item, false, true)}</p></li>`;
+    // Preserve original card anchors without duplicating a selected card's ID.
+    const rowID = item.id ? `${featuredIDs.includes(item.id) ? 'writing-post' : 'card'}-${item.id}` : `writing-post-${index}`;
+    return `<li class="writing-row" id="${rowID}" data-writing-filter="${writingFilter(item)}">${external(item.url, escape(item.title), 'writing-row-title')}<p class="writing-row-meta">${writingMetadata(item, false, true)}</p></li>`;
   }).join('\n');
   return `<section id="portfolio" class="writing-page" aria-labelledby="section-title">
     <header class="writing-heading"><div><h1 id="section-title">Writing</h1><p class="writing-platforms">Now: ${external('https://edatweets.substack.com/', 'Substack')} · Previously: ${external('https://paragraph.com/@edatweets', 'Paragraph')} · ${external('https://eda.hashnode.dev/', 'Hashnode')}</p></div><div class="writing-signup">${subscribe()}<p>Get new posts in your inbox.</p></div></header>
@@ -80,7 +82,7 @@ function portfolio(section) {
 for (const page of pages) {
   const content = ['home', 'experience', 'work-with-me'].includes(page.id) ? await read(`content/${page.id}.html`) : portfolio(page.id);
   const navigation = pages.filter(item => item.id !== 'experience').map(item => `      <a class="nav-link" href="${item.path}"${item.id === page.id ? ' aria-current="page"' : ''}><svg class="nav-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span>${item.label}</span></a>`).join('\n');
-  const values = {content, navigation, title:escape(page.title), description:escape(page.description), origin, canonical:`${origin}${page.path}`};
+  const values = {content, navigation, year:new Date().getUTCFullYear(), title:escape(page.title), description:escape(page.description), origin, canonical:`${origin}${page.path}`};
   const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]);
   const directory = new URL(`.${page.path}`, root);
   await mkdir(directory, {recursive:true});

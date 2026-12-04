@@ -9,9 +9,9 @@ import {readFileSync} from 'node:fs';
 // https://eda.hashnode.dev/rss.xml and https://eda.hashnode.dev/archive
 // Personal essays can use Life; other mixed-topic posts may remain uncategorized.
 export const subscriptionURL = 'https://edatweets.substack.com/subscribe';
-export const featuredIDs = ['chatgpt-question', 'jev', 'grok-bot', 'free-hat'];
+export const featuredIDs = ['chatgpt-question', 'jev', 'grok-bot'];
 const cryptoIDs = new Set(['intents-guide', 'hyperlane-guide', 'defi-gho', 'zk-guide']);
-const aiIDs = new Set(['chatgpt-question', 'jev']);
+const aiIDs = new Set(['chatgpt-question', 'jev', 'grok-bot']);
 export const originalWriting = items.filter(item => item.section === 'writing').map(item => ({
   ...item,
   url: item.links[0][1],
@@ -21,7 +21,9 @@ export const originalWriting = items.filter(item => item.section === 'writing').
 }));
 export const featuredWriting = featuredIDs.map(id => originalWriting.find(item => item.id === id));
 export const additionalWriting = JSON.parse(readFileSync(new URL('./writing-posts.json', import.meta.url), 'utf8'));
-export const archiveWriting = [...originalWriting.filter(item => !featuredIDs.includes(item.id)), ...additionalWriting]
+// Selected writing is a spotlight, not a separate collection: every post also
+// belongs in the archive so its topic filters can find it.
+export const archiveWriting = [...originalWriting, ...additionalWriting]
   .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
 export function writingFilter(item) {
