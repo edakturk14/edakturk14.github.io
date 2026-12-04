@@ -38,6 +38,18 @@
       });
     }
     const events = new AbortController();
+    const heroWords = [...(heading?.querySelectorAll('.hero-word') || [])];
+    let heroTimer;
+    const settleHeading = () => {
+      heading?.classList.add('hero-settled');
+      if (heroTimer !== undefined) clearTimeout(heroTimer);
+      heroTimer = undefined;
+    };
+    // Inline blocks are only needed during the entrance. Keeping them afterward
+    // splits Chromium's native Find into single-word search blocks.
+    heading?.addEventListener('animationend', event => {
+      if (event.animationName === 'hero-word-enter' && event.target === heroWords.at(-1)) settleHeading();
+    }, {signal:events.signal});
     const targets = [...document.querySelectorAll(staticServices ? '.services-header' : [
       '.home-intro > .eyebrow', '.home-intro > h1', '.home-intro .bio > p', '.home-links', '.home-history',
       '.home-work-heading', '.home-project', '.home-writing-row',
@@ -48,6 +60,10 @@
     const reveal = (element, instant = false) => {
       if (instant) element.classList.add('reveal-instant');
       element.classList.add('is-revealed');
+      if (element === heading) {
+        if (instant) settleHeading();
+        else if (heroTimer === undefined) heroTimer = setTimeout(settleHeading, 650 + Math.max(0, heroWords.length - 1) * 55);
+      }
       observer.unobserve(element);
     };
     const observer = new IntersectionObserver(entries => {
@@ -83,12 +99,14 @@
       if (target) reveal(target, true);
     }, {signal:events.signal});
     const showAll = () => {
+      settleHeading();
       document.documentElement.classList.remove('motion-ready');
       observer.disconnect();
       entrance?.cancel();
     };
     preference.addEventListener('change', event => {if (event.matches) showAll();}, {signal:events.signal});
     window.addEventListener('pageshow', event => {if (event.persisted) showAll();}, {signal:events.signal});
+    window.addEventListener('beforeprint', showAll, {signal:events.signal});
     return () => {events.abort(); showAll();};
   }
   let cleanup = connectMotion();

@@ -535,12 +535,12 @@ html { scrollbar-gutter:stable; }
 
 /* Content is visible by default. Intersection only starts a finite entrance,
    never unlocks content: skipped/stalled observations cannot hide a section. */
-.hero-word { display:inline-block; }
+.hero-word { display:inline; }
 @media(prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth; }
   .motion-ready .reveal.is-revealed { animation:content-reveal .9s var(--motion-ease) var(--reveal-delay,0ms) backwards; }
   .motion-ready .home-intro > h1.reveal.is-revealed { animation:none; }
-  .motion-ready .home-intro > h1.is-revealed .hero-word { animation:hero-word-enter .6s var(--motion-ease) calc(var(--word-index) * 55ms) backwards; }
+  .motion-ready .home-intro > h1.is-revealed:not(.hero-settled) .hero-word { display:inline-block; animation:hero-word-enter .6s var(--motion-ease) calc(var(--word-index) * 55ms) backwards; }
   .motion-ready .home-intro > h1.reveal-instant .hero-word { animation:none; }
   .motion-ready .home-portrait.reveal.is-revealed { animation-duration:1.15s; }
   .motion-ready .reveal.reveal-instant { animation:none; }
