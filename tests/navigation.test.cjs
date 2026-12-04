@@ -6,7 +6,7 @@ const source = readFileSync(require.resolve('../navigation.js'), 'utf8');
 const origin = 'https://preview.example';
 const routes = ['/', '/experience/', '/work/', '/writing/', '/work-with-me/'];
 
-function setup({automatic = true} = {}) {
+function setup({automatic = true, onPageReady} = {}) {
   const state = {page:'/', requests:[], pending:[], events:[], fallbacks:[], reloads:0, pushes:0, focus:0};
   let address = new URL(origin);
   const location = {
@@ -79,7 +79,10 @@ function setup({automatic = true} = {}) {
       return id === 'main' ? main : targets.get(id) || null;
     },
     addEventListener(type,handler) {documentHandlers.set(type,handler);},
-    dispatchEvent(event) {state.events.push(event.type);}
+    dispatchEvent(event) {
+      state.events.push(event.type);
+      if (event.type === 'site:page-ready') onPageReady?.(window);
+    }
   };
   class DOMParser {
     parseFromString(route) {
@@ -202,6 +205,12 @@ test('modified clicks, downloads, external links, new tabs, skip links, and phot
   ]) assert.equal((await page.click(path,options)).defaultPrevented, false);
   assert.deepEqual(page.state.requests, []);
   assert.equal(page.state.pushes, 0);
+});
+test('history restores scroll after responsive enhancements have changed the page height', async () => {
+  const page = setup({onPageReady(window) {window.scrollY = Math.max(0, window.scrollY - 600);}});
+  await page.click('/writing/');
+  await page.pop('/', {x:0,y:1600});
+  assert.equal(page.window.scrollY, 1600);
 });
 test('Back and Forward restore saved scroll without adding history or reloading cached pages', async () => {
   const page = setup();

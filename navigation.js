@@ -118,12 +118,13 @@
         if (!destination.hash && destination.pathname === url.pathname) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       });
-      const target = placePage(url, position);
       main.removeAttribute('aria-busy');
       if (replaceContent) {
         document.dispatchEvent(new CustomEvent('site:page-ready', {detail:{navigation:true, restoring:fromHistory}}));
         if (announcement) announcement.textContent = document.title;
       }
+      // Enhancements may change page height (for example, the desktop showcase).
+      const target = placePage(url, position);
       // History restores the original control, not the section just left behind.
       focusElement((fromHistory ? restoreFocus(savedFocus) : target) || main);
       rememberPosition();
