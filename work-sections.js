@@ -6,7 +6,8 @@
     const links = [...root.querySelectorAll('[data-work-section]')];
     const select = root.querySelector('[data-work-section-select]');
     const go = root.querySelector('[data-work-section-go]');
-    const sections = links.map(link => document.getElementById(link.getAttribute('href').slice(1)));
+    const hashes = links.map(link => new URL(link.getAttribute('href'), location.href).hash);
+    const sections = hashes.map(hash => document.getElementById(hash.slice(1)));
     if (!nav || !select || !sections.length || sections.some(section => !section)) return () => {};
     const header = document.querySelector('.sidebar');
     const events = new AbortController();
@@ -23,8 +24,8 @@
         if (section.getBoundingClientRect().top <= offset + 17) current = section;
       }
       if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = sections.at(-1);
-      links.forEach(link => {
-        if (link.getAttribute('href') === `#${current.id}`) link.setAttribute('aria-current', 'location');
+      links.forEach((link, index) => {
+        if (hashes[index] === `#${current.id}`) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       });
       select.value = `#${current.id}`;
@@ -44,7 +45,7 @@
     // Use the same real anchor as desktop: the router animates intentional jumps
     // without a second hash correction, and restores history positions instantly.
     function jump() {
-      links.find(link => link.getAttribute('href') === select.value)?.click();
+      links.find((link, index) => hashes[index] === select.value)?.click();
     }
     select.addEventListener('change', jump, options);
     // A native picker does not fire change when its current option is chosen.

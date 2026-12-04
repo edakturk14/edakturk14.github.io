@@ -52,7 +52,7 @@
     }, {signal:events.signal});
     const targets = [...document.querySelectorAll(staticServices ? '.services-header' : [
       '.home-intro > .eyebrow', '.home-intro > h1', '.home-intro .bio > p', '.home-links', '.home-history',
-      '.home-work-heading', '.home-project', '.home-writing-row',
+      '.home-work-heading', '.home-project', '.home-writing-row', '.writing-row',
       '.home-background > .home-section-title', '.home-portrait', '.home-background > .bio', '.home-contact',
       '.experience-intro', '.experience-role', '.education-section',
       '.gallery-heading:not(.sr-only)', '.writing-heading', '.work-heading', '.work-group-title', '.card'
@@ -62,7 +62,7 @@
       element.classList.add('is-revealed');
       if (element === heading) {
         if (instant) settleHeading();
-        else if (heroTimer === undefined) heroTimer = setTimeout(settleHeading, 650 + Math.max(0, heroWords.length - 1) * 55);
+        else if (heroTimer === undefined) heroTimer = setTimeout(settleHeading, 850 + Math.max(0, heroWords.length - 1) * 80);
       }
       observer.unobserve(element);
     };
@@ -70,16 +70,22 @@
       const visible = entries.filter(entry => entry.isIntersecting)
         .sort((a,b) => targets.indexOf(a.target) - targets.indexOf(b.target));
       const projects = visible.filter(entry => entry.target.matches('.home-project, .work-page .card'));
+      const writing = visible.filter(entry => entry.target.matches('.home-writing-row, .writing-row'));
       visible.forEach((entry, index) => {
         const projectIndex = projects.indexOf(entry);
-        // Sequence cards together, not behind an unrelated section heading.
-        // A card entering alone on mobile doesn't wait for offscreen siblings.
-        const delay = projectIndex >= 0 ? (projectIndex % 3) * 220
-          : entry.target.matches('.home-portrait') ? 300 : Math.min(index, 3) * 100;
+        const writingIndex = writing.indexOf(entry);
+        // Home's three cards keep their order even if observer callbacks split
+        // the grid across frames. Mobile cards still wait until scrolled into view.
+        const homeIndex = entry.target.matches('.home-project')
+          ? targets.filter(target => target.matches('.home-project')).indexOf(entry.target) : -1;
+        const delay = homeIndex >= 0 ? homeIndex * 400
+          : projectIndex >= 0 ? (projectIndex % 3) * 400
+          : writingIndex >= 0 ? 200 + Math.min(writingIndex, 3) * 180
+          : entry.target.matches('.home-portrait') ? 650 : Math.min(index, 3) * 120;
         entry.target.style.setProperty('--reveal-delay', `${delay}ms`);
         reveal(entry.target);
       });
-    }, {threshold:.01, rootMargin:'0px 0px 32px 0px'});
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
     const fragment = document.querySelector(':target');
     targets.forEach(element => {
       element.classList.add('reveal');

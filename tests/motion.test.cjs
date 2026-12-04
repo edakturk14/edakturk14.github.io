@@ -48,7 +48,7 @@ test('scroll reveals stagger individual projects and writing rows; keyboard focu
   assert.ok(!p.targets[0].classes.has('is-revealed'));
   observer.callback(p.targets.slice(0,2).map(target => ({target,isIntersecting:true})));
   assert.equal(p.targets[0].style['--reveal-delay'],'0ms');
-  assert.equal(p.targets[1].style['--reveal-delay'],'100ms');
+  assert.equal(p.targets[1].style['--reveal-delay'],'120ms');
   assert.equal(observer.observed.size,1);
   p.handlers.focusin({target:{closest:() => p.targets[2]}});
   assert.ok(p.targets[2].classes.has('reveal-instant'));
@@ -66,21 +66,21 @@ test('fragment and history restoration are immediate, and navigation disconnects
   assert.equal(p.entrances,0);
 });
 
-test('projects sequence in DOM order independently of headings; a lone card does not wait', () => {
+test('homepage projects preserve their sequence even across separate observer callbacks', () => {
   const p = page();
   p.targets.forEach(target => {target.selector = '.home-project';});
   const observer = p.observers[0];
   observer.callback([...p.targets].reverse().map(target => ({target,isIntersecting:true})));
-  assert.deepEqual(p.targets.map(target => target.style['--reveal-delay']), ['0ms','220ms','440ms']);
+  assert.deepEqual(p.targets.map(target => target.style['--reveal-delay']), ['0ms','400ms','800ms']);
   observer.callback([{target:p.targets[2],isIntersecting:true}]);
-  assert.equal(p.targets[2].style['--reveal-delay'],'0ms');
+  assert.equal(p.targets[2].style['--reveal-delay'],'800ms');
 });
 
 test('the portrait follows the text while keyboard focus bypasses its delay', () => {
   const p = page();
   p.targets[0].selector = '.home-portrait';
   p.observers[0].callback([{target:p.targets[0],isIntersecting:true}]);
-  assert.equal(p.targets[0].style['--reveal-delay'],'300ms');
+  assert.equal(p.targets[0].style['--reveal-delay'],'650ms');
   p.handlers.focusin({target:{closest:() => p.targets[0]}});
   assert.ok(p.targets[0].classes.has('reveal-instant'));
 });

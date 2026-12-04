@@ -93,7 +93,7 @@ if (typeof document !== 'undefined') {
     const restoring = event?.detail?.restoring === true;
     const restoredPosition = restoring ? window.history.state?.edaScroll : null;
     const saved = restoring ? window.history.state?.writing : null;
-    const batchSize = 6;
+    const batchSize = 9;
     let active = saved?.active || 'all';
     let limit = saved?.limit || batchSize;
     const matches = item => active === 'all' || item.dataset.writingFilter === active;

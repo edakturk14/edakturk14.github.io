@@ -37,10 +37,10 @@ function writingPage() {
   return {root,featured,archive,filters,elements,handlers,windowHandlers,location,window,history,carousel,setRoot:next=>{currentRoot=next;}};
 }
 
-test('Writing starts with All, three selected cards and six archive rows', () => {
+test('Writing starts with All, three selected cards and nine archive rows', () => {
   const p=writingPage();
   assert.equal(p.featured.filter(n=>!n.hidden).length,3);
-  assert.equal(p.archive.filter(n=>!n.hidden).length,6);
+  assert.equal(p.archive.filter(n=>!n.hidden).length,9);
   assert.equal(p.filters[0].attributes['aria-pressed'],'true');
   assert.equal(p.elements['.writing-show-more'].hidden,false);
 });
@@ -49,12 +49,9 @@ test('filters affect the full archive before pagination, never the three selecte
   p.filters[2].click();
   assert.equal(p.elements['#selected-writing'].hidden,false);
   assert.equal(p.featured.filter(n=>!n.hidden).length,3);
-  assert.equal(p.archive.filter(n=>!n.hidden).length,6);
+  assert.equal(p.archive.filter(n=>!n.hidden).length,9);
   assert.equal(p.archive[15].hidden,false); // beyond All's initial batch
   assert.equal(p.archive[0].hidden,true);
-  p.elements['.writing-show-more'].click();
-  assert.equal(p.archive.filter(n=>!n.hidden).length,12);
-  assert.equal(p.elements['.writing-show-more'].hidden,false);
   p.elements['.writing-show-more'].click();
   assert.equal(p.archive.filter(n=>!n.hidden).length,15);
   assert.equal(p.elements['.writing-show-more'].hidden,true);
@@ -65,11 +62,11 @@ test('filters affect the full archive before pagination, never the three selecte
   p.elements['.writing-reset'].click();
   assert.equal(p.elements['.writing-empty'].hidden,true);
   assert.equal(p.filters[0].focused,true);
-  assert.equal(p.archive.filter(n=>!n.hidden).length,6);
+  assert.equal(p.archive.filter(n=>!n.hidden).length,9);
   p.filters[3].click();
   assert.equal(p.featured.filter(n=>!n.hidden).length,3);
   p.filters[0].click();
-  assert.equal(p.archive.filter(n=>!n.hidden).length,6);
+  assert.equal(p.archive.filter(n=>!n.hidden).length,9);
   assert.equal(p.elements['#selected-writing'].hidden,false);
 });
 test('the header platform links and selected carousel precede archive-only filters', () => {
@@ -141,15 +138,12 @@ test('Show more focuses and scrolls to the first new row for All first/final and
     assert.equal(p.archive[index].scrollOptions.block,'start');
     assert.equal(p.archive[index].scrollOptions.behavior,'instant');
   }
-  reveal(6);
-  reveal(12);
+  reveal(9);
   reveal(18);
-  reveal(24);
+  reveal(27);
   assert.equal(p.elements['.writing-show-more'].hidden,true);
   p.filters[2].click();
-  reveal(21);
-  assert.equal(p.elements['.writing-show-more'].hidden,false);
-  reveal(27);
+  reveal(24);
   assert.equal(p.elements['.writing-show-more'].hidden,true);
 });
 test('Back restores expanded archive state and reading position instead of jumping to the old hash', () => {

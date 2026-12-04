@@ -4,6 +4,18 @@ const {readFileSync} = require('node:fs');
 const {runInNewContext} = require('node:vm');
 const source = readFileSync('work-sections.js', 'utf8');
 
+test('generated Projects jumps explicitly retain the work route even from a Home URL', () => {
+  const html = readFileSync('work/index.html', 'utf8');
+  const jumps = [...html.matchAll(/<a href="([^"]+)" data-work-section/g)];
+  assert.equal(jumps.length, 3);
+  for (const [, href] of jumps) {
+    const url = new URL(href, 'https://example.com/?v=older-home');
+    assert.equal(url.pathname, '/work/');
+    assert.match(url.hash, /^#work-(community|videos|talks)$/);
+    assert.ok(html.includes(`id="${url.hash.slice(1)}"`));
+  }
+});
+
 function page({hash = '', padding = ''} = {}) {
   const eventTarget = () => {
     const handlers = new Map();
@@ -22,7 +34,7 @@ function page({hash = '', padding = ''} = {}) {
   const frames = new Map(); let serial = 0;
   const raf = fn => {frames.set(++serial,fn);return serial;};
   const flush = () => {const pending=[...frames.values()];frames.clear();pending.forEach(fn=>fn());};
-  const location = {hash};
+  const location = {hash, href:`https://example.com/work/${hash}`};
   const pageStyle = style();
   if (padding) pageStyle.setProperty('scroll-padding-top', padding);
   const documentElement = {style:pageStyle,scrollHeight:4000};
@@ -34,9 +46,9 @@ function page({hash = '', padding = ''} = {}) {
       sections.forEach(section=>{section.top-=delta;});window.scrollY+=delta;
     }}));
   const links = sections.map(section => {
-    const attributes = {href:`#${section.id}`};
+    const attributes = {href:`/work/#${section.id}`};
     return {getAttribute:k=>attributes[k],setAttribute:(k,v)=>{attributes[k]=v;},removeAttribute:k=>{delete attributes[k];},
-      click() {this.clicked=(this.clicked||0)+1;location.hash=attributes.href;section.scrollIntoView({block:'start',behavior:'instant'});}};
+      click() {this.clicked=(this.clicked||0)+1;location.hash=new URL(attributes.href,location.href).hash;section.scrollIntoView({block:'start',behavior:'instant'});}};
   });
   const select = Object.assign(eventTarget(),{value:''});
   const go = eventTarget();
@@ -48,7 +60,7 @@ function page({hash = '', padding = ''} = {}) {
     getElementById:id=>sections.find(section=>section.id===id)});
   const observers=[];
   class ResizeObserver {constructor(fn) {this.fn=fn;this.targets=[];observers.push(this);}observe(target) {this.targets.push(target);}disconnect() {this.disconnected=true;}}
-  runInNewContext(source,{window,document,location,AbortController,ResizeObserver,requestAnimationFrame:raf,cancelAnimationFrame:id=>frames.delete(id)});
+  runInNewContext(source,{window,document,location,URL,AbortController,ResizeObserver,requestAnimationFrame:raf,cancelAnimationFrame:id=>frames.delete(id)});
   return {document,window,sections,links,select,go,header,nav,root,pageStyle,observers,frames,flush,setRoot:value=>{currentRoot=value;}};
 }
 

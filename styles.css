@@ -538,18 +538,18 @@ html { scrollbar-gutter:stable; }
 .hero-word { display:inline; }
 @media(prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth; }
-  .motion-ready .reveal.is-revealed { animation:content-reveal .9s var(--motion-ease) var(--reveal-delay,0ms) backwards; }
+  .motion-ready .reveal.is-revealed { animation:content-reveal 1.05s var(--motion-ease) var(--reveal-delay,0ms) backwards; }
   .motion-ready .home-intro > h1.reveal.is-revealed { animation:none; }
-  .motion-ready .home-intro > h1.is-revealed:not(.hero-settled) .hero-word { display:inline-block; animation:hero-word-enter .6s var(--motion-ease) calc(var(--word-index) * 55ms) backwards; }
+  .motion-ready .home-intro > h1.is-revealed:not(.hero-settled) .hero-word { display:inline-block; animation:hero-word-enter .75s var(--motion-ease) calc(var(--word-index) * 80ms) backwards; }
   .motion-ready .home-intro > h1.reveal-instant .hero-word { animation:none; }
-  .motion-ready .home-portrait.reveal.is-revealed { animation-duration:1.15s; }
+  .motion-ready .home-portrait.reveal.is-revealed { animation-duration:1.4s; }
   .motion-ready .reveal.reveal-instant { animation:none; }
   @keyframes hero-word-enter {
-    from { opacity:0; transform:translateY(.7em); }
+    from { opacity:0; transform:translateY(.85em); }
     to { opacity:1; transform:none; }
   }
   @keyframes content-reveal {
-    from { opacity:0; transform:translateY(36px); }
+    from { opacity:0; transform:translateY(52px); }
     to { opacity:1; transform:none; }
   }
   .photo-viewer[open]::backdrop { animation:viewer-backdrop .3s ease both; }
