@@ -15,7 +15,7 @@ function writingPage() {
   });
   const featured = ['ai','ai','marketing','marketing'].map((f,i) => node(f,`selected-${i}`));
   const archive = Array.from({length:30}, (_,i) => node(i < 15 ? 'all' : 'crypto', `archive-${i}`));
-  const filters = ['all','ai','crypto','marketing'].map(f => Object.assign(node(),{dataset:{filter:f}}));
+  const filters = ['all','ai','crypto','marketing','life'].map(f => Object.assign(node(),{dataset:{filter:f}}));
   const elements = Object.fromEntries(['#selected-writing','#more-writing','.writing-show-more','#writing-results','.writing-filters','.writing-empty','.writing-reset'].map(k => [k,node()]));
   const carousel=Object.assign(node(),{scrollLeft:0,scrollWidth:1336,clientWidth:996,querySelectorAll:()=>featured});
   carousel.scrollTo=({left})=>{carousel.scrollLeft=left;carousel.scroll();};
@@ -83,6 +83,21 @@ test('the header platform links and selected carousel precede archive-only filte
   assert.ok(html.includes('aria-roledescription="carousel"'));
   assert.ok(html.includes('aria-label="Previous selected post"'));
   assert.ok(html.includes('aria-label="Next selected post"'));
+});
+test('Life finds personal essays beyond the initial page without changing selected writing', async () => {
+  const {archiveWriting,writingFilter}=await import('../content/writing.mjs');
+  const life=archiveWriting.filter(item=>writingFilter(item)==='life');
+  assert.deepEqual(life.map(item=>item.title),['Notes from the future (San Francisco)','A note to my future self on my 30th birthday']);
+  assert.equal(writingFilter(archiveWriting.find(item=>item.url==='https://edatweets.substack.com/p/what-happened-online-september')),'marketing');
+  assert.match(fs.readFileSync('writing/index.html','utf8'),/data-filter="life"[^>]*>Life<\/button>/);
+  const p=writingPage();
+  p.archive[0].dataset.writingFilter='life';p.archive[20].dataset.writingFilter='life';
+  p.carousel.scrollLeft=340;
+  p.filters.find(button=>button.dataset.filter==='life').click();
+  assert.deepEqual(p.archive.filter(item=>!item.hidden).map(item=>item.id),['archive-0','archive-20']);
+  assert.equal(p.elements['.writing-show-more'].hidden,true);
+  assert.equal(p.carousel.scrollLeft,340);
+  assert.ok(p.featured.every(item=>!item.hidden));
 });
 test('every archive filter leaves the carousel position, order and all four posts unchanged', () => {
   const p=writingPage();
@@ -153,7 +168,7 @@ test('verified archive has no duplicates, valid categories and descending dates'
   for (const p of originalWriting) assert.equal(all.filter(x=>x.id===p.id).length,1);
   assert.ok(archiveWriting.length>12);
   assert.deepEqual(archiveWriting.map(p=>p.publishedAt),archiveWriting.map(p=>p.publishedAt).sort().reverse());
-  for (const p of all) assert.ok((p.category===null && p.topic===null) || (p.category==='Marketing & growth' && p.topic===null) || (p.category==='Technical explainer' && ['AI','Crypto'].includes(p.topic)));
+  for (const p of all) assert.ok((p.category===null && p.topic===null) || (['Marketing & growth','Life'].includes(p.category) && p.topic===null) || (p.category==='Technical explainer' && ['AI','Crypto'].includes(p.topic)));
   assert.equal(subscriptionURL,'https://edatweets.substack.com/subscribe');
 });
 test('featured metadata is compact while preserving complete dates, categories and all post destinations', async () => {

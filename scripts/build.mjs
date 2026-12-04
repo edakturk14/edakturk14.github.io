@@ -49,7 +49,7 @@ function writingMetadata(item, featured = false, archive = false) {
 
 function writingPage() {
   const subscribe = () => external(subscriptionURL, 'Subscribe on Substack ↗', 'contact-email writing-subscribe button-primary');
-  const filters = [['all','All'], ['ai','AI explainers'], ['crypto','Crypto explainers'], ['marketing','Marketing & growth']];
+  const filters = [['all','All'], ['ai','AI explainers'], ['crypto','Crypto explainers'], ['marketing','Marketing & growth'], ['life','Life']];
   const rows = archiveWriting.map((item, index) => {
     return `<li class="writing-row" id="${item.id ? `card-${item.id}` : `writing-post-${index}`}" data-writing-filter="${writingFilter(item)}">${external(item.url, escape(item.title), 'writing-row-title')}<p class="writing-row-meta">${writingMetadata(item, false, true)}</p></li>`;
   }).join('\n');

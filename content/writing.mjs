@@ -7,7 +7,7 @@ import {readFileSync} from 'node:fs';
 // https://edatweets.substack.com/feed (and the linked publication archive)
 // https://paragraph.com/api/blogs/rss/%40edatweets
 // https://eda.hashnode.dev/rss.xml and https://eda.hashnode.dev/archive
-// Personal essays and mixed-topic roundups deliberately have no category.
+// Personal essays can use Life; other mixed-topic posts may remain uncategorized.
 export const subscriptionURL = 'https://edatweets.substack.com/subscribe';
 export const featuredIDs = ['chatgpt-question', 'jev', 'grok-bot', 'free-hat'];
 const cryptoIDs = new Set(['intents-guide', 'hyperlane-guide', 'defi-gho', 'zk-guide']);
@@ -25,6 +25,7 @@ export const archiveWriting = [...originalWriting.filter(item => !featuredIDs.in
   .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
 export function writingFilter(item) {
+  if (item.category === 'Life') return 'life';
   if (item.category === 'Marketing & growth') return 'marketing';
   if (item.category === 'Technical explainer') return item.topic === 'AI' ? 'ai' : 'crypto';
   return 'all';
