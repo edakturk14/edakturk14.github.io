@@ -31,14 +31,15 @@ function card(item, index) {
   return `<article class="card" id="card-${item.id}"${item.category ? ` data-writing-filter="${writingFilter(item)}"` : ''}><div class="card-inner">${main}${item.description ? `<p class="card-description">${escape(item.description)}</p>` : ''}<div class="card-links">${links}</div></div></article>`;
 }
 
-function writingMetadata(item, featured = false) {
+function writingMetadata(item, featured = false, archive = false) {
   const category = item.category ? `<span>${escape(item.category)}</span>${item.topic ? ` <span class="writing-topic">${escape(item.topic)}</span>` : ''} <span aria-hidden="true">·</span> ` : '';
   const date = new Date(`${item.publishedAt}T12:00:00Z`).toLocaleDateString('en-US', {month:'short', ...(!featured ? {day:'numeric'} : {}), year:'numeric', timeZone:'UTC'});
   const publication = [
-    ...(!featured || item.platform !== 'Substack' ? [external(item.url, escape(item.platform), 'writing-platform-link')] : []),
+    ...(!featured || item.platform !== 'Substack' ? [archive ? `<span class="writing-publisher">${escape(item.platform)}</span>` : external(item.url, escape(item.platform), 'writing-platform-link')] : []),
     ...(item.links || []).slice(1).map(([label, url]) => external(url, `${escape(label)} ↗`, 'writing-cross-post')),
-    `<time datetime="${item.publishedAt}">${date}</time>`,
+    ...(!archive ? [`<time datetime="${item.publishedAt}">${date}</time>`] : []),
   ].join(' <span aria-hidden="true">·</span> ');
+  if (archive) return `<span class="writing-row-details">${category}<span class="writing-publication">${publication}</span></span><span class="writing-row-date"><span class="writing-date-divider" aria-hidden="true">·</span><time datetime="${item.publishedAt}">${date}</time></span>`;
   return `${category}<span class="writing-publication">${publication}</span>`;
 }
 
@@ -46,7 +47,7 @@ function writingPage() {
   const subscribe = () => external(subscriptionURL, 'Subscribe on Substack ↗', 'contact-email writing-subscribe');
   const filters = [['all','All'], ['ai','AI explainers'], ['crypto','Crypto explainers'], ['marketing','Marketing & growth']];
   const rows = archiveWriting.map((item, index) => {
-    return `<li class="writing-row" id="${item.id ? `card-${item.id}` : `writing-post-${index}`}" data-writing-filter="${writingFilter(item)}">${external(item.url, escape(item.title), 'writing-row-title')}<p class="writing-row-meta">${writingMetadata(item)}</p></li>`;
+    return `<li class="writing-row" id="${item.id ? `card-${item.id}` : `writing-post-${index}`}" data-writing-filter="${writingFilter(item)}">${external(item.url, escape(item.title), 'writing-row-title')}<p class="writing-row-meta">${writingMetadata(item, false, true)}</p></li>`;
   }).join('\n');
   return `<section id="portfolio" class="writing-page" aria-labelledby="section-title">
     <header class="writing-heading"><div><h1 id="section-title">Writing</h1><p class="writing-platforms">Now: ${external('https://edatweets.substack.com/', 'Substack')} · Previously: ${external('https://paragraph.com/@edatweets', 'Paragraph')} · ${external('https://eda.hashnode.dev/', 'Hashnode')}</p></div><div class="writing-signup">${subscribe()}<p>Get new posts in your inbox.</p></div></header>

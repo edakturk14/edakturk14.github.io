@@ -180,11 +180,34 @@ test('archive X links share publication metadata before the unchanged full date'
     const row=html.match(new RegExp(`<li class="writing-row" id="card-${item.id}"[\\s\\S]*?</li>`))[0];
     const meta=row.match(/<p class="writing-row-meta">([\s\S]*?)<\/p>/)[1];
     const [,url]=item.links[1];
-    assert.ok(meta.indexOf(`>${item.platform}</a>`)<meta.indexOf(`href="${url}"`));
+    assert.ok(meta.includes(`<span class="writing-publisher">${item.platform}</span>`));
+    assert.ok(meta.indexOf(`>${item.platform}</span>`)<meta.indexOf(`href="${url}"`));
     assert.ok(meta.indexOf(`href="${url}"`)<meta.indexOf('<time'));
     const fullDate=new Date(`${item.publishedAt}T12:00:00Z`).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
     assert.ok(meta.includes(`<time datetime="${item.publishedAt}">${fullDate}</time>`));
     assert.equal(row.split(`href="${url}"`).length-1,1);
     assert.equal(row.includes('writing-row-links'),false);
   }
+});
+test('archive titles retain every post destination and order while publishers are plain metadata', async () => {
+  const {archiveWriting,writingFilter}=await import('../content/writing.mjs');
+  const html=fs.readFileSync('writing/index.html','utf8');
+  const rows=[...html.matchAll(/<li class="writing-row"[^>]*>[\s\S]*?<\/li>/g)].map(match=>match[0]);
+  const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  assert.equal(rows.length,archiveWriting.length);
+  archiveWriting.forEach((item,index)=>{
+    const row=rows[index];
+    const meta=row.match(/<p class="writing-row-meta">([\s\S]*?)<\/p>/)[1];
+    assert.ok(row.includes(`class="writing-row-title" href="${escape(item.url)}"`));
+    assert.ok(row.includes(`>${escape(item.title)}</a>`));
+    assert.ok(row.includes(`data-writing-filter="${writingFilter(item)}"`));
+    assert.ok(meta.includes(`<span class="writing-publisher">${escape(item.platform)}</span>`));
+    assert.equal(meta.includes('writing-platform-link'),false);
+    assert.ok(meta.includes('class="writing-row-date"'));
+    const fullDate=new Date(`${item.publishedAt}T12:00:00Z`).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+    assert.ok(meta.includes(`<time datetime="${item.publishedAt}">${fullDate}</time>`));
+    if(item.category)assert.ok(meta.includes(escape(item.category)));
+    if(item.topic)assert.ok(meta.includes(`class="writing-topic">${item.topic}</span>`));
+    for(const [,url] of (item.links||[]).slice(1))assert.ok(meta.includes(`href="${escape(url)}"`));
+  });
 });
