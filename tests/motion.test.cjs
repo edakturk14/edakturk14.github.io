@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const vm = require('node:vm');
 
-function page({reduced = false, fragment = false, services = false, scrolled = true} = {}) {
+function page({reduced = false, fragment = false, services = false, scrolled = true, tops = [1000,1000,1000]} = {}) {
   const element = () => {
     const classes = new Set();
     return {classes, classList:{add:className => classes.add(className), remove:className => classes.delete(className),
@@ -13,6 +13,7 @@ function page({reduced = false, fragment = false, services = false, scrolled = t
       getBoundingClientRect:() => ({top:1000,bottom:1300})};
   };
   const targets = [element(),element(),element()];
+  targets.forEach((target,index) => {target.getBoundingClientRect = () => ({top:tops[index],bottom:tops[index]+300});});
   if (services) targets.forEach(target => {target.selector = '.service-card';});
   const root = element();
   const handlers = {};
@@ -51,7 +52,7 @@ test('scroll reveals stagger individual projects and writing rows; keyboard focu
   assert.ok(!p.targets[0].classes.has('is-revealed'));
   observer.callback(p.targets.slice(0,2).map(target => ({target,isIntersecting:true})));
   assert.equal(p.targets[0].style['--reveal-delay'],'0ms');
-  assert.equal(p.targets[1].style['--reveal-delay'],'120ms');
+  assert.equal(p.targets[1].style['--reveal-delay'],'0ms');
   assert.equal(observer.observed.size,1);
   p.handlers.focusin({target:{closest:() => p.targets[2]}});
   assert.ok(p.targets[2].classes.has('reveal-instant'));
@@ -88,12 +89,19 @@ test('the portrait follows the text while keyboard focus bypasses its delay', ()
   assert.ok(p.targets[0].classes.has('reveal-instant'));
 });
 
-test('service cards enter one by one without a whole-page fade or changing their hover interaction', () => {
-  const p = page({services:true});
-  assert.equal(p.observers[0].observed.size,3);
-  p.observers[0].callback(p.targets.map(target => ({target,isIntersecting:true})));
-  assert.deepEqual(p.targets.map(target => target.style['--reveal-delay']), ['0ms','200ms','400ms']);
+test('opening service cards enter by visual row without a whole-page fade or changing their hover interaction', () => {
+  const p = page({services:true,tops:[300,300,600]});
+  assert.equal(p.observers[0].observed.size,0);
+  assert.deepEqual(p.targets.map(target => target.style['--reveal-delay']), ['0ms','0ms','180ms']);
   assert.equal(p.entrances,0);
+});
+
+test('subpage scroll rows do not accumulate stagger delays or change an earlier row start', () => {
+  const p = page({tops:[900,1000,1100]});
+  p.targets.forEach(target => {target.selector = '.writing-row';});
+  p.observers[0].callback(p.targets.slice(0,2).map(target => ({target,isIntersecting:true})));
+  p.observers[0].callback(p.targets.map(target => ({target,isIntersecting:true})));
+  assert.deepEqual(p.targets.map(target => target.style['--reveal-delay']), ['0ms','0ms','0ms']);
 });
 
 test('a late observer or fast scroll never fades out content that is already visible', () => {

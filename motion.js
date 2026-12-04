@@ -54,9 +54,11 @@
       '.work-page .card', '.writing-page .card', '.writing-row:not([hidden])', '.service-card'
     ].join(','))];
     if (!targets.length) return () => events.abort();
+    const revealed = new Set();
     const reveal = (element, instant = false) => {
       if (instant) element.classList.add('reveal-instant');
       element.classList.add('is-revealed');
+      revealed.add(element);
       if (element === heading) {
         if (instant) settleHeading();
         else if (heroTimer === undefined) heroTimer = setTimeout(settleHeading, 850 + Math.max(0, heroWords.length - 1) * 80);
@@ -66,12 +68,15 @@
     let scrolling = window.scrollY > 0;
     const pending = new Set();
     const enter = (entries, opening = false) => {
-      const visible = entries.filter(entry => entry.isIntersecting)
+      const visible = entries.filter(entry => entry.isIntersecting && !revealed.has(entry.target))
         .sort((a,b) => targets.indexOf(a.target) - targets.indexOf(b.target));
-      const projects = visible.filter(entry => entry.target.matches('.home-project, .work-page .card, .writing-page .card'));
-      const writing = visible.filter(entry => entry.target.matches('.home-writing-row, .writing-row'));
-      const services = visible.filter(entry => entry.target.matches('.service-card'));
-      visible.forEach((entry, index) => {
+      const writing = visible.filter(entry => entry.target.matches('.home-writing-row'));
+      // Cards in a visual row share one start time, regardless of responsive
+      // column count. Subsequent scroll rows enter immediately, without a
+      // per-card delay that could let a later Writing row overtake an earlier one.
+      const rows = opening ? visible.map(entry => entry.target.getBoundingClientRect().top)
+        .sort((a,b) => a-b).filter((top,index,all) => !index || top-all[index-1] > 2) : [];
+      visible.forEach(entry => {
         // A visual just below the opening fold waits for the reader's first
         // scroll, rather than finishing its entrance while they read the hero.
         if (!scrolling && !opening) {pending.add(entry.target); return;}
@@ -79,18 +84,15 @@
         // A late observer or a fast scroll must never fade out something the
         // reader can already see. Start entrances only just below the viewport.
         if (!opening && rect.top < window.innerHeight) return reveal(entry.target, true);
-        const projectIndex = projects.indexOf(entry);
         const writingIndex = writing.indexOf(entry);
-        const serviceIndex = services.indexOf(entry);
         // Home's three cards keep their order even if observer callbacks split
         // the grid across frames. Mobile cards still wait until scrolled into view.
         const homeIndex = entry.target.matches('.home-project')
           ? targets.filter(target => target.matches('.home-project')).indexOf(entry.target) : -1;
         const delay = homeIndex >= 0 ? homeIndex * 400
-          : projectIndex >= 0 ? (projectIndex % 3) * 400
           : writingIndex >= 0 ? 200 + Math.min(writingIndex, 3) * 180
-          : serviceIndex >= 0 ? serviceIndex * 200
-          : entry.target.matches('.home-portrait') ? 650 : Math.min(index, 3) * 120;
+          : entry.target.matches('.home-portrait') ? 650
+          : opening ? Math.max(0, rows.findIndex(top => Math.abs(top-rect.top) <= 2)) * 180 : 0;
         entry.target.style.setProperty('--reveal-delay', `${delay}ms`);
         reveal(entry.target);
       });
