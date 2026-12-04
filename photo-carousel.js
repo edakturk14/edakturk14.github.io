@@ -141,7 +141,13 @@
     // Pause touch/pen reading until a tap outside, independently of Space's persistent pause.
     listen(document, 'pointerdown', event => {
       if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
-      touched = carousel.contains(event.target);
+      if (!carousel.contains(event.target)) return;
+      touched = true;
+      update();
+    });
+    listen(document, 'click', event => {
+      if (!touched || carousel.contains(event.target)) return;
+      touched = false;
       update();
     });
     listen(carousel, 'focusin', () => {
