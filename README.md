@@ -69,7 +69,7 @@ Events is removed from navigation and the sitemap. The old `/events/` URL redire
 
 ## Site icon
 
-`favicon.svg` is the source for the slate-blue (#ABC1CB) serif E on a softly rounded charcoal (#1D1D1B) square, matching the default dark theme. The matching 16/32/48/64px ICO and 180px charcoal-backed Apple touch icon are committed assets. Icon URLs in `content/layout.html` are versioned to refresh browser caches.
+The site icon uses Eda’s supplied lowercase **e**, extracted from her reference image in ivory (#EAE7DF) on black (#000000). `favicon.svg` embeds that raster letter without substituting a font. Matching 16/32/48/64px ICO and 180px Apple touch icons are committed assets. The build fingerprints icon URLs in `content/layout.html` to refresh browser caches.
 
 ## About photos
 

@@ -12,7 +12,7 @@ const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;',
 let template = await read('content/layout.html');
 // Content-based URLs keep repeat visitors on the current CSS/runtime without
 // relying on manual version bumps or a particular host's cache headers.
-for (const [, asset] of template.matchAll(/(?:src|href)="(\/[^"?#]+\.(?:css|js|png))"/g)) {
+for (const [, asset] of template.matchAll(/(?:src|href)="(\/[^"?#]+\.(?:css|js|png|svg|ico))"/g)) {
   const version = createHash('sha256').update(await readFile(new URL(asset.slice(1), root))).digest('hex').slice(0, 12);
   template = template.replaceAll(`"${asset}"`, `"${asset}?v=${version}"`);
 }

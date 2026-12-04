@@ -88,3 +88,8 @@ Assets are served locally; page visitors do not request these third-party favico
 - `assets/logos/buidlguidl.svg`: unmodified [BuidlGuidl wordmark](https://buidlguidl.com/logo.svg), used in the official [BuidlGuidl homepage](https://buidlguidl.com/) header. The homepage’s static “Previously at” row represents Eda’s work history, not client relationships. Dark mode uses a CSS monochrome treatment for the wordmark’s readability.
 
 - `assets/logos/koc.svg`: complete red spiral component from the university’s vector logo, [archived on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ko%C3%A7_University_logo.svg), with padded bounds. Replaces the cropped favicon. Original vector paths and colors are preserved.
+
+## Personal brand
+
+- `assets/logos/eda-akturk-wordmark.png` and `eda-akturk-wordmark-ivory.png`: Eda’s supplied lowercase wordmark, with its white screenshot background removed and the exact letterforms retained in the site’s charcoal/ivory colors.
+- `favicon.svg`, `favicon.ico` and `apple-touch-icon.png`: the lowercase **e** extracted from Eda’s separately supplied **ea** reference, recolored ivory on the requested black background. The SVG embeds the extracted raster glyph; the ICO includes 16/32/48/64px sizes.
