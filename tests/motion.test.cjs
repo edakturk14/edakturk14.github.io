@@ -1,0 +1,91 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {readFileSync} = require('node:fs');
+const vm = require('node:vm');
+
+function page({reduced = false, fragment = false} = {}) {
+  const element = () => {
+    const classes = new Set();
+    return {classes, classList:{add:className => classes.add(className), remove:className => classes.delete(className),
+      toggle:className => classes.has(className) ? classes.delete(className) : classes.add(className)},
+      style:{setProperty(name,value) {this[name] = value;}}, contains(node) {return this === node;},
+      getBoundingClientRect:() => ({top:1000,bottom:1300})};
+  };
+  const targets = [element(),element(),element()];
+  const root = element();
+  const handlers = {};
+  const observers = [];
+  const preference = {matches:reduced, addEventListener(type,handler) {this[type] = handler;}};
+  let selected;
+  let entrances = 0;
+  const main = {animate() {entrances++; return {cancel() {}};}};
+  const document = {documentElement:root, querySelector(selector) {
+    if (selector === '#main') return main;
+    if (selector === ':target' && fragment) return targets[0];
+    return null;
+  }, querySelectorAll(selector) {selected = selector; return targets;},
+  addEventListener(type,handler) {handlers[type] = handler;}};
+  class IntersectionObserver {
+    constructor(callback,options) {Object.assign(this,{callback,options,observed:new Set()}); observers.push(this);}
+    observe(node) {this.observed.add(node);}
+    unobserve(node) {this.observed.delete(node);}
+    disconnect() {this.observed.clear(); this.disconnected = true;}
+  }
+  const window = {matchMedia:() => preference, IntersectionObserver, innerHeight:800, addEventListener() {}};
+  vm.runInNewContext(readFileSync('motion.js','utf8'), {window,document,IntersectionObserver,AbortController});
+  return {targets,root,handlers,observers,preference,get selected() {return selected;},get entrances() {return entrances;}};
+}
+
+test('scroll reveals stagger individual projects and writing rows; keyboard focus never waits for animation', () => {
+  const p = page();
+  assert.ok(p.selected.split(',').includes('.home-project'));
+  assert.ok(p.selected.split(',').includes('.home-writing-row'));
+  assert.ok(!p.selected.split(',').includes('.home-work'));
+  const observer = p.observers[0];
+  assert.equal(observer.observed.size,3);
+  assert.ok(!p.targets[0].classes.has('is-revealed'));
+  observer.callback(p.targets.slice(0,2).map(target => ({target,isIntersecting:true})));
+  assert.equal(p.targets[0].style['--reveal-delay'],'0ms');
+  assert.equal(p.targets[1].style['--reveal-delay'],'100ms');
+  assert.equal(observer.observed.size,1);
+  p.handlers.focusin({target:{closest:() => p.targets[2]}});
+  assert.ok(p.targets[2].classes.has('reveal-instant'));
+  assert.equal(observer.observed.size,0);
+});
+
+test('fragment and history restoration are immediate, and navigation disconnects stale observers', () => {
+  const p = page({fragment:true});
+  assert.ok(p.targets[0].classes.has('reveal-instant'));
+  p.handlers['site:before-render']();
+  assert.ok(p.observers[0].disconnected);
+  p.handlers['site:page-ready']({detail:{navigation:true,restoring:true}});
+  assert.ok(p.targets.every(target => target.classes.has('is-revealed')));
+  assert.equal(p.observers[1].observed.size,0);
+  assert.equal(p.entrances,0);
+});
+
+test('reduced motion never hides content, including a preference change during a reveal', () => {
+  const reduced = page({reduced:true});
+  assert.equal(reduced.observers.length,0);
+  assert.ok(!reduced.root.classes.has('motion-ready'));
+  const p = page();
+  p.preference.change({matches:true});
+  assert.ok(!p.root.classes.has('motion-ready'));
+  assert.ok(p.observers[0].disconnected);
+});
+
+test('touch color previews toggle and clear outside, including reduced motion, without handling link clicks', () => {
+  const p = page({reduced:true});
+  const tap = target => p.handlers.pointerdown({pointerType:'touch',target:{closest:() => target}});
+  tap(p.targets[0]);
+  assert.ok(p.targets[0].classes.has('image-active'));
+  tap(p.targets[1]);
+  assert.ok(!p.targets[0].classes.has('image-active'));
+  assert.ok(p.targets[1].classes.has('image-active'));
+  tap(p.targets[1]);
+  assert.ok(!p.targets[1].classes.has('image-active'));
+  tap(p.targets[0]);
+  tap(null);
+  assert.ok(p.targets.every(target => !target.classes.has('image-active')));
+  assert.equal(p.handlers.click,undefined);
+});

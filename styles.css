@@ -18,10 +18,11 @@
   --body-copy:#53554E;
   --page-width:960px;
   --page-gutter:var(--space-48);
-  --page-top:var(--space-80);
+  --page-top:var(--space-96);
   --copy-width:68ch;
   --lede-width:650px;
-  --footer-gap:var(--space-96);
+  --footer-gap:var(--space-120);
+  --section-gap:clamp(80px,10vw,144px);
   --space-4:4px;
   --space-8:8px;
   --space-12:12px;
@@ -43,13 +44,15 @@
   --control-size:40px;
   --radius-small:4px;
   --radius-control:6px;
-  --radius-menu:0px;
+  --radius-menu:12px;
   --radius-card:0px;
-  --radius-image:6px;
+  --radius-image:12px;
   --border-subtle:1px solid var(--line);
   --focus-offset:4px;
   --motion-fast:180ms;
   --motion-base:200ms;
+  --motion-image:360ms;
+  --image-rest:saturate(.75) brightness(.78);
   --motion-ease:cubic-bezier(.22,1,.36,1);
   --page-title-size:32px;
   --section-title-size:24px;
@@ -65,6 +68,7 @@
   --image-outline:oklch(0 0 0 / 0.1);
   --shadow-border:0 0 0 1px var(--line),0 1px 2px -1px oklch(0 0 0 / 0.06),0 2px 4px 0 oklch(0 0 0 / 0.04);
   --shadow-border-hover:0 0 0 1px var(--line),0 1px 2px -1px oklch(0 0 0 / 0.08),0 2px 4px 0 oklch(0 0 0 / 0.06);
+  --shadow-popover:0 12px 32px oklch(0 0 0 / .16);
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:var(--weight-regular) var(--text-interface)/var(--leading-body) var(--font-body);-webkit-font-smoothing:antialiased}
@@ -496,11 +500,9 @@ html { scrollbar-gutter:stable; }
 /* Reveal content once as it enters the viewport; content works without JS. */
 @media(prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth; }
-  .motion-ready .reveal { transition:opacity .48s ease,transform .48s cubic-bezier(.22,1,.36,1); transition-delay:var(--reveal-delay,0ms); }
-  .motion-ready .reveal:not(.is-revealed) { opacity:0; transform:translateY(8px); }
-  .motion-ready .card.reveal:not(.is-revealed) { transform:translateY(8px); }
-  .motion-ready .card .card-visual img { transition:filter .35s,transform 1.05s cubic-bezier(.22,1,.36,1); }
-  .motion-ready .card:not(#card-batches):not(#card-turkish-contract-course).reveal:not(.is-revealed) .card-visual img { transform:none; }
+  .motion-ready .reveal { transition:opacity .8s var(--motion-ease),transform .8s var(--motion-ease); transition-delay:var(--reveal-delay,0ms); }
+  .motion-ready .reveal:not(.is-revealed) { opacity:0; transform:translateY(32px); }
+  .motion-ready .reveal.reveal-instant { transition:none; }
   .photo-viewer[open]::backdrop { animation:viewer-backdrop .3s ease both; }
   @keyframes viewer-backdrop { from { opacity:0; } to { opacity:1; } }
 }

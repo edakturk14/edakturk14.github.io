@@ -1,6 +1,8 @@
-/* Work only: retain the shared canvas, card type and original thumbnail frames. */
-.work-page .card img { filter:saturate(.75) brightness(.95); transition:filter 180ms ease; }
-.work-page .card:focus-within img { filter:saturate(1) brightness(1); }
+/* Shared rounded, fixed thumbnail frames; original source files stay untouched. */
+.work-page .card-visual { position:relative; flex:0 0 auto; }
+.work-page .card img { position:absolute; inset:0; filter:var(--image-rest); transition:filter var(--motion-image) var(--motion-ease); }
+.work-page #card-turkish-contract-course img { object-fit:cover; }
+.work-page .card:focus-within img, .work-page .card:active img, .work-page .card.image-active img { filter:saturate(1) brightness(1); }
 @media(hover:hover) { .work-page .card:hover img { filter:saturate(1) brightness(1); } }
 @media(prefers-reduced-motion:reduce) { .work-page .card img { transition:none; } }
 .work-page { --work-blue:var(--accent); --work-selected:var(--accent-soft); }
@@ -17,7 +19,7 @@
 .work-section-links a:focus-visible, .work-section-mobile :is(select,button):focus-visible { outline:2px solid var(--work-blue); outline-offset:2px; }
 .work-section-mobile { display:none; }
 #portfolio.work-page .work-group { scroll-margin-top:var(--work-anchor-gap,88px); }
-#portfolio.work-page .work-group + .work-group { margin-top:var(--space-64); padding-top:0; border:0; }
+#portfolio.work-page .work-group + .work-group { margin-top:var(--section-gap); padding-top:0; border:0; }
 #portfolio.work-page .work-group-title { margin:0 0 var(--space-28); font-size:var(--section-title-size); font-weight:var(--weight-regular); line-height:var(--leading-heading); letter-spacing:-.5px; color:var(--ink); }
 #portfolio.work-page .work-grid { align-items:stretch; }
 .work-page .card-inner { display:flex; flex-direction:column; height:100%; }
@@ -33,6 +35,5 @@
   .work-section-control { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--space-8); }
   .work-section-mobile select { width:100%; min-width:0; min-height:var(--control-target); padding:9px var(--space-12); border:var(--border-subtle); border-radius:var(--radius-control); background:var(--raised-surface); color:var(--ink); font:inherit; font-size:16px; }
   .work-section-go { min-width:44px; min-height:var(--control-target); padding:9px var(--space-12); border:0; border-radius:var(--radius-control); background:var(--work-selected); color:var(--work-blue); font:inherit; font-size:var(--text-meta); cursor:pointer; }
-  #portfolio.work-page .work-group + .work-group { margin-top:var(--space-56); }
   .work-page .card-inner { height:auto; }
 }
