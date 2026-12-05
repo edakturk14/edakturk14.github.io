@@ -4,6 +4,40 @@ const {readFileSync} = require('node:fs');
 const {runInNewContext} = require('node:vm');
 const source = readFileSync(require.resolve('../work-with-me.js'), 'utf8');
 
+test('services use the supplied introduction and exactly four cards with exact summaries and three deliverables each', () => {
+  const html = readFileSync(require.resolve('../work-with-me/index.html'), 'utf8');
+  assert.match(html, /<p class="services-intro">I work with founders and teams on content, marketing, and growth for developer tools and AI products\.<\/p>/);
+  const services = [...html.matchAll(/<article class="service-card">\s*<h3>(.*?)<\/h3>\s*<p class="service-summary">(.*?)<\/p>\s*<ul role="list">([\s\S]*?)<\/ul>\s*<\/article>/g)]
+    .map(([, title, summary, list]) => [title.replaceAll('&amp;', '&'), summary, [...list.matchAll(/<li>(.*?)<\/li>/g)].map(([, text]) => text.replace(/<[^>]*>/g, ''))]);
+  assert.deepEqual(services, [
+    ['Content', 'From content strategy to publication.', ['Articles, tutorials, and newsletters', 'Product walkthroughs', 'Sponsored deep dives and walkthroughs']],
+    ['Product launches', 'Explain what’s new and help developers get started.', ['Product announcements', 'Technical explainers', 'Product demos']],
+    ['Developer onboarding', 'Help developers get from signup to a working integration.', ['Onboarding reviews', 'Documentation and quickstarts', 'Practical examples']],
+    ['DevRel & growth strategy', 'Plan how developers discover and build with your product.', ['Developer outreach and community programs', 'Event and hackathon strategy', 'Technical talks, workshops, and education']]
+  ]);
+  assert.equal([...html.matchAll(/class="service-card"/g)].length, 4);
+  const section = html.match(/<section class="services-grid"[\s\S]*?<\/section>/)[0];
+  assert.doesNotMatch(section, /Also available|Technical content|Onboarding Flow Design|Content that resonates with developers|I help decide what’s worth creating|Reviewing the path from signup|Identifying where to focus/);
+});
+
+test('Reach out jumps past the services and testimonials to the plain Email me contact section', () => {
+  for (const path of ['../content/work-with-me.html', '../work-with-me/index.html']) {
+    const html = readFileSync(require.resolve(path), 'utf8');
+    const sections = ['class="services-header"', 'class="services-grid"', 'class="services-invitation"', 'class="testimonials"', 'id="project-enquiry"'];
+    const positions = sections.map(section => html.indexOf(section));
+    assert.ok(positions.every((position, i) => position >= 0 && (i === 0 || position > positions[i - 1])), `Incorrect section order: ${path}`);
+    assert.match(html, /<div class="services-invitation">\s*<a href="#project-enquiry" data-native-link>Have something else in mind\? ↓<\/a>\s*<\/div>/);
+    const ctas = [...html.matchAll(/<a class="[^"]*\bproject-cta\b[^"]*" href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+    assert.deepEqual(ctas.map(([, href, label]) => [href, label]), [['#project-enquiry','Reach out'], ['mailto:edakturk19@gmail.com','Email me']]);
+    assert.match(html, /href="#project-enquiry" data-native-link>Reach out<\/a>/);
+    assert.equal([...html.matchAll(/id="project-enquiry"/g)].length, 1, 'Replace the existing enquiry instead of duplicating it');
+    assert.match(html, /<section[^>]*id="project-enquiry"[^>]*tabindex="-1"/);
+    assert.match(html, /<h3 id="contact-title">Let’s discuss your project<\/h3>\s*<p>Tell me what you’re building, where you need help, and any timeline you have in mind\.<\/p>\s*<a class="[^"]*\bproject-cta\b[^"]*" href="mailto:edakturk19@gmail\.com">Email me<\/a>\s*<\/section>/);
+    for (const [, address] of html.matchAll(/href="(mailto:[^"]+)"/g)) assert.ok(!address.includes('?'), 'Email must not prefill a questionnaire, subject, or body');
+    assert.doesNotMatch(html, /Share what you’re building|rough budget|Email me about a project|Tell me about your project|services-working|working-together-title|contact-address|<form\b/);
+  }
+});
+
 function setup({reduced = false} = {}) {
   const frames = new Map();
   let frameId = 0;
@@ -28,9 +62,13 @@ function setup({reduced = false} = {}) {
   const page = new Element();
   const section = new Element();
   const rows = [new Element()];
+  const controls = new Element();
+  const previous = new Element();
+  const next = new Element();
+  controls.selectors = {'[data-testimonials-previous]':previous, '[data-testimonials-next]':next};
   rows.forEach(row => row.append(new Element()));
   section.children = rows;
-  section.selectors = {'.testimonial-row':rows};
+  section.selectors = {'.testimonial-row':rows, '.testimonial-controls':controls};
   page.selectors = {'.testimonials':section};
   document.selectors = {'.work-with-me':page};
   const preference = new Element(); preference.matches = reduced;
@@ -40,8 +78,10 @@ function setup({reduced = false} = {}) {
     observe() { this.fn([{isIntersecting:true}]); }
     disconnect() { this.disconnected = true; }
   }
+  const window = new Element();
+  Object.assign(window, {matchMedia:() => preference, IntersectionObserver:Observer});
   runInNewContext(source, {
-    document, window:{matchMedia:() => preference, IntersectionObserver:Observer},
+    document, window,
     IntersectionObserver:Observer, AbortController,
     requestAnimationFrame:fn => {frames.set(++frameId, fn); return frameId;},
     cancelAnimationFrame:id => frames.delete(id)
@@ -49,8 +89,36 @@ function setup({reduced = false} = {}) {
   const advance = now => {
     const pending = [...frames.values()]; frames.clear(); pending.forEach(fn => fn(now));
   };
-  return {document, page, section, rows, preference, observers, frames, advance};
+  return {document, window, page, section, rows, controls, previous, next, preference, observers, frames, advance};
 }
+
+test('click-only readers can reach every quote with reduced motion and no scrollbar', () => {
+  const s = setup({reduced:true});
+  const row = s.rows[0];
+  assert.equal(row.attributes['data-carousel-controls'], '');
+  row.clientWidth = 264;
+  s.window.emit('resize');
+  assert.equal(s.controls.hidden, false);
+  assert.equal(s.previous.attributes['aria-disabled'], 'true');
+  assert.equal(s.next.attributes['aria-disabled'], 'false');
+  for (let i = 0; i < 8; i++) s.next.emit('click');
+  assert.equal(row.scrollLeft, row.scrollWidth - row.clientWidth);
+  assert.equal(s.next.attributes['aria-disabled'], 'true');
+  assert.equal(s.frames.size, 0);
+  for (let i = 0; i < 8; i++) s.previous.emit('click');
+  assert.equal(row.scrollLeft, 0);
+  assert.equal(s.previous.attributes['aria-disabled'], 'true');
+  row.scrollLeft = 200;
+  row.emit('scroll');
+  assert.equal(s.previous.attributes['aria-disabled'], 'false');
+  row.clientWidth = row.scrollWidth;
+  s.window.emit('resize');
+  assert.equal(s.controls.hidden, true);
+  s.document.emit('site:before-render');
+  s.window.emit('resize');
+  s.next.emit('click');
+  assert.equal(row.scrollLeft, 200, 'Detached controls must not retain navigation handlers');
+});
 
 test('quotes move at fractional speeds, reverse at the ends, and pause for reading or manual control', () => {
   const s = setup();
@@ -133,16 +201,32 @@ test('soft navigation cleans up animation without duplicating quotes or accumula
   assert.equal(s.frames.size, 1);
 });
 
-test('testimonials lead with Austin, include ETHIstanbul, and omit removed podcast posts without duplicates', () => {
+test('testimonials lead with the Devcon award and specific work endorsements, without duplicates', () => {
   const html = readFileSync(require.resolve('../content/work-with-me.html'), 'utf8');
   const links = [...html.matchAll(/class="testimonial-source" href="([^\"]+)"/g)].map(match => match[1]);
-  assert.equal(links.length, 7);
-  assert.equal(links[0], 'https://x.com/austingriffith/status/1570794474812633088');
-  assert.ok(links.includes('https://x.com/ETHIstanbul/status/1581016882639179777'));
+  assert.deepEqual(links, [
+    'https://x.com/ETHIstanbul/status/1581016882639179777',
+    'https://x.com/thePalenimbus/status/1848068464797454423',
+    'https://x.com/dabit3/status/1817912307453735112',
+    'https://x.com/eth_seoul_/status/1773626978731426233',
+    'https://x.com/LC/status/1531942666396651521',
+    'https://x.com/o1_labs/status/1592518845914566656',
+    'https://x.com/austingriffith/status/1570794474812633088',
+    'https://x.com/dabit3/status/1751004340683264216',
+    'https://x.com/austingriffith/status/1818748839702282265',
+    'https://x.com/ptimfv/status/1894095629204291716',
+    'https://x.com/aalimsahin/status/1895107804937040236',
+    'https://www.devntell.com/podcast/getting-started-with-hyperlane',
+    'https://x.com/0xrishavsharma/status/1575510548615114753',
+    'https://x.com/keshav0x/status/1572868763854446594',
+    'https://x.com/huicanu/status/1889401740291944719',
+    'https://x.com/pixawna/status/1510544485666631681',
+    'https://x.com/SuhailKakar/status/1458748760243073027',
+    'https://x.com/dinaturalist/status/1633985065595068416'
+  ]);
   assert.equal(new Set(links).size, links.length);
   assert.doesNotMatch(html, /pumatheuma|Uma Roy|StaniKulechov|>Stani<|sreeramkannan|Sreeram Kannan/);
   assert.doesNotMatch(html, /testimonials-toggle/);
   assert.doesNotMatch(html, /Kind words from people I've worked with/);
   assert.equal([...html.matchAll(/class="testimonial-row"/g)].length, 1);
-  assert.match(html, /Content that resonates with developers\./);
 });

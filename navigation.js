@@ -14,12 +14,41 @@
   // Capture the initial, unenhanced content before the carousel/motion scripts run.
   const pages = new Map([[pageKey(renderedURL), Promise.resolve(parse(document.documentElement.outerHTML))]]);
 
+  function captureFocus() {
+    let element = document.activeElement;
+    if (!element || element === document.body) return null;
+    if (element.id) return {id:element.id};
+    if (!document.body.contains(element)) return null;
+    const path = [];
+    while (element !== document.body) {
+      path.unshift([...element.parentElement.children].indexOf(element));
+      element = element.parentElement;
+    }
+    return {path};
+  }
+  function restoreFocus(saved) {
+    if (saved?.id) return document.getElementById(saved.id);
+    if (!Array.isArray(saved?.path)) return null;
+    return saved.path.reduce((element,index) => element?.children[index], document.body);
+  }
+  function focusElement(element) {
+    // Navigation closes the mobile menu; restore its visible trigger, not a hidden link.
+    const toggle = element.closest('#site-navigation') && document.querySelector('.mobile-menu-toggle');
+    if (toggle && toggle.getAttribute('aria-expanded') === 'false' && toggle.getClientRects().length) element = toggle;
+    // Headings need a temporary focus target; native controls keep their tab order.
+    if (!element.matches('a[href],button,input,select,textarea,summary,[contenteditable],[tabindex]')) {
+      element.setAttribute('tabindex', '-1');
+      element.addEventListener('blur', () => element.removeAttribute('tabindex'), {once:true});
+    }
+    element.focus({preventScroll:true});
+    if (document.activeElement !== element) main.focus({preventScroll:true});
+  }
   function rememberPosition() {
     if (location.href !== renderedURL.href) return;
-    history.replaceState({...history.state, edaScroll:{x:window.scrollX, y:window.scrollY}}, '', location.href);
+    history.replaceState({...history.state, edaScroll:{x:window.scrollX, y:window.scrollY}, edaFocus:captureFocus()}, '', location.href);
   }
   function destinationFor(link) {
-    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self') || link.classList.contains('skip-link')) return null;
+    if (!link || link.hasAttribute('download') || link.hasAttribute('data-native-link') || (link.target && link.target !== '_self') || link.classList.contains('skip-link')) return null;
     const url = new URL(link.href, location.href);
     return url.origin === location.origin && routes.has(url.pathname) ? url : null;
   }
@@ -45,7 +74,7 @@
   }
   function updateMetadata(page) {
     document.title = page.title;
-    for (const selector of ['meta[name="description"]', 'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[property="og:image"]', 'meta[property="og:url"]', 'link[rel="canonical"]']) {
+    for (const selector of ['meta[name="description"]', 'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[property="og:image"]', 'meta[property="og:url"]', 'meta[name="twitter:title"]', 'meta[name="twitter:description"]', 'meta[name="twitter:image"]', 'link[rel="canonical"]']) {
       const current = document.querySelector(selector);
       const next = page.querySelector(selector);
       if (current && next) {
@@ -53,19 +82,27 @@
         current.setAttribute(attribute, next.getAttribute(attribute));
       }
     }
+    const currentData = document.querySelector('#site-structured-data');
+    const nextData = page.querySelector('#site-structured-data');
+    if (currentData && nextData) currentData.textContent = nextData.textContent;
   }
-  function placePage(url, position) {
+  function placePage(url, position, smooth = false) {
     if (position && Number.isFinite(position.x) && Number.isFinite(position.y)) {
       window.scrollTo({left:position.x, top:position.y, behavior:'instant'});
     } else {
       let target;
       try {target = url.hash && document.getElementById(decodeURIComponent(url.hash.slice(1)));} catch {}
-      if (target) target.scrollIntoView({behavior:'instant', block:'start'});
+      if (target) target.scrollIntoView({
+        behavior:smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant',
+        block:'start'
+      });
       else window.scrollTo({left:0, top:0, behavior:'instant'});
+      return target;
     }
   }
-  async function navigate(url, {fromHistory = false, position} = {}) {
+  async function navigate(url, {fromHistory = false, position, sectionJump = false} = {}) {
     const id = ++navigationId;
+    const savedFocus = fromHistory ? history.state?.edaFocus : null;
     const replaceContent = pageKey(url) !== pageKey(renderedURL);
     if (!fromHistory) rememberPosition();
     main.setAttribute('aria-busy', 'true');
@@ -86,16 +123,21 @@
       }
       renderedURL = url;
       links.forEach(link => {
-        if (new URL(link.href).pathname === url.pathname) link.setAttribute('aria-current', 'page');
+        const destination = new URL(link.href);
+        if (!destination.hash && destination.pathname === url.pathname) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       });
-      placePage(url, position);
       main.removeAttribute('aria-busy');
       if (replaceContent) {
         document.dispatchEvent(new CustomEvent('site:page-ready', {detail:{navigation:true, restoring:fromHistory}}));
         if (announcement) announcement.textContent = document.title;
       }
-      if (!fromHistory) main.focus({preventScroll:true});
+      // Enhancements may change page height (for example, the desktop showcase).
+      // User-initiated Projects jumps travel once to the measured sticky offset.
+      // Bookmarks, cross-page positioning and history restoration stay immediate.
+      const target = placePage(url, position, sectionJump && !fromHistory && !replaceContent);
+      // History restores the original control, not the section just left behind.
+      focusElement((fromHistory ? restoreFocus(savedFocus) : target) || main);
       rememberPosition();
     } catch {
       if (id !== navigationId) return;
@@ -107,17 +149,21 @@
   }
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const url = destinationFor(event.target.closest('a[href]'));
+    const link = event.target.closest('a[href]');
+    const url = destinationFor(link);
     if (!url) return;
     event.preventDefault();
-    return navigate(url);
+    return navigate(url, {sectionJump:link.hasAttribute('data-work-section')});
   });
   const prefetch = event => {
     const url = destinationFor(event.target.closest('a[href]'));
     if (url) loadPage(url).catch(() => {});
   };
   document.addEventListener('pointerover', prefetch);
-  document.addEventListener('focusin', prefetch);
+  document.addEventListener('focusin', event => {
+    prefetch(event);
+    rememberPosition();
+  });
   window.addEventListener('popstate', event => navigate(new URL(location.href), {fromHistory:true, position:event.state?.edaScroll}));
   window.addEventListener('hashchange', () => {
     const url = new URL(location.href);

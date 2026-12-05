@@ -35,9 +35,9 @@ export async function loadThumbnails(root, items) {
   return result;
 }
 
-// Match the existing sidebar, content padding, columns, and gallery gaps.
+// Match the shared 1,040px canvas, 3/2/1 columns, gutters, and 24px gaps.
 export function imageSizes(section) {
   return section === 'events'
-    ? '(max-width: 700px) calc((100vw - 64px) / 2), (max-width: 1100px) calc((100vw - 312px) / 2), (min-width: 1700px) calc((100vw - 438px) / 3), calc((100vw - 390px) / 3)'
-    : '(max-width: 480px) calc(100vw - 48px), (max-width: 700px) calc((100vw - 66px) / 2), (max-width: 1100px) calc((100vw - 315px) / 2), (min-width: 1700px) calc((100vw - 454px) / 3), calc((100vw - 396px) / 3)';
+    ? '(max-width: 700px) calc((100vw - 64px) / 2), (max-width: 824px) calc((100vw - 86px) / 2), 369px'
+    : '(max-width: 700px) calc(100vw - 48px), (max-width: 1099px) calc((100vw - 120px) / 2), (max-width: 1136px) calc((100vw - 144px) / 3), 331px';
 }

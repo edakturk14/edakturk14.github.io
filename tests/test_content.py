@@ -75,7 +75,7 @@ class ContentTests(unittest.TestCase):
 
     def test_all_cards_visible_without_javascript(self):
         for section, page in self.pages.items():
-            cards = [e for e in page.elements if e.has_class("card")]
+            cards = [e for e in page.elements if e.has_class("card") or e.has_class("writing-row") and e.attributes.get("id", "").startswith("card-")]
             expected = {"card-" + item["id"] for item in self.items if item["section"] == section}
             self.assertEqual({e.attributes["id"] for e in cards}, expected)
             for element in cards:
@@ -84,9 +84,9 @@ class ContentTests(unittest.TestCase):
                     element = element.parent
 
     def test_writing_order_and_original_destinations(self):
-        writing = sorted((item for item in self.items if item["section"] == "writing"), key=lambda item: item["publishedAt"], reverse=True)
+        writing = ["chatgpt-question", "jev", "grok-bot"]
         cards = [e.attributes["id"] for e in self.pages["writing"].elements if e.has_class("card")]
-        self.assertEqual(cards, ["card-" + item["id"] for item in writing])
+        self.assertEqual(cards, ["card-" + item for item in writing])
         for item in self.items:
             page = self.pages[item["section"]]
             links = {e.attributes.get("href") for e in page.elements if e.tag == "a"}
@@ -97,13 +97,15 @@ class ContentTests(unittest.TestCase):
 
     def test_responsive_images_and_loading_priority(self):
         for section, page in self.pages.items():
-            images = [e for e in page.elements if e.tag == "img"]
+            images = [e for e in page.elements if e.tag == "img" and not e.has_class("brand-wordmark")]
             for index, image in enumerate(images):
                 a = image.attributes
                 self.assertEqual(a["loading"], "eager" if index < 3 else "lazy")
                 self.assertTrue(a["alt"])
                 self.assertIn("100vw", a["sizes"])
-                self.assertIn("max-width: 480px", a["sizes"])
+                self.assertIn("max-width: 700px", a["sizes"])
+                self.assertIn("max-width: 1099px", a["sizes"])
+                self.assertTrue(a["sizes"].endswith("331px"))
                 default = ROOT / a["src"].lstrip("/")
                 self.assertEqual(default.suffix, ".webp")
                 self.assertEqual(webp_dimensions(default), (int(a["width"]), int(a["height"])))

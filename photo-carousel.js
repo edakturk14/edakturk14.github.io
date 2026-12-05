@@ -5,8 +5,6 @@
     const events = new AbortController();
     const listen = (target, type, handler) => target.addEventListener(type, handler, {signal:events.signal});
     const track = carousel.querySelector('.photo-track');
-    const controls = carousel.querySelector('.photo-controls');
-    const play = carousel.querySelector('.photo-play');
     const slides = [...track.children];
     const originals = slides.map(slide => slide.querySelector('.photo-open'));
     const viewer = carousel.querySelector('.photo-viewer');
@@ -26,7 +24,8 @@
     [...track.children].forEach((slide, index) => {
       slide.style.setProperty('--photo-delay', `${Math.min(index, 5) * 105}ms`);
     });
-    let paused = reducedMotion.matches;
+    let paused = false;
+    let touched = false;
     let hovered = false;
     let focused = false;
     let visible = false;
@@ -47,7 +46,7 @@
     }
     function tick(time) {
       if (previousTime !== undefined) {
-        position = (position + Math.min(time - previousTime, 50) * 0.038) % loopWidth;
+        position = (position + Math.min(time - previousTime, 50) * 0.018) % loopWidth;
         track.scrollLeft = position;
       }
       previousTime = time;
@@ -56,9 +55,7 @@
     function update() {
       cancelAnimationFrame(frame);
       previousTime = undefined;
-      play.textContent = paused ? 'Play' : 'Pause';
-      play.setAttribute('aria-label', paused ? 'Play photo strip' : 'Pause photo strip');
-      if (!paused && !hovered && !focused && visible && entered && !viewer.open && !document.hidden && loopWidth > 0) {
+      if (!paused && !touched && !reducedMotion.matches && !hovered && !focused && visible && entered && !viewer.open && !document.hidden && loopWidth > 0) {
         position = track.scrollLeft % loopWidth;
         frame = requestAnimationFrame(tick);
       }
@@ -130,14 +127,24 @@
       original.focus({preventScroll:true});
       update();
     });
-    listen(play, 'click', () => { paused = !paused; update(); });
-    listen(track, 'mouseenter', () => { hovered = true; update(); });
-    listen(track, 'mouseleave', () => { hovered = false; update(); });
-    // Touch scrolling should stay put; a click opens the viewer without turning autoplay off.
-    listen(track, 'pointerdown', event => {
-      if (event.pointerType === 'touch') { paused = true; update(); }
+    track.setAttribute('aria-keyshortcuts', 'Space');
+    track.setAttribute('aria-label', 'Event photos. Scroll to explore, or select a photo to enlarge it. Press Space to pause or resume automatic scrolling.');
+    listen(track, 'keydown', event => {
+      if (event.target !== track || event.key !== ' ' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || reducedMotion.matches) return;
+      event.preventDefault();
+      if (event.repeat) return;
+      paused = !paused;
+      update();
     });
-    listen(track, 'focusin', () => {
+    listen(carousel, 'mouseenter', () => { hovered = true; update(); });
+    listen(carousel, 'mouseleave', () => { hovered = false; update(); });
+    // Pause touch/pen reading until a tap outside, independently of Space's persistent pause.
+    listen(document, 'pointerdown', event => {
+      if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+      touched = carousel.contains(event.target);
+      update();
+    });
+    listen(carousel, 'focusin', () => {
       focused = true;
       carousel.classList.remove('photos-waiting', 'photos-entering');
       clearTimeout(entryTimer);
@@ -145,21 +152,20 @@
       entering = false;
       update();
     });
-    listen(track, 'focusout', event => {
-      if (!track.contains(event.relatedTarget)) { focused = false; update(); }
+    listen(carousel, 'focusout', event => {
+      if (!carousel.contains(event.relatedTarget)) { focused = false; update(); }
     });
     listen(window, 'resize', () => { measure(); update(); });
     listen(document, 'visibilitychange', update);
     listen(reducedMotion, 'change', () => {
       if (reducedMotion.matches) {
-        paused = true;
         entered = true;
         entering = false;
         clearTimeout(entryTimer);
         zoom?.cancel();
         carousel.classList.remove('photos-waiting', 'photos-entering');
-        update();
       }
+      update();
     });
     if (!reducedMotion.matches) carousel.classList.add('photos-waiting');
     measure();
@@ -172,7 +178,6 @@
       }, {threshold:0.15});
       observer.observe(carousel);
     } else { visible = true; enter(); }
-    controls.hidden = false;
     update();
     return () => {
       requestId += 1;

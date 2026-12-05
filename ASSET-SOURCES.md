@@ -1,19 +1,22 @@
 # Gallery asset sources
 
+- `assets/social/eda-akturk.png`: minimal social preview using Eda’s existing wordmark and approved homepage headline in self-hosted DM Sans on a plain background, with no portrait or extra graphics. Regenerate with `python3 scripts/render-social.py` (Pillow required only for this optional step).
+
 The October 2026 local redesign retains the site's existing photographs, captions, font files, and destination links. Gallery content and ordering now live in `content/gallery.mjs`; `npm run build` renders them into the static Work, Writing, and Events pages.
 
 Additional images:
 
 - `assets/turkish-course-landscape.png`: fantasy landscape supplied directly by Eda on November 10, 2026 for the [Turkish-language smart contract course](https://smart-contract-developer-course-tr.vercel.app/). Uses the standard centered cover crop to fill the Projects and Community card; responsive WebP versions use the existing optimizer. No text or flag has been added.
 
-- `assets/cover-chatgpt-question.png`: original pixel-art cover from [What Happens When You Ask ChatGPT a Question?](https://edatweets.substack.com/p/what-happens-when-you-ask-chatgpt), published November 8, 2026. [Original image](https://substack-post-media.s3.amazonaws.com/public/images/a6eaa7f5-bdf4-457f-9a2b-484fffc06f7b_1731x909.png). Uses the existing centered 2:1 Writing card crop; the diagram and labels remain within the frame.
+- `assets/cover-chatgpt-question.png`: original pixel-art cover from [What Happens When You Ask ChatGPT a Question?](https://edatweets.substack.com/p/what-happens-when-you-ask-chatgpt), published November 8, 2026. [Original image](https://substack-post-media.s3.amazonaws.com/public/images/a6eaa7f5-bdf4-457f-9a2b-484fffc06f7b_1731x909.png). Uses the shared centered 16:9 Writing card crop; the diagram and labels remain within the frame.
 - `assets/cover-grok-bot.png`: original cover from [Building a company in 3 days with Grok Bot](https://edatweets.substack.com/p/building-a-company-in-3-days-with). [Original image](https://substack-post-media.s3.amazonaws.com/public/images/644fba67-4fe4-4e85-8c00-fbf6d3ba7e10_1731x909.png).
-- `assets/cover-jev-diagram.png`: the System 1 / System 2 comparison diagram supplied directly by Eda for [JEV for everyone else](https://edatweets.substack.com/p/jev-for-everyone-else). Displayed uncropped, with no added padding or background.
+- `assets/cover-jev-diagram.png`: the System 1 / System 2 comparison diagram supplied directly by Eda for [JEV for everyone else](https://edatweets.substack.com/p/jev-for-everyone-else). The source remains unchanged and uncropped. CSS extends its white paper to the edges of the shared rounded 16:9 thumbnail frame so no diagram text is lost.
 - `assets/ef-garden.png`: official forest/garden illustration from [The Ethereum Foundation’s Vision](https://blog.ethereum.org/2025/04/28/ef-vision). [Original image](https://storage.googleapis.com/ethereum-hackmd/upload_d984abf1f8154b4a02f8b742f328b5e9.png). Illustrative branding, not an image of Eda’s grant.
 - `assets/ethglobal-tokyo.jpg`: official nighttime city illustration from [ETHGlobal Tokyo](https://ethglobal.com/events/tokyo). [Original image](https://ethglobal.b-cdn.net/events/tokyo/images/g1sax/default.jpg). Used as branding for hackathon judging.
 
 - `assets/talk-intents.jpg`: the thumbnail of the [existing ETHCC recording](https://www.youtube.com/watch?v=-nKZEl3M9oY).
 - `assets/talk-seoul.jpg`: the thumbnail of [Eda’s ETH Seoul 2024 workshop](https://www.youtube.com/watch?v=FYuDggnYpFA&t=72s), supplied by Eda. The title was checked against YouTube metadata, and the link preserves the 1:12 start time.
+- `assets/talk-warp-routes.jpg`: the original 1280 × 720 [YouTube thumbnail](https://i.ytimg.com/vi/9FBxWEY2kx4/maxresdefault.jpg) for [Build onchain with Hyperlane Warp Routes](https://www.youtube.com/watch?v=9FBxWEY2kx4&t=2s), requested by Eda. Responsive WebP copies preserve the entire 16:9 thumbnail, including its text and logos.
 
 - `assets/claude-hats.png`: the original image from [2 Hours in Line for a Free Hat](https://edatweets.substack.com/p/2-hours-in-line-for-a-free-hat), copied from the existing local project asset. [Original image](https://substack-post-media.s3.amazonaws.com/public/images/79e3e5a7-defc-4470-8539-53ff1db1d17a_882x802.png).
 - `assets/cover-lovable.png`: an image from [On Lovable](https://edatweets.substack.com/p/on-lovable). [Original image](https://substack-post-media.s3.amazonaws.com/public/images/57a8ad67-b27c-4e8c-a432-4f939a51e7d3_1866x932.png).
@@ -45,6 +48,8 @@ The single-row testimonial cards retain their original quotes and source posts. 
 ## Local preview
 
 Gallery cards use WebP derivatives in `assets/thumbnails/`, generated from the original assets above with `scripts/optimize_images.py` (480/960/1440px maximum widths, quality 85). These preserve the original artwork and aspect ratios; the existing CSS controls the displayed crop. Source assets and full-size photo links remain intact. The November 2026 update includes the latest ChatGPT explainer cover.
+
+- `assets/fonts/dm-sans-medium.ttf`: official weight-500 DM Sans from [Google Fonts](https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&display=swap), under the existing `assets/fonts/OFL-DM-Sans.txt` license. Used only by the Work/Writing card titles; the existing regular/semibold faces and other pages are unchanged.
 
 Run `npm run dev` (requires Node.js and Python 3), then visit http://127.0.0.1:3000. The site is plain HTML, CSS, and JavaScript with a dependency-free static generation step and no external runtime dependencies. No remote changes are needed to preview it.
 
@@ -78,4 +83,16 @@ Small local marks beside organization names, added November 6, 2026. These are d
 
 Assets are served locally; page visitors do not request these third-party favicon services.
 
+- `assets/logos/hyperlane-wordmark.svg`: transparent navigation wordmark extracted from [Hyperlane's official homepage](https://hyperlane.xyz/); the site's CSS-variable fill is resolved to a static color for standalone SVG use.
+- `assets/logos/world-bank-wordmark.svg`: unmodified transparent [World Bank Group official vector wordmark](https://www.worldbank.org/content/dam/wbr/logo/wbg-logo-about-en.svg). Homepage wordmarks share a monochrome CSS treatment in each theme; existing experience-page icons are unchanged.
+- `assets/logos/ethereum-foundation.svg`: transparent navigation wordmark from the [Ethereum Foundation’s official homepage](https://ethereum.foundation/), with the site-specific class removed. Its viewBox, paths, and colors are unchanged; it shares the homepage’s monochrome CSS treatment. Eda confirmed the Foundation work was consulting, not employment; “I’ve worked with” includes both employers and consulting clients.
+
+- `assets/logos/buidlguidl.svg`: unmodified [BuidlGuidl wordmark](https://buidlguidl.com/logo.svg), used in the official [BuidlGuidl homepage](https://buidlguidl.com/) header. The homepage’s static “Previously at” row represents Eda’s work history, not client relationships. Dark mode uses a CSS monochrome treatment for the wordmark’s readability.
+
 - `assets/logos/koc.svg`: complete red spiral component from the university’s vector logo, [archived on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ko%C3%A7_University_logo.svg), with padded bounds. Replaces the cropped favicon. Original vector paths and colors are preserved.
+
+## Personal brand
+
+- `assets/fonts/newsreader-italic-450.woff2`: genuine Newsreader Latin italic at weight 450, [served by Google Fonts](https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,450&display=swap) and self-hosted for the Home headline only. It uses the same SIL Open Font License in `assets/fonts/OFL-Newsreader.txt`; existing Projects/Writing font files and weights are unchanged.
+- `assets/logos/eda-akturk-wordmark.png` and `eda-akturk-wordmark-ivory.png`: Eda’s supplied lowercase wordmark, with its white screenshot background removed and the exact letterforms retained. The theme variants use the palette’s navy (#000029) and cool gray (#DCDEE2); the legacy ivory filename is retained for compatibility.
+- `favicon.svg`, `favicon.ico` and `apple-touch-icon.png`: a smooth vector redraw of the lowercase **e** in Eda’s separately supplied **ea** reference, in ivory on the requested black background. The SVG is the curve source; the raster derivatives are antialiased renders. The ICO includes 16/32/48/64px sizes.

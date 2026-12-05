@@ -8,6 +8,9 @@
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const section = page.querySelector('.testimonials');
     const rows = [...section.querySelectorAll('.testimonial-row')];
+    const controls = section.querySelector('.testimonial-controls');
+    const previous = controls?.querySelector('[data-testimonials-previous]');
+    const next = controls?.querySelector('[data-testimonials-next]');
     let touched = false;
     let hovered = false;
     let focused = false;
@@ -17,7 +20,29 @@
     const offsets = new Map();
     const directions = new Map();
 
+    function updateControls() {
+      const row = rows[0];
+      if (!controls || !row) return;
+      const maximum = Math.max(0, row.scrollWidth - row.clientWidth);
+      controls.hidden = maximum <= 1;
+      previous?.setAttribute('aria-disabled', String(row.scrollLeft <= 1));
+      next?.setAttribute('aria-disabled', String(row.scrollLeft >= maximum - 1));
+    }
+    function step(direction) {
+      const row = rows[0];
+      if (!row) return;
+      row.scrollBy({left:direction * row.clientWidth * 0.8, behavior:'instant'});
+      syncMotion();
+      updateControls();
+    }
+    previous?.addEventListener('click', () => step(-1), {signal});
+    next?.addEventListener('click', () => step(1), {signal});
+    window.addEventListener('resize', updateControls, {signal});
+
     rows.forEach(row => {
+      // Keep the native scrollbar as a mouse fallback if enhancement never runs.
+      if (controls) row.setAttribute('data-carousel-controls', '');
+      row.addEventListener('scroll', updateControls, {signal, passive:true});
       row.addEventListener('keydown', event => {
         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
           event.preventDefault();
@@ -27,6 +52,7 @@
         }
       }, {signal});
     });
+    updateControls();
 
     function tick(now) {
       const elapsed = last ? Math.min(now - last, 64) : 0;
@@ -34,7 +60,7 @@
       rows.forEach(row => {
         // Reverse at each end instead of appending duplicate quote cards.
         const maximum = Math.max(0, row.scrollWidth - row.clientWidth);
-        const next = (offsets.get(row) || 0) + (directions.get(row) || 1) * elapsed * 0.028;
+        const next = (offsets.get(row) || 0) + (directions.get(row) || 1) * elapsed * 0.020;
         const offset = Math.max(0, Math.min(maximum, next));
         if (next >= maximum) directions.set(row, -1);
         else if (next <= 0) directions.set(row, 1);

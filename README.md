@@ -1,6 +1,6 @@
 # Eda Akturk
 
-Personal website, experience, writing, talks, and proof of work. Static HTML/CSS with local DM Sans fonts, a white background, dusty rose accents, and the existing sidebar and galleries. Compatible with GitHub Pages and static hosting.
+Personal website, experience, writing, talks, and proof of work. Static HTML/CSS with local DM Sans and Newsreader fonts, midnight navy and cool-gray themes, vivid blue accents, and an aligned top header and content column. Compatible with GitHub Pages and static hosting.
 
 ## Local preview
 
@@ -10,10 +10,11 @@ Run `npm run dev`, then open http://localhost:3000. Requires Node.js and Python 
 
 - `content/home.html`: homepage copy and positioning.
 - `content/experience.html`: career entries and proof links.
-- `content/gallery.mjs`: 22 active portfolio entries, six archived event photos, and two archived demos, links, and work groups.
-- `content/layout.html`: shared sidebar, navigation, social links, and metadata template.
+- `content/gallery.mjs`: 23 active portfolio entries, six archived event photos, and two archived demos, links, and work groups.
+- `content/layout.html`: shared top header, navigation, social footer, and metadata template.
 - `content/site.mjs`: page metadata and the single production origin.
 - `styles.css`: shared styling and responsive layouts.
+- `header.css`: responsive top navigation and page positioning without a sidebar; the existing content styling is unchanged.
 - `gallery.js`: mobile navigation and compatibility for old hash links.
 - `navigation.js`: page changes without reloading the sidebar, with cached HTML, metadata updates, and browser history/scroll restoration.
 - `scripts/thumbnails.mjs`: responsive image discovery, encoded dimensions, and display sizes matching the gallery layout.
@@ -52,15 +53,38 @@ Vercel Web Analytics is loaded on all five pages through `analytics.js` in the s
 
 ## Future domain move
 
-Update `origin` in `content/site.mjs`, then run `npm run build` to refresh canonical URLs, social metadata, the sitemap, and robots.txt. Internal links and assets use host-relative paths. When the new domain is ready, configure permanent redirects on the existing host from both edatweets.com and www.edatweets.com to the new domain, preserving paths and query strings. No domain or hosting changes have been made.
+The active URL remains `https://www.edatweets.com`. When ready to move, change the single `origin` value in `content/site.mjs` to `https://edaakturk.com`, then run `npm run build`. Canonical URLs, the sitemap, robots.txt, JSON-LD identifiers, and social image URLs all read from that value. Internal links and assets stay host-relative.
+
+This site is hosted on Vercel, not GitHub Pages; there is no repository `CNAME` file to change. No DNS, project-domain settings, redirects, or live deployment have been changed for this preparation.
+
+1. Add `edaakturk.com` and `www.edaakturk.com` in the existing Vercel project's [Settings → Domains](https://vercel.com/edakturk14s-projects/edakturk14-github-io/settings/domains), only when the domain is owned and ready for the move.
+2. At the current DNS provider, set these website records to the **exact values Vercel shows for that project/domain**:
+
+   | Name | Type | Value |
+   | --- | --- | --- |
+   | `@` | `A` | The IPv4 address recommended by Vercel for `edaakturk.com` |
+   | `www` | `CNAME` | The project's unique Vercel DNS target for `www.edaakturk.com` |
+   | `_vercel` | `TXT`, only if requested | The ownership-verification value shown by Vercel |
+
+   Vercel uses project-specific DNS targets; literal values cannot be determined from this repository or safely guessed before the new domain is configured. Keep existing email and other unrelated records. Do not substitute GitHub Pages IP addresses. See [Vercel domain configuration](https://vercel.com/docs/domains/working-with-domains/add-a-domain).
+3. Once DNS and HTTPS are valid, switch `origin`, rebuild, and deploy. Redirect `www.edaakturk.com` to the preferred apex `edaakturk.com`.
+4. Keep both `edatweets.com` and `www.edatweets.com` attached in Vercel and configure permanent domain redirects to `https://edaakturk.com`, preserving paths and query strings. DNS aliases alone are not redirects. Check `/work/`, `/writing/`, `/work-with-me/`, and a query-string URL before retiring anything; see [Vercel redirects](https://vercel.com/docs/redirects).
+
+## Search and sharing
+
+`content/site.mjs` contains unique page titles and descriptions under Eda Akturk's name, aimed at technical founders and teams. The shared layout renders matching canonical, Open Graph, and large-image Twitter/X metadata. `assets/social/eda-akturk.png` is the minimal 1200×630 sharing card: the existing wordmark and approved homepage headline on a plain background, without a photo. Regenerate it with `python3 scripts/render-social.py` when its approved wording or source assets change (Pillow is needed only for that optional command).
+
+`content/seo.mjs` creates linked `WebSite`, `Person`, page, and `ProfessionalService` data. The four service offers use the same `content/services.mjs` source as the visible cards. No prices, ratings, office address, client claims, or availability are invented. Client-side navigation updates the page's JSON-LD and social metadata too.
+
+The Work with me questions are visible in the delivered HTML without JavaScript. robots.txt allows all user agents, including search and AI-search crawlers, and points to the generated sitemap. This preserves the existing crawl policy; it does not ensure indexing, rankings, AI citations, or search rich results. Hosting authentication/firewall policy and real crawler access must also be checked after publication. Google's [AI search guidance](https://developers.google.com/search/docs/appearance/ai-features) recommends the same foundational SEO and useful, visible content, not a special AI-only schema or file. OpenAI documents its search crawler as [OAI-SearchBot](https://platform.openai.com/docs/bots).
 
 ## Work with me
 
-The services live on `/work-with-me/`, separate from the About introduction. Edit `content/work-with-me.html` and rebuild. The old `/#work-with-me` link redirects to the standalone page.
+The services live on `/work-with-me/`, separate from the About introduction. Edit service cards and questions in `content/services.mjs`, or the surrounding layout in `content/work-with-me.html`, and rebuild. The old `/#work-with-me` link redirects to the standalone page.
 
 ## Color theme
 
-Neutral near-black is the default regardless of system appearance, including without JavaScript. The shared theme switch remembers an explicit light or dark choice in localStorage. `theme.js` restores that choice before styles load. Both themes use shared CSS variables. Services use lightweight entrance and hover motion and respect reduced-motion preferences.
+Near-black navy (#03030D) is the default regardless of system appearance, including without JavaScript. The supplied Black Russian palette is darkened to read less blue across a full screen; panels use #08081E, primary buttons use #173DED, and text uses the supplied cool grays. The lighter theme uses a pale #F3F4F8 canvas with navy text and the same vivid blue buttons; dark-mode links use a lighter blue tint for contrast. The shared theme switch remembers an explicit light or dark choice in localStorage. `theme.js` restores that choice before styles load. Both themes use shared CSS variables and respect reduced-motion preferences.
 
 ## Events page retirement
 
@@ -68,11 +92,11 @@ Events is removed from navigation and the sitemap. The old `/events/` URL redire
 
 ## Site icon
 
-`favicon.svg` is the source for the blue gradient circle. The matching multi-size ICO and white-backed Apple touch icon are committed assets. Icon URLs in `content/layout.html` are versioned to refresh browser caches.
+The site icon uses a smooth vector redraw of the lowercase **e** in Eda’s reference image, in ivory (#EAE7DF) on black (#000000). `favicon.svg` contains the source curves, not an enlarged bitmap or a font dependency. Matching 16/32/48/64px ICO and 180px Apple touch icons are committed assets. The build fingerprints icon URLs in `content/layout.html` to refresh browser caches.
 
 ## About photos
 
-The About page includes 13 distinct photos from talks, community events, Hyperlane, and The Builder Show in a compact, caption-free collage with uncropped natural image proportions, individually chosen heights, varied left/right tilts, overlapping edges, and a one-by-one entrance. It moves at 38 pixels per second after the entrance and pauses for hover, keyboard focus, touch, or the explicit pause control. Selecting a photo opens an animated, full-photo dialog with Previous, Next, Close, arrow-key navigation, and Escape. Focus returns to the selected original photo on close. Both motion features respect reduced-motion preferences.
+The About background and contact sections use scoped styles in `about.css`, with a 68ch reading measure and restrained blue links. Background text follows the shared homepage type; contact text is 16–17px. The 13 distinct photos keep their existing sources, order, and uncropped natural proportions, with the original individual heights, offsets, rotations, overlapping layout, and entrance motion. The strip shares the homepage project carousel’s full width while the text keeps its reading measure; photos scale down on mobile. The strip moves at 18 pixels per second after its entrance and pauses for hover or keyboard focus anywhere in the carousel, or touch. There is no visible pause control; Space toggles a persistent pause when the strip itself has keyboard focus. Selecting a photo opens an animated, full-photo dialog with Previous, Next, Close, arrow-key navigation, and Escape. Focus returns to the selected original photo on close. Both motion features respect reduced-motion preferences. Other page layouts are unaffected.
 
 
 ## Services layout
