@@ -1,6 +1,6 @@
 # Gallery asset sources
 
-- `assets/social/eda-akturk.png`: original social preview composed from Eda’s existing wordmark, `eda-akturk.jpeg`, self-hosted DM Sans, and approved service wording. Regenerate with `python3 scripts/render-social.py` (Pillow required only for this optional step). No third-party template or generated portrait is used.
+- `assets/social/eda-akturk.png`: minimal social preview using Eda’s existing wordmark and approved homepage headline in self-hosted DM Sans on a plain background, with no portrait or extra graphics. Regenerate with `python3 scripts/render-social.py` (Pillow required only for this optional step).
 
 The October 2026 local redesign retains the site's existing photographs, captions, font files, and destination links. Gallery content and ordering now live in `content/gallery.mjs`; `npm run build` renders them into the static Work, Writing, and Events pages.
 

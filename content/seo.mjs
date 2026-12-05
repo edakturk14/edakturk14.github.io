@@ -13,7 +13,7 @@ export const identity = {
 };
 export const social = {
   image:'/assets/social/eda-akturk.png',
-  alt:'Eda Akturk — technical content, developer education, and growth for technical founders and teams.',
+  alt:'Eda Akturk. I make complicated technology easier to understand.',
   width:1200,
   height:630,
 };

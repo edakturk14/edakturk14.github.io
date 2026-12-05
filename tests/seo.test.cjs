@@ -71,13 +71,18 @@ test('identity and service data describe the visible person and existing service
     for (const example of services[index].examples) assert.ok(visible.includes(`<li>${example}</li>`));
   }
   const faq = visible.match(/<section class="services-faq"[\s\S]*?<\/section>/)[0];
-  assert.ok(!/\bhidden\b/.test(faq));
-  for (const question of questions) {
-    assert.ok(faq.includes(`<dt>${question.question}</dt>`));
-    assert.ok(faq.includes(question.answer));
+  assert.match(faq, /<h2[^>]*>FAQ<\/h2>/);
+  const disclosures = [...faq.matchAll(/<details class="service-question"([^>]*)>([\s\S]*?)<\/details>/g)];
+  assert.equal(disclosures.length, questions.length);
+  for (const [index, question] of questions.entries()) {
+    const [, attributes, content] = disclosures[index];
+    assert.doesNotMatch(attributes, /\bopen(?:\s|=|$)/, 'Each answer starts collapsed');
+    const summary = content.match(/^<summary>([\s\S]*?)<\/summary>/)[1].replace(/<[^>]*>/g, '');
+    assert.equal(summary, question.question);
+    assert.ok(content.includes(question.answer), 'Answers remain in static HTML without JavaScript');
   }
   assert.ok(faq.includes('href="mailto:edakturk19@gmail.com"'));
-  assert.match(faq, /<\/p><a class="external-link" href="mailto:edakturk19@gmail.com">Email me<\/a><\/dd>/, 'Keep the 44px email link separate from answer punctuation');
+  assert.match(faq, /<\/p><a class="external-link" href="mailto:edakturk19@gmail.com">Email me<\/a><\/div><\/details>/, 'Keep the 44px email link separate from answer punctuation');
 });
 
 test('sharing asset is a real 1200 by 630 PNG', () => {

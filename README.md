@@ -72,7 +72,7 @@ This site is hosted on Vercel, not GitHub Pages; there is no repository `CNAME` 
 
 ## Search and sharing
 
-`content/site.mjs` contains unique page titles and descriptions under Eda Akturk's name, aimed at technical founders and teams. The shared layout renders matching canonical, Open Graph, and large-image Twitter/X metadata. `assets/social/eda-akturk.png` is the 1200×630 sharing card; regenerate it with `python3 scripts/render-social.py` when its approved wording or source assets change (Pillow is needed only for that optional command).
+`content/site.mjs` contains unique page titles and descriptions under Eda Akturk's name, aimed at technical founders and teams. The shared layout renders matching canonical, Open Graph, and large-image Twitter/X metadata. `assets/social/eda-akturk.png` is the minimal 1200×630 sharing card: the existing wordmark and approved homepage headline on a plain background, without a photo. Regenerate it with `python3 scripts/render-social.py` when its approved wording or source assets change (Pillow is needed only for that optional command).
 
 `content/seo.mjs` creates linked `WebSite`, `Person`, page, and `ProfessionalService` data. The four service offers use the same `content/services.mjs` source as the visible cards. No prices, ratings, office address, client claims, or availability are invented. Client-side navigation updates the page's JSON-LD and social metadata too.
 
