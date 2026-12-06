@@ -13,7 +13,7 @@ test('services use the supplied introduction and exactly four cards with exact s
     ['Content', 'From content strategy to publication.', ['Articles, tutorials, and newsletters', 'Product walkthroughs', 'Sponsored deep dives and walkthroughs']],
     ['Product launches', 'Explain what’s new and help developers get started.', ['Product announcements', 'Technical explainers', 'Product demos']],
     ['Developer onboarding', 'Help developers get from signup to a working integration.', ['Onboarding reviews', 'Documentation and quickstarts', 'Practical examples']],
-    ['DevRel & growth strategy', 'Plan how developers discover and build with your product.', ['Developer outreach and community programs', 'Event and hackathon strategy', 'Technical talks, workshops, and education']]
+    ['Developer relations & growth strategy', 'Plan how developers discover and build with your product.', ['Developer outreach and community programs', 'Event and hackathon strategy', 'Technical talks, workshops, and education']]
   ]);
   assert.equal([...html.matchAll(/class="service-card"/g)].length, 4);
   const section = html.match(/<section class="services-grid"[\s\S]*?<\/section>/)[0];
