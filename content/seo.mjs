@@ -41,7 +41,7 @@ export function structuredData(page) {
     }, {
       '@type':'Person', '@id':personID, name:identity.name,
       url:`${origin}/`, image:`${origin}${identity.image}`,
-      description:'I work with startups on technical content, developer education, and growth.',
+      description:'I help technical teams with developer relations, technical content and product education.',
       sameAs:identity.profiles,
       mainEntityOfPage:{'@id':webpage['@id']},
     });
