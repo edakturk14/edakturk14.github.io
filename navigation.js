@@ -9,6 +9,7 @@
   const parse = html => new DOMParser().parseFromString(html, 'text/html');
   const pageKey = url => url.pathname + url.search;
   let renderedURL = new URL(location.href);
+  const preview = renderedURL.hostname.endsWith('.preview.devinapps.com') || ['localhost', '127.0.0.1'].includes(renderedURL.hostname);
   let navigationId = 0;
   let scrollFrame;
   // Capture the initial, unenhanced content before the carousel/motion scripts run.
@@ -54,10 +55,12 @@
   }
   function loadPage(url) {
     const key = pageKey(url);
+    // A long-lived preview tab must not keep serving an earlier build.
+    if (preview) pages.delete(key);
     if (!pages.has(key)) {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 10000);
-      const request = fetch(key, {headers:{Accept:'text/html'}, credentials:'same-origin', signal:controller.signal})
+      const request = fetch(key, {headers:{Accept:'text/html'}, credentials:'same-origin', cache:preview ? 'no-store' : 'default', signal:controller.signal})
         .then(async response => {
           if (!response.ok) throw Error('Page unavailable');
           const type = response.headers.get('content-type');

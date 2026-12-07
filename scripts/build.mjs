@@ -113,6 +113,7 @@ for (const page of pages) {
   let content = ['home', 'experience', 'work-with-me'].includes(page.id) ? await read(`content/${page.id}.html`) : portfolio(page.id);
   if (page.id === 'home') content = content.replace('{{homeProjects}}', homeProjects()).replace('{{latestWriting}}', latestWriting());
   if (page.id === 'work-with-me') {
+    content = content.replace('{{serviceOptions}}', services.map(service => `<option value="${escape(service.name)}">${escape(service.name)}</option>`).join(''));
     content = content.replace('{{serviceCards}}', services.map(service => `<article class="service-card"><h3>${escape(service.name)}</h3><p class="service-summary">${escape(service.description)}</p><ul role="list">${service.examples.map(example => `<li>${escape(example)}</li>`).join('')}</ul></article>`).join('\n'));
     content = content.replace('{{serviceQuestions}}', questions.map(question => `<details class="service-question"><summary>${escape(question.question)}<svg class="faq-toggle" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"/></svg></summary><div class="service-answer"><p>${escape(question.answer)}</p>${question.contact ? '<a class="external-link" href="mailto:edakturk19@gmail.com">Email me</a>' : ''}</div></details>`).join('\n'));
   }

@@ -4,7 +4,7 @@ Personal website, experience, writing, talks, and proof of work. Static HTML/CSS
 
 ## Local preview
 
-Run `npm run dev`, then open http://localhost:3000. Requires Node.js and Python 3; no package installation is needed. To use another port, run `npm run build` followed by `python3 -m http.server 4173 --bind 127.0.0.1`.
+Run `npm run dev`, then open http://localhost:3000. Requires Node.js; no package installation is needed. To use another port, run `npm run dev -- --port 4173`. The server executes `/api/contact` as well as serving generated pages; a plain static file server cannot send enquiries. All preview responses disable caching, and localhost/Devin-preview navigation bypasses its in-memory page cache, so the unversioned preview URL shows the current build after a reload. Run `npm run build` after content edits.
 
 ## Editing
 
@@ -81,6 +81,21 @@ The Work with me questions are visible in the delivered HTML without JavaScript.
 ## Work with me
 
 The services live on `/work-with-me/`, separate from the About introduction. Edit service cards and questions in `content/services.mjs`, or the surrounding layout in `content/work-with-me.html`, and rebuild. The old `/#work-with-me` link redirects to the standalone page.
+
+## Contact form setup
+
+The Work with me enquiry form posts to the Vercel Node function `api/contact.mjs`. Its service options come from `content/services.mjs`; name, email, company, service and message are required, and budget range is optional. `enquiry.js` preserves entries on failure and shows an on-page thank-you only after Resend accepts the email. The visible `edakturk19@gmail.com` link also works without JavaScript or on static-only hosts.
+
+Configure these in the existing Vercel project's [Settings → Environment Variables](https://vercel.com/edakturk14s-projects/edakturk14-github-io/settings/environment-variables), selecting **Preview** or **Production** explicitly, and redeploy that environment:
+
+| Variable | Value |
+| --- | --- |
+| `RESEND_API_KEY` | The sending key from [Resend API Keys](https://resend.com/api-keys); server-only, never commit it or expose it to the browser. |
+| `RESEND_FROM_EMAIL` | A sender on a domain verified in [Resend Domains](https://resend.com/domains), for example the exact address you choose on your verified domain. Required in Production. |
+
+For a local/preview test addressed to the Resend account owner's email, the endpoint can use Resend's `onboarding@resend.dev` test sender when `RESEND_FROM_EMAIL` is absent. Resend restricts that sender to the account owner's address. Every enquiry's recipient is fixed server-side to `edakturk19@gmail.com`; its reply-to is the validated visitor email. For production, verify a sender domain in Resend, add only the email DNS records Resend specifies, set both Production variables, and redeploy. This PR does not make any production settings or DNS changes; domain verification is a later owner action, not a website domain cutover.
+
+Spam protection is a hidden honeypot and a server-side limit of five valid send attempts per client IP per 15 minutes. It trusts Vercel's supplied client-IP header only on Vercel; locally it uses the socket address. Counters store hashed addresses only, are bounded and expire, and are **best-effort per warm function instance**, not a durable distributed quota: cold starts, new instances and redeploys reset them. Retries use a Resend idempotency key to avoid duplicate emails. Malformed, oversized and cross-site requests are rejected; missing credentials or provider errors never show success. Turnstile and Cloudflare setup are deliberately omitted for now.
 
 ## Color theme
 

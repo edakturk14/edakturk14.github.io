@@ -6,7 +6,7 @@ const source = readFileSync(require.resolve('../work-with-me.js'), 'utf8');
 
 test('services use the supplied introduction and exactly four cards with exact summaries and deliverables', () => {
   const html = readFileSync(require.resolve('../work-with-me/index.html'), 'utf8');
-  assert.match(html, /<p class="services-intro">I work with founders and teams on content, marketing, and growth for developer tools and AI products\.<\/p>/);
+  assert.match(html, /<p class="services-intro">I help technical teams with developer relations, technical content and product education\.<\/p>/);
   const services = [...html.matchAll(/<article class="service-card">\s*<h3>(.*?)<\/h3>\s*<p class="service-summary">(.*?)<\/p>\s*<ul role="list">([\s\S]*?)<\/ul>\s*<\/article>/g)]
     .map(([, title, summary, list]) => [title.replaceAll('&amp;', '&'), summary, [...list.matchAll(/<li>(.*?)<\/li>/g)].map(([, text]) => text.replace(/<[^>]*>/g, ''))]);
   assert.deepEqual(services, [
@@ -20,7 +20,7 @@ test('services use the supplied introduction and exactly four cards with exact s
   assert.doesNotMatch(section, /Also available|Technical content|Onboarding Flow Design|Content that resonates with developers|I help decide what’s worth creating|Reviewing the path from signup|Identifying where to focus/);
 });
 
-test('Work with me jumps past the services and testimonials to the plain email contact section', () => {
+test('Work with me jumps past the services and testimonials to an enquiry form with a visible email fallback', () => {
   for (const path of ['../content/work-with-me.html', '../work-with-me/index.html']) {
     const html = readFileSync(require.resolve(path), 'utf8');
     const sections = ['class="services-header"', 'class="services-grid"', 'class="services-invitation"', 'class="testimonials"', 'id="project-enquiry"'];
@@ -28,14 +28,33 @@ test('Work with me jumps past the services and testimonials to the plain email c
     assert.ok(positions.every((position, i) => position >= 0 && (i === 0 || position > positions[i - 1])), `Incorrect section order: ${path}`);
     assert.match(html, /<div class="services-invitation">\s*<a href="#project-enquiry" data-native-link>Have something else in mind\? ↓<\/a>\s*<\/div>/);
     const ctas = [...html.matchAll(/<a class="[^"]*\bproject-cta\b[^"]*" href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
-    assert.deepEqual(ctas.map(([, href, label]) => [href, label]), [['#project-enquiry','Work with me'], ['mailto:edakturk19@gmail.com','Work with me']]);
-    assert.match(html, /href="#project-enquiry" data-native-link>Work with me<\/a>/);
+    assert.deepEqual(ctas.map(([, href, label]) => [href, label]), [['#project-enquiry','Send a message']]);
+    assert.match(html, /href="#project-enquiry" data-native-link>Send a message<\/a>/);
     assert.equal([...html.matchAll(/id="project-enquiry"/g)].length, 1, 'Replace the existing enquiry instead of duplicating it');
     assert.match(html, /<section[^>]*id="project-enquiry"[^>]*tabindex="-1"/);
-    assert.match(html, /<h3 id="contact-title">Let’s discuss your project<\/h3>\s*<p>Tell me what you’re building, where you need help, and any timeline you have in mind\.<\/p>\s*<a class="[^"]*\bproject-cta\b[^"]*" href="mailto:edakturk19@gmail\.com">Work with me<\/a>\s*<\/section>/);
+    assert.match(html, /<h3 id="contact-title">Let’s discuss your project<\/h3>\s*<p>Tell me what you’re building, where you need help, and any timeline you have in mind\.<\/p>\s*<form/);
+    assert.match(html, /<form[^>]+action="\/api\/contact" method="post"/);
+    for (const name of ['name', 'email', 'company', 'service', 'budget', 'message']) {
+      assert.match(html, new RegExp(`<label for="enquiry-${name}">`));
+      const control = html.match(new RegExp(`<(?:input|select|textarea)\\b[^>]*id="enquiry-${name}"[^>]*>`))[0];
+      assert.match(control, new RegExp(`name="${name}"`));
+      assert.equal(/\brequired\b/.test(control), name !== 'budget');
+    }
+    assert.match(html, /id="enquiry-website" name="website" tabindex="-1" autocomplete="off"/);
+    assert.match(html, /id="enquiry-error" role="alert" tabindex="-1" hidden/);
+    assert.match(html, /id="enquiry-success" role="status" tabindex="-1" hidden/);
+    assert.match(html, /href="mailto:edakturk19@gmail\.com">edakturk19@gmail\.com<\/a>/);
     for (const [, address] of html.matchAll(/href="(mailto:[^"]+)"/g)) assert.ok(!address.includes('?'), 'Email must not prefill a questionnaire, subject, or body');
-    assert.doesNotMatch(html, /Share what you’re building|rough budget|Email me about a project|Tell me about your project|services-working|working-together-title|contact-address|<form\b/);
+    assert.doesNotMatch(html, /Share what you’re building|rough budget|Email me about a project|Tell me about your project|services-working|working-together-title|contact-address/);
   }
+});
+
+test('enquiry service options are generated from the same source as the service cards', async () => {
+  const {services} = await import('../content/services.mjs');
+  const html = readFileSync(require.resolve('../work-with-me/index.html'), 'utf8');
+  const select = html.match(/<select id="enquiry-service"[^>]*>([\s\S]*?)<\/select>/)[1];
+  const options = [...select.matchAll(/<option value="([^"]*)">/g)].map(([, value]) => value.replaceAll('&amp;', '&'));
+  assert.deepEqual(options, ['', ...services.map(service => service.name), 'Something else']);
 });
 
 function setup({reduced = false} = {}) {

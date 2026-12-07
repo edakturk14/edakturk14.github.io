@@ -6,8 +6,9 @@ const source = readFileSync(require.resolve('../navigation.js'), 'utf8');
 const origin = 'https://preview.example';
 const routes = ['/', '/experience/', '/work/', '/writing/', '/work-with-me/'];
 
-function setup({automatic = true, onPageReady, mobile = false, reduced = false} = {}) {
-  const state = {page:'/', requests:[], pending:[], events:[], fallbacks:[], reloads:0, pushes:0, focus:0};
+function setup({automatic = true, onPageReady, mobile = false, reduced = false, siteOrigin = origin} = {}) {
+  const origin = siteOrigin;
+  const state = {page:'/', requests:[], requestOptions:[], pending:[], events:[], fallbacks:[], reloads:0, pushes:0, focus:0};
   let address = new URL(origin);
   const location = {
     get href() {return address.href;}, get origin() {return address.origin;},
@@ -103,8 +104,9 @@ function setup({automatic = true, onPageReady, mobile = false, reduced = false} 
     }
   }
   const response = (path, ok = true) => ({ok, headers:{get() {return 'text/html';}}, async text() {return path;}});
-  const fetch = path => {
+  const fetch = (path, options) => {
     state.requests.push(path);
+    state.requestOptions.push(options);
     if (automatic) return Promise.resolve(response(path));
     return new Promise((resolve,reject) => state.pending.push({path,resolve,reject}));
   };
@@ -335,6 +337,17 @@ test('hover prefetch is reused and scrolling saves the current history position'
   page.window.scrollY = 650;
   page.windowHandlers.get('scroll')(); page.state.scrollCallback();
   assert.equal(page.history.state.edaScroll.y, 650);
+});
+test('preview visits refetch even previously visited and initially loaded pages without caching HTML', async () => {
+  for (const siteOrigin of ['http://localhost:3000', 'http://127.0.0.1:3001', 'https://eda-website-preview--8jtrkm2p.preview.devinapps.com']) {
+    const page = setup({siteOrigin});
+    await page.click('/work/');
+    await page.click('/writing/');
+    await page.click('/work/');
+    await page.click('/');
+    assert.deepEqual(page.state.requests, ['/work/','/writing/','/work/','/']);
+    assert.ok(page.state.requestOptions.every(options => options.cache === 'no-store'));
+  }
 });
 test('native skip-link hash changes keep recording the correct scroll position', () => {
   const page = setup();

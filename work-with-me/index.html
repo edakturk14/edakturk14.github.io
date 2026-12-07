@@ -26,6 +26,7 @@
   <script type="application/ld+json" id="site-structured-data">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.edatweets.com/work-with-me/#webpage","url":"https://www.edatweets.com/work-with-me/","name":"Technical Content & Developer Relations Consulting — Eda Akturk","description":"Work with Eda Akturk on technical content, product launches, developer onboarding, and developer relations strategy for technical founders and teams.","isPartOf":{"@id":"https://www.edatweets.com/#website"},"about":{"@id":"https://www.edatweets.com/#person"},"mainEntity":{"@id":"https://www.edatweets.com/#professional-service"}},{"@type":"ProfessionalService","@id":"https://www.edatweets.com/#professional-service","name":"Eda Akturk","url":"https://www.edatweets.com/work-with-me/","description":"Work with Eda Akturk on technical content, product launches, developer onboarding, and developer relations strategy for technical founders and teams.","image":"https://www.edatweets.com/assets/social/eda-akturk.png","hasOfferCatalog":{"@type":"OfferCatalog","name":"How we can work together","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Content","description":"From content strategy to publication.","provider":{"@id":"https://www.edatweets.com/#person"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Product launches","description":"Explain what’s new and help developers get started.","provider":{"@id":"https://www.edatweets.com/#person"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Developer onboarding","description":"Help developers get from signup to a working integration.","provider":{"@id":"https://www.edatweets.com/#person"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Developer relations & growth strategy","description":"Plan how developers discover and build with your product.","provider":{"@id":"https://www.edatweets.com/#person"}}}]}}]}</script>
   <script src="/theme.js?v=db1129ec6d31"></script>
   <link rel="stylesheet" href="/styles.css?v=c6f0f26abc87" />
+  <link rel="stylesheet" href="/enquiry.css?v=e8054633ad41" />
   <link rel="stylesheet" href="/header.css?v=aefa41a14262" />
   <link rel="stylesheet" href="/about.css?v=f02961c72039" />
   <link rel="stylesheet" href="/work.css?v=3bec246b4960" />
@@ -33,10 +34,11 @@
   <link rel="icon" href="/favicon.svg?v=373322211cc5" type="image/svg+xml" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=124afc95a35e" sizes="180x180" />
   <script src="/gallery.js?v=2ab573a9b70f" defer></script>
-  <script src="/navigation.js?v=13c59f11cd7f" defer></script>
+  <script src="/navigation.js?v=7aa2831179c6" defer></script>
   <script src="/work-sections.js?v=3229b9be4b75" defer></script>
   <script src="/motion.js?v=56eaf3ab6922" defer></script>
   <script src="/work-with-me.js?v=5efba59ecfba" defer></script>
+  <script src="/enquiry.js?v=2c17d4e1edb9" defer></script>
   <script src="/analytics.js?v=047b594ec100" defer></script>
 </head>
 <body>
@@ -74,8 +76,8 @@
     <section class="work-with-me" id="work-with-me" aria-labelledby="work-with-me-title">
       <header class="services-header">
         <h1 id="work-with-me-title">Work with me</h1>
-        <p class="services-intro">I work with founders and teams on content, marketing, and growth for developer tools and AI products.</p>
-        <a class="project-jump project-cta button-primary" href="#project-enquiry" data-native-link>Work with me</a>
+        <p class="services-intro">I help technical teams with developer relations, technical content and product education.</p>
+        <a class="project-jump project-cta button-primary" href="#project-enquiry" data-native-link>Send a message</a>
       </header>
       <section class="services-grid" aria-labelledby="services-title">
         <h2 class="services-title" id="services-title">How we can work together</h2>
@@ -220,7 +222,22 @@
         <section class="services-contact" id="project-enquiry" aria-labelledby="contact-title" tabindex="-1">
         <h3 id="contact-title">Let’s discuss your project</h3>
         <p>Tell me what you’re building, where you need help, and any timeline you have in mind.</p>
-        <a class="contact-email project-cta button-primary" href="mailto:edakturk19@gmail.com">Work with me</a>
+        <form class="enquiry-form" id="enquiry-form" action="/api/contact" method="post">
+          <div class="enquiry-fields">
+            <div class="enquiry-field"><label for="enquiry-name">Name</label><input id="enquiry-name" name="name" autocomplete="name" maxlength="100" required></div>
+            <div class="enquiry-field"><label for="enquiry-email">Email</label><input id="enquiry-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+            <div class="enquiry-field"><label for="enquiry-company">Company</label><input id="enquiry-company" name="company" autocomplete="organization" maxlength="160" required></div>
+            <div class="enquiry-field"><label for="enquiry-service">What you need</label><select id="enquiry-service" name="service" required><option value="">Select a service</option><option value="Content">Content</option><option value="Product launches">Product launches</option><option value="Developer onboarding">Developer onboarding</option><option value="Developer relations &amp; growth strategy">Developer relations &amp; growth strategy</option><option value="Something else">Something else</option></select></div>
+            <div class="enquiry-field enquiry-field-wide"><label for="enquiry-budget">Budget range <span>(optional)</span></label><input id="enquiry-budget" name="budget" maxlength="100"></div>
+            <div class="enquiry-field enquiry-field-wide"><label for="enquiry-message">Message</label><textarea id="enquiry-message" name="message" rows="6" maxlength="5000" required></textarea></div>
+          </div>
+          <div class="enquiry-honeypot" aria-hidden="true"><label for="enquiry-website">Leave this field empty</label><input id="enquiry-website" name="website" tabindex="-1" autocomplete="off"></div>
+          <p class="enquiry-error" id="enquiry-error" role="alert" tabindex="-1" hidden></p>
+          <button class="button-primary" type="submit" disabled>Send a message</button>
+          <noscript><p>You can email me directly using the address below.</p></noscript>
+        </form>
+        <div class="enquiry-success" id="enquiry-success" role="status" tabindex="-1" hidden><h4>Thank you for your message.</h4><p>Your message has been sent. I’ll be in touch.</p></div>
+        <p class="enquiry-fallback">Prefer email? <a class="external-link" href="mailto:edakturk19@gmail.com">edakturk19@gmail.com</a></p>
         </section>
       </section>
     </section>
