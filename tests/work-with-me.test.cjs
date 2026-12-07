@@ -4,13 +4,13 @@ const {readFileSync} = require('node:fs');
 const {runInNewContext} = require('node:vm');
 const source = readFileSync(require.resolve('../work-with-me.js'), 'utf8');
 
-test('services use the supplied introduction and exactly four cards with exact summaries and three deliverables each', () => {
+test('services use the supplied introduction and exactly four cards with exact summaries and deliverables', () => {
   const html = readFileSync(require.resolve('../work-with-me/index.html'), 'utf8');
   assert.match(html, /<p class="services-intro">I work with founders and teams on content, marketing, and growth for developer tools and AI products\.<\/p>/);
   const services = [...html.matchAll(/<article class="service-card">\s*<h3>(.*?)<\/h3>\s*<p class="service-summary">(.*?)<\/p>\s*<ul role="list">([\s\S]*?)<\/ul>\s*<\/article>/g)]
     .map(([, title, summary, list]) => [title.replaceAll('&amp;', '&'), summary, [...list.matchAll(/<li>(.*?)<\/li>/g)].map(([, text]) => text.replace(/<[^>]*>/g, ''))]);
   assert.deepEqual(services, [
-    ['Content', 'From content strategy to publication.', ['Articles, tutorials, and newsletters', 'Product walkthroughs', 'Sponsored deep dives and walkthroughs']],
+    ['Content', 'From content strategy to publication.', ['Articles, tutorials, and newsletters', 'Product walkthroughs', 'Sponsored deep dives and walkthroughs', 'Technical decks and slides']],
     ['Product launches', 'Explain what’s new and help developers get started.', ['Product announcements', 'Technical explainers', 'Product demos']],
     ['Developer onboarding', 'Help developers get from signup to a working integration.', ['Onboarding reviews', 'Documentation and quickstarts', 'Practical examples']],
     ['Developer relations & growth strategy', 'Plan how developers discover and build with your product.', ['Developer outreach and community programs', 'Event and hackathon strategy', 'Technical talks, workshops, and education']]
