@@ -326,8 +326,8 @@ main {
 }
 /* Shared midnight/blue palette with a lighter cool-gray counterpart. */
 :root { --surface:#DCDEE2; --surface-hover:#CBCFD9; }
-:root[data-theme="dark"] { color-scheme:dark; --paper:#03030D; --ink:#DCDEE2; --muted:#A2A6BD; --wash:#08081E; --line:#29293D; --accent:#A5B5FF; --accent-hover:#C5CFFF; --accent-soft:#101023; --accent-focus:#A5B5FF; --accent-line:#29293D; --surface:#08081E; --surface-hover:#15152B; }
-:root[data-theme="dark"] { --paper-rgb:3,3,13; --primary:#173DED; --primary-text:#DCDEE2; --primary-hover:#2948E5; --subscribe-background:var(--primary); --subscribe-text:var(--primary-text); --subscribe-hover:var(--primary-hover); --raised-surface:var(--surface); --panel-surface:var(--surface); --body-copy:#BABABA; }
+:root[data-theme="dark"] { color-scheme:dark; --paper:#060610; --ink:#DCDEE2; --muted:#A2A6BD; --wash:#08081E; --line:#29293D; --accent:#A5B5FF; --accent-hover:#C5CFFF; --accent-soft:#101023; --accent-focus:#A5B5FF; --accent-line:#29293D; --surface:#08081E; --surface-hover:#15152B; }
+:root[data-theme="dark"] { --paper-rgb:6,6,16; --primary:#173DED; --primary-text:#DCDEE2; --primary-hover:#2948E5; --subscribe-background:var(--primary); --subscribe-text:var(--primary-text); --subscribe-hover:var(--primary-hover); --raised-surface:var(--surface); --panel-surface:var(--surface); --body-copy:#BABABA; }
 :root[data-theme="dark"] { --image-outline:oklch(1 0 0 / 0.1); --shadow-border:0 0 0 1px var(--line); --shadow-border-hover:0 0 0 1px var(--line); }
 :root[data-theme="dark"] .company-logo { background:#fff; border-radius:var(--radius-small); padding:2px; }
 .identity-actions { display:flex; align-items:center; gap:var(--space-4); }
