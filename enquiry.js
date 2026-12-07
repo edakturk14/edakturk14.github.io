@@ -22,6 +22,10 @@
       form.setAttribute('aria-busy', 'true');
       error.hidden = true;
       let feedback = 'Your message couldn’t be sent. Please try again or email me directly.';
+      const request = new AbortController();
+      const cancel = () => request.abort();
+      signal.addEventListener('abort', cancel, {once:true});
+      const timeout = setTimeout(cancel, 20000);
       try {
         submissionId ||= window.crypto.randomUUID();
         const fields = Object.fromEntries(new FormData(form));
@@ -29,7 +33,7 @@
           method:'POST', credentials:'same-origin',
           headers:{'Content-Type':'application/json', Accept:'application/json'},
           body:JSON.stringify({...fields, submissionId}),
-          signal:AbortSignal.any([signal, AbortSignal.timeout(20000)])
+          signal:request.signal
         });
         const result = await response.json();
         if (!response.ok || result.ok !== true) {
@@ -53,6 +57,8 @@
         error.focus();
         form.reportValidity();
       } finally {
+        clearTimeout(timeout);
+        signal.removeEventListener('abort', cancel);
         pending = false;
         button.disabled = false;
         button.textContent = 'Send a message';
