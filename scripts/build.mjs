@@ -66,7 +66,7 @@ function homeProjects() {
   };
   const links = item => item.links.map(([label,url]) => external(url, `${escape(label)} <span aria-hidden="true">↗</span>`, 'external-link')).join(' ');
   const cards = projects.map(item => `<article class="home-project" data-project-card aria-labelledby="home-project-${item.id}"><div class="home-project-image">${image(item)}</div><h3 id="home-project-${item.id}">${escape(item.title)}</h3><p>${escape(item.description)}</p><div class="home-project-links">${links(item)}</div></article>`).join('\n');
-  return `<section class="home-work" id="selected-work" aria-labelledby="home-work-title" tabindex="-1"><div class="home-work-heading"><h2 class="home-section-title" id="home-work-title">Projects</h2><a class="external-link home-all-work" href="/work/">View all projects <span aria-hidden="true">↗</span></a></div><div class="home-projects-grid">${cards}</div></section>`;
+  return `<section class="home-work" id="selected-work" aria-labelledby="home-work-title" tabindex="-1"><div class="home-work-heading"><h2 class="home-section-title" id="home-work-title">Projects</h2><a class="external-link home-all-work" href="/work/">View more <span aria-hidden="true">↗</span></a></div><div class="home-projects-grid">${cards}</div></section>`;
 }
 
 function latestWriting() {
