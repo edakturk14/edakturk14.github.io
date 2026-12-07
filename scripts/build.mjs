@@ -124,7 +124,8 @@ for (const page of pages) {
       return `<details class="service-question"><summary>${escape(question.question)}<svg class="faq-toggle" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"/></svg></summary><div class="service-answer"><p>${answer}</p></div></details>`;
     }).join('\n'));
   }
-  const navigation = pages.filter(item => item.id !== 'experience').map(item => `      <a class="nav-link" href="${item.navHref || item.path}"${!item.navHref && item.id === page.id ? ' aria-current="page"' : ''}><svg class="nav-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span>${item.label}</span></a>`).join('\n');
+  const navigationPages = [...pages.filter(item => !['experience', 'home'].includes(item.id)), pages.find(item => item.id === 'home')];
+  const navigation = navigationPages.map(item => `      <a class="nav-link" href="${item.navHref || item.path}"${!item.navHref && item.id === page.id ? ' aria-current="page"' : ''}><svg class="nav-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span>${item.label}</span></a>`).join('\n');
   const values = {content, navigation, year:new Date().getUTCFullYear(), title:escape(page.title), description:escape(page.description), origin, canonical:`${origin}${page.path}`, siteName:escape(identity.name), socialImage:escape(`${origin}${social.image}`), socialAlt:escape(social.alt), socialWidth:social.width, socialHeight:social.height, structuredData:structuredData(page)};
   const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]);
   const directory = new URL(`.${page.path}`, root);

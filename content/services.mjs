@@ -1,16 +1,16 @@
 // The existing service copy feeds both the visible cards and structured data.
 export const services = [
-  {name:'Content', description:'From content strategy to publication.', examples:[
-    'Articles, tutorials, and newsletters', 'Sponsored deep dives and walkthroughs', 'Technical decks and slides',
+  {name:'Technical content', description:'Help developers and users understand your product.', examples:[
+    'Articles, tutorials, and newsletters', 'Sponsored deep dives and walkthroughs', 'Technical presentations',
   ]},
-  {name:'Product launches', description:'Explain what’s new and help developers get started.', examples:[
-    'Product announcements', 'Technical explainers', 'Product demos',
+  {name:'Product launches', description:'Introduce new products and features with clear messaging.', examples:[
+    'Launch messaging and announcements', 'Feature explainers', 'Product demos',
   ]},
-  {name:'Developer onboarding', description:'Help developers get from signup to a working integration.', examples:[
-    'Onboarding reviews', 'Documentation and quickstarts', 'Practical examples',
+  {name:'Developer onboarding', description:'Make the path from signup to a working integration easier.', examples:[
+    'Onboarding reviews', 'Documentation and quickstarts', 'Code examples and sample projects',
   ]},
-  {name:'Developer relations & growth strategy', description:'Plan how developers discover and build with your product.', examples:[
-    'Developer outreach and community programs', 'Event and hackathon strategy', 'Technical talks, workshops, and education',
+  {name:'Community & growth', description:'Help developers discover your product and build a community around it.', examples:[
+    'Developer outreach and community programs', 'Event and hackathon planning', 'Technical talks and workshops',
   ]},
 ];
 

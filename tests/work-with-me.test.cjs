@@ -10,14 +10,14 @@ test('services use the supplied introduction and exactly four cards with exact s
   const services = [...html.matchAll(/<article class="service-card">\s*<h3>(.*?)<\/h3>\s*<p class="service-summary">(.*?)<\/p>\s*<ul role="list">([\s\S]*?)<\/ul>\s*<\/article>/g)]
     .map(([, title, summary, list]) => [title.replaceAll('&amp;', '&'), summary, [...list.matchAll(/<li>(.*?)<\/li>/g)].map(([, text]) => text.replace(/<[^>]*>/g, ''))]);
   assert.deepEqual(services, [
-    ['Content', 'From content strategy to publication.', ['Articles, tutorials, and newsletters', 'Sponsored deep dives and walkthroughs', 'Technical decks and slides']],
-    ['Product launches', 'Explain what’s new and help developers get started.', ['Product announcements', 'Technical explainers', 'Product demos']],
-    ['Developer onboarding', 'Help developers get from signup to a working integration.', ['Onboarding reviews', 'Documentation and quickstarts', 'Practical examples']],
-    ['Developer relations & growth strategy', 'Plan how developers discover and build with your product.', ['Developer outreach and community programs', 'Event and hackathon strategy', 'Technical talks, workshops, and education']]
+    ['Technical content', 'Help developers and users understand your product.', ['Articles, tutorials, and newsletters', 'Sponsored deep dives and walkthroughs', 'Technical presentations']],
+    ['Product launches', 'Introduce new products and features with clear messaging.', ['Launch messaging and announcements', 'Feature explainers', 'Product demos']],
+    ['Developer onboarding', 'Make the path from signup to a working integration easier.', ['Onboarding reviews', 'Documentation and quickstarts', 'Code examples and sample projects']],
+    ['Community & growth', 'Help developers discover your product and build a community around it.', ['Developer outreach and community programs', 'Event and hackathon planning', 'Technical talks and workshops']]
   ]);
   assert.equal([...html.matchAll(/class="service-card"/g)].length, 4);
   const section = html.match(/<section class="services-grid"[\s\S]*?<\/section>/)[0];
-  assert.doesNotMatch(section, /Also available|Technical content|Onboarding Flow Design|Content that resonates with developers|I help decide what’s worth creating|Reviewing the path from signup|Identifying where to focus/);
+  assert.doesNotMatch(section, /Also available|Onboarding Flow Design|Content that resonates with developers|I help decide what’s worth creating|Reviewing the path from signup|Identifying where to focus/);
 });
 
 test('Work with me jumps past the services and testimonials to an enquiry form with a visible email fallback', () => {
