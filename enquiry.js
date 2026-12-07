@@ -44,6 +44,8 @@
           throw new Error('Submission rejected');
         }
         form.hidden = true;
+        document.querySelectorAll('[data-enquiry-prompt]').forEach(prompt => {prompt.hidden = true;});
+        document.querySelectorAll('[data-enquiry-region]').forEach(region => region.setAttribute('aria-labelledby', 'enquiry-success-title'));
         success.hidden = false;
         success.focus();
       } catch (failure) {

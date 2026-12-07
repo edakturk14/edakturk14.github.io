@@ -132,11 +132,11 @@
 {{serviceQuestions}}
         </div>
       </section>
-      <section class="services-enquiry" aria-labelledby="enquiry-title">
-        <h2 class="enquiry-heading" id="enquiry-title">Ready to work together?</h2>
-        <section class="services-contact" id="project-enquiry" aria-labelledby="contact-title" tabindex="-1">
-        <h3 id="contact-title">Let’s discuss your project</h3>
-        <p>Tell me what you’re building, where you need help, and any timeline you have in mind.</p>
+      <section class="services-enquiry" aria-labelledby="enquiry-title" data-enquiry-region>
+        <h2 class="enquiry-heading" id="enquiry-title" data-enquiry-prompt>Ready to work together?</h2>
+        <section class="services-contact" id="project-enquiry" aria-labelledby="contact-title" tabindex="-1" data-enquiry-region>
+        <h3 id="contact-title" data-enquiry-prompt>Let’s discuss your project</h3>
+        <p data-enquiry-prompt>Tell me what you’re building, where you need help, and any timeline you have in mind.</p>
         <form class="enquiry-form" id="enquiry-form" action="/api/contact" method="post">
           <div class="enquiry-fields">
             <div class="enquiry-field"><label for="enquiry-name">Name</label><input id="enquiry-name" name="name" autocomplete="name" maxlength="100" required></div>
@@ -151,7 +151,7 @@
           <button class="button-primary" type="submit" disabled>Send a message</button>
           <noscript><p>You can email me directly using the address below.</p></noscript>
         </form>
-        <div class="enquiry-success" id="enquiry-success" role="status" tabindex="-1" hidden><h4>Thank you for your message.</h4><p>Your message has been sent. I’ll be in touch.</p></div>
+        <div class="enquiry-success" id="enquiry-success" role="status" tabindex="-1" hidden><h2 id="enquiry-success-title">Thank you for your message.</h2><p>Your message has been sent. I’ll be in touch.</p></div>
         <p class="enquiry-fallback">Prefer email? <a class="external-link" href="mailto:edakturk19@gmail.com">edakturk19@gmail.com</a></p>
         </section>
       </section>

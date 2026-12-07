@@ -12,8 +12,8 @@
 .enquiry-honeypot { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
 .work-with-me .services-contact .enquiry-error { margin-top:var(--space-24); color:var(--ink); }
 .enquiry-error:focus, .enquiry-success:focus { outline:2px solid var(--accent-focus); outline-offset:var(--focus-offset); }
-.enquiry-success { width:100%; margin-top:var(--space-24); }
-.enquiry-success h4 { margin:0; font-size:var(--text-card); font-weight:var(--weight-medium); }
+.enquiry-success { width:100%; }
+.enquiry-success h2 { margin:0; font-size:var(--text-card); font-weight:var(--weight-medium); }
 .work-with-me .services-contact .enquiry-fallback { margin-top:var(--space-24); overflow-wrap:anywhere; }
 .enquiry-fallback .external-link { display:inline; text-decoration:underline; text-underline-offset:3px; }
 @media(max-width:600px) { .enquiry-fields { grid-template-columns:minmax(0,1fr); } }

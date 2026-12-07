@@ -79,10 +79,11 @@ test('identity and service data describe the visible person and existing service
     assert.doesNotMatch(attributes, /\bopen(?:\s|=|$)/, 'Each answer starts collapsed');
     const summary = content.match(/^<summary>([\s\S]*?)<\/summary>/)[1].replace(/<[^>]*>/g, '');
     assert.equal(summary, question.question);
-    assert.ok(content.includes(question.answer), 'Answers remain in static HTML without JavaScript');
+    assert.ok(content.replace(/<[^>]*>/g, '').includes(question.answer), 'Answers remain in static HTML without JavaScript');
   }
   assert.ok(faq.includes('href="mailto:edakturk19@gmail.com"'));
-  assert.match(faq, /<\/p><a class="external-link" href="mailto:edakturk19@gmail.com">Email me<\/a><\/div><\/details>/, 'Keep the 44px email link separate from answer punctuation');
+  assert.match(faq, /href="#project-enquiry" data-native-link>Fill out the form below<\/a>/);
+  assert.match(faq, /href="mailto:edakturk19@gmail.com">send me an email<\/a>/);
 });
 
 test('sharing asset is a real 1200 by 630 PNG', () => {

@@ -32,7 +32,7 @@ test('Work with me jumps past the services and testimonials to an enquiry form w
     assert.match(html, /href="#project-enquiry" data-native-link>Send a message<\/a>/);
     assert.equal([...html.matchAll(/id="project-enquiry"/g)].length, 1, 'Replace the existing enquiry instead of duplicating it');
     assert.match(html, /<section[^>]*id="project-enquiry"[^>]*tabindex="-1"/);
-    assert.match(html, /<h3 id="contact-title">Let’s discuss your project<\/h3>\s*<p>Tell me what you’re building, where you need help, and any timeline you have in mind\.<\/p>\s*<form/);
+    assert.match(html, /<h3 id="contact-title" data-enquiry-prompt>Let’s discuss your project<\/h3>\s*<p data-enquiry-prompt>Tell me what you’re building, where you need help, and any timeline you have in mind\.<\/p>\s*<form/);
     assert.match(html, /<form[^>]+action="\/api\/contact" method="post"/);
     for (const name of ['name', 'email', 'company', 'service', 'timeline', 'message']) {
       assert.match(html, new RegExp(`<label for="enquiry-${name}">`));

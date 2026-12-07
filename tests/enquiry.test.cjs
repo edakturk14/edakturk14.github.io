@@ -12,6 +12,8 @@ function setup({pending = false} = {}) {
   const button = {disabled:true,textContent:'Send a message'};
   const error = {hidden:true,focus() {this.focused = true;}};
   const success = {hidden:true,focus() {this.focused = true;}};
+  const prompts = Array.from({length:3}, () => ({hidden:false}));
+  const regions = ['enquiry-title','contact-title'].map(label => ({'aria-labelledby':label, setAttribute(name,value) {this[name] = value;}}));
   const fields = [['name','Test'],['email','test@example.com'],['company','Example'],['service','Content'],['timeline',''],['message','A test'],['website','']];
   const form = {
     action:'https://example.com/api/contact', hidden:false,
@@ -21,7 +23,7 @@ function setup({pending = false} = {}) {
     setAttribute(name,value) {this[name] = value;}, removeAttribute(name) {delete this[name];}
   };
   runInNewContext(source, {
-    document:{querySelector:selector => selector === '#enquiry-form' ? form : success, addEventListener:(type,listener) => documentEvents.set(type,listener)},
+    document:{querySelector:selector => selector === '#enquiry-form' ? form : success, querySelectorAll:selector => selector === '[data-enquiry-prompt]' ? prompts : regions, addEventListener:(type,listener) => documentEvents.set(type,listener)},
     window:{crypto:{randomUUID:() => '01234567-89ab-4def-8abc-0123456789ab'}},
     // No AbortSignal static helpers exist in this browser environment.
     AbortController,
@@ -34,7 +36,7 @@ function setup({pending = false} = {}) {
       return {ok:true,json:async () => ({ok:true})};
     }
   });
-  return {form, button, error, success, requests, fields, timers, documentEvents, submit:() => formEvents.get('submit')({preventDefault() {}})};
+  return {form, button, error, success, prompts, regions, requests, fields, timers, documentEvents, submit:() => formEvents.get('submit')({preventDefault() {}})};
 }
 
 test('submits successfully without AbortSignal.any or AbortSignal.timeout', async () => {
@@ -44,6 +46,8 @@ test('submits successfully without AbortSignal.any or AbortSignal.timeout', asyn
   assert.equal(s.form.hidden,true);
   assert.equal(s.success.hidden,false);
   assert.equal(s.success.focused,true);
+  assert.ok(s.prompts.every(prompt => prompt.hidden));
+  assert.ok(s.regions.every(region => region['aria-labelledby'] === 'enquiry-success-title'));
   assert.equal(s.timers.size,0);
 });
 
@@ -58,6 +62,8 @@ test('the request timeout preserves entries, restores the button and focuses a u
   await submission;
   assert.equal(s.requests[0].signal.aborted,true);
   assert.equal(s.form.hidden,false);
+  assert.ok(s.prompts.every(prompt => !prompt.hidden));
+  assert.deepEqual(s.regions.map(region => region['aria-labelledby']), ['enquiry-title','contact-title']);
   assert.match(s.error.textContent,/request timed out/);
   assert.equal(s.error.focused,true);
   assert.equal(s.button.disabled,false);
