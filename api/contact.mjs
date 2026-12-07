@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {services} from '../content/services.mjs';
 
-const recipient = 'edakturk19@gmail.com';
+const recipient = 'edakturk96@gmail.com';
 const serviceNames = new Set([...services.map(service => service.name), 'Something else']);
 const bodyLimit = 32768;
 const windowMs = 15 * 60 * 1000;
@@ -53,7 +53,7 @@ export function createContactHandler({env = process.env, fetch:send = globalThis
     if (body.website) return json(response, 200, {ok:true});
     const fields = {};
     const errors = {};
-    for (const [name, maximum, required] of [['name',100,true], ['email',254,true], ['company',160,true], ['service',100,true], ['budget',100,false], ['message',5000,true]]) {
+    for (const [name, maximum, required] of [['name',100,true], ['email',254,true], ['company',160,true], ['service',100,true], ['timeline',100,false], ['message',5000,true]]) {
       const value = body[name];
       if (value === undefined && !required) fields[name] = '';
       else if (typeof value !== 'string' || value.length > maximum || (required && !value.trim()) || (name !== 'message' && /[\r\n\0]/.test(value))) errors[name] = `Please enter a valid ${name === 'service' ? 'service' : name}.`;
@@ -82,7 +82,7 @@ export function createContactHandler({env = process.env, fetch:send = globalThis
       const result = await send('https://api.resend.com/emails', {
         method:'POST',
         headers:{Authorization:`Bearer ${env.RESEND_API_KEY}`, 'Content-Type':'application/json', 'Idempotency-Key':`enquiry-${idempotency}`},
-        body:JSON.stringify({from, to:[recipient], reply_to:fields.email, subject:`Website enquiry: ${fields.service}`, text:`Name: ${fields.name}\nEmail: ${fields.email}\nCompany: ${fields.company}\nWhat you need: ${fields.service}\nBudget range: ${fields.budget || 'Not supplied'}\n\nMessage:\n${fields.message}`}),
+        body:JSON.stringify({from, to:[recipient], reply_to:fields.email, subject:`Website enquiry: ${fields.service}`, text:`Name: ${fields.name}\nEmail: ${fields.email}\nCompany: ${fields.company}\nWhat you need: ${fields.service}\nTimeline: ${fields.timeline || 'Not supplied'}\n\nMessage:\n${fields.message}`}),
         signal:AbortSignal.timeout(10000)
       });
       if (!result.ok) return json(response, 502, {ok:false, error:'Your message couldn’t be sent. Please try again or email me directly.'});

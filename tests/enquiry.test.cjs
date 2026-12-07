@@ -12,7 +12,7 @@ function setup({pending = false} = {}) {
   const button = {disabled:true,textContent:'Send a message'};
   const error = {hidden:true,focus() {this.focused = true;}};
   const success = {hidden:true,focus() {this.focused = true;}};
-  const fields = [['name','Test'],['email','test@example.com'],['company','Example'],['service','Content'],['budget',''],['message','A test'],['website','']];
+  const fields = [['name','Test'],['email','test@example.com'],['company','Example'],['service','Content'],['timeline',''],['message','A test'],['website','']];
   const form = {
     action:'https://example.com/api/contact', hidden:false,
     querySelector:selector => selector === '[type="submit"]' ? button : error,

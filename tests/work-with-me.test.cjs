@@ -34,18 +34,18 @@ test('Work with me jumps past the services and testimonials to an enquiry form w
     assert.match(html, /<section[^>]*id="project-enquiry"[^>]*tabindex="-1"/);
     assert.match(html, /<h3 id="contact-title">Let’s discuss your project<\/h3>\s*<p>Tell me what you’re building, where you need help, and any timeline you have in mind\.<\/p>\s*<form/);
     assert.match(html, /<form[^>]+action="\/api\/contact" method="post"/);
-    for (const name of ['name', 'email', 'company', 'service', 'budget', 'message']) {
+    for (const name of ['name', 'email', 'company', 'service', 'timeline', 'message']) {
       assert.match(html, new RegExp(`<label for="enquiry-${name}">`));
       const control = html.match(new RegExp(`<(?:input|select|textarea)\\b[^>]*id="enquiry-${name}"[^>]*>`))[0];
       assert.match(control, new RegExp(`name="${name}"`));
-      assert.equal(/\brequired\b/.test(control), name !== 'budget');
+      assert.equal(/\brequired\b/.test(control), name !== 'timeline');
     }
     assert.match(html, /id="enquiry-website" name="website" tabindex="-1" autocomplete="off"/);
     assert.match(html, /id="enquiry-error" role="alert" tabindex="-1" hidden/);
     assert.match(html, /id="enquiry-success" role="status" tabindex="-1" hidden/);
     assert.match(html, /href="mailto:edakturk19@gmail\.com">edakturk19@gmail\.com<\/a>/);
     for (const [, address] of html.matchAll(/href="(mailto:[^"]+)"/g)) assert.ok(!address.includes('?'), 'Email must not prefill a questionnaire, subject, or body');
-    assert.doesNotMatch(html, /Share what you’re building|rough budget|Email me about a project|Tell me about your project|services-working|working-together-title|contact-address/);
+    assert.doesNotMatch(html, /Share what you’re building|Budget range|name="budget"|Email me about a project|Tell me about your project|services-working|working-together-title|contact-address/);
   }
 });
 

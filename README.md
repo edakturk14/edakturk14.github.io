@@ -84,7 +84,7 @@ The services live on `/work-with-me/`, separate from the About introduction. Edi
 
 ## Contact form setup
 
-The Work with me enquiry form posts to the Vercel Node function `api/contact.mjs`. Its service options come from `content/services.mjs`; name, email, company, service and message are required, and budget range is optional. `enquiry.js` preserves entries on failure and shows an on-page thank-you only after Resend accepts the email. The visible `edakturk19@gmail.com` link also works without JavaScript or on static-only hosts.
+The Work with me enquiry form posts to the Vercel Node function `api/contact.mjs`. Its service options come from `content/services.mjs`; name, email, company, service and message are required, and timeline is optional. `enquiry.js` preserves entries on failure and shows an on-page thank-you only after Resend accepts the email. The visible `edakturk19@gmail.com` link also works without JavaScript or on static-only hosts.
 
 Configure these in the existing Vercel project's [Settings → Environment Variables](https://vercel.com/edakturk14s-projects/edakturk14-github-io/settings/environment-variables), selecting **Preview** or **Production** explicitly, and redeploy that environment:
 
@@ -93,7 +93,7 @@ Configure these in the existing Vercel project's [Settings → Environment Varia
 | `RESEND_API_KEY` | The sending key from [Resend API Keys](https://resend.com/api-keys); server-only, never commit it or expose it to the browser. |
 | `RESEND_FROM_EMAIL` | A sender on a domain verified in [Resend Domains](https://resend.com/domains), for example the exact address you choose on your verified domain. Required in Production. |
 
-For a local/preview test addressed to the Resend account owner's email, the endpoint can use Resend's `onboarding@resend.dev` test sender when `RESEND_FROM_EMAIL` is absent. Resend restricts that sender to the account owner's address. Every enquiry's recipient is fixed server-side to `edakturk19@gmail.com`; its reply-to is the validated visitor email. For production, verify a sender domain in Resend, add only the email DNS records Resend specifies, set both Production variables, and redeploy. This PR does not make any production settings or DNS changes; domain verification is a later owner action, not a website domain cutover.
+For a local/preview test addressed to the Resend account owner's email, the endpoint can use Resend's `onboarding@resend.dev` test sender when `RESEND_FROM_EMAIL` is absent. Resend restricts that sender to the account owner's address. Every enquiry's recipient is fixed server-side to the owner's approved temporary address, `edakturk96@gmail.com`; its reply-to is the validated visitor email. For production, verify a sender domain in Resend, add only the email DNS records Resend specifies, set both Production variables, and redeploy. This PR does not make any production settings or DNS changes; domain verification is a later owner action, not a website domain cutover.
 
 Spam protection is a hidden honeypot and a server-side limit of five valid send attempts per client IP per 15 minutes. It trusts Vercel's supplied client-IP header only on Vercel; locally it uses the socket address. Counters store hashed addresses only, are bounded and expire, and are **best-effort per warm function instance**, not a durable distributed quota: cold starts, new instances and redeploys reset them. Retries use a Resend idempotency key to avoid duplicate emails. Malformed, oversized and cross-site requests are rejected; missing credentials or provider errors never show success. Turnstile and Cloudflare setup are deliberately omitted for now.
 
@@ -124,7 +124,7 @@ The seven quote excerpts in `content/work-with-me.html` were checked against the
 
 ## Contact
 
-The Work with me page uses ordinary `mailto:` links to `edakturk19@gmail.com`. No intake form, form service, email activation, or visitor data collection is involved.
+See Contact form setup above for the Resend endpoint and server configuration. The visible `edakturk19@gmail.com` mailto link remains a fallback.
 
 ## Entrance motion
 
